@@ -81,6 +81,24 @@ Google Workspace is **off by default**, so AI Mode can't send emails by the end 
 
 Full steps are in the Instructions (Materials), section 2.
 
+## 🚨 Before you print an AI Mode PDF: expand every message
+
+When you print an AI Mode conversation, Google shrinks your longer messages down to two lines ending in **"…"**. The PDF looks fine at a glance, but half of what you wrote is gone, and **that PDF fails too**.
+
+Before you press **Ctrl + P / ⌘ + P**:
+
+1. Scroll through the whole conversation, top to bottom.
+2. Click each of your messages to expand it until the full text shows, with **no "…" at the end**.
+3. Only then **Print → Save as PDF**. Use **Save as PDF**, not "Microsoft Print to PDF", a screenshot, or an image print — those cut lines at page breaks.
+4. Open the PDF and check:
+   - every one of your messages is there in full, with nothing ending in "…"
+   - no message is cut off between pages
+   - every Gemini reply is complete
+
+⚠️ If even one message is cut or missing, **don't upload** — expand and print again. Already uploaded a print with "…" in it? Fix it now, before it comes back to you.
+
+**Expand → print → check → upload.** Thirty seconds that saves your task.
+
 ## 💳 Payment & credit card
 
 ### Activate your virtual card

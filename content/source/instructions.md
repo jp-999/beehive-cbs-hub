@@ -142,7 +142,9 @@ Tasks now come in two types. Check the Scenario Details step of your task to see
 
 - **No trajectory JSON is needed** for this task type.
 
-- **Upload a PDF instead.** Do not use the extension for this. Right-click on the page, click **Print**, then choose **Save as PDF**. Name the file **trajectory_a.pdf** and upload it. On Mobile, finish the chat in the Google app, then open the same chat on the web, signed in to the same account, and save the PDF from there. Do not send any more messages after saving.
+- **Before you print, expand every message.** Printing an AI Mode chat shrinks your longer messages to two lines ending in "…", and that cut text fails the PDF. Scroll the whole chat top to bottom and **click each of your messages to expand it** (no "…" at the end) before you print.
+
+- **Upload a PDF instead.** Do not use the extension for this. Right-click on the page, click **Print**, then choose **Save as PDF** (not "Microsoft Print to PDF", a screenshot, or image print — those cut lines at page breaks). Name the file **trajectory_a.pdf** and upload it. On Mobile, finish the chat in the Google app, then open the same chat on the web, signed in to the same account, and save the PDF from there. Do not send any more messages after saving. Open the PDF and check: every message is there in full with no "…", and nothing is cut off between pages.
 
 - **Take the Model Check screenshot** before you send Turn 1, with the model (Gemini 4 Hydrogen) and “AI Mode” visible. It should look like this:
 

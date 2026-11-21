@@ -15,8 +15,10 @@ Tasks now come in two types. Check the **Scenario Details** step of your task to
 3. Take the **Model Check screenshot** before Turn 1, with **Gemini 4 Hydrogen** and **AI Mode** visible (see below).
 4. Run the whole conversation.
 5. Click **Share** in AI Mode and copy the public link (it looks like `share.google/…`). Do not paste the address-bar URL.
-6. **No trajectory JSON, and no extension for the PDF.** Right-click the page, click **Print**, then choose **Save as PDF**. Name it **trajectory_a.pdf** and upload it.
+6. **Expand, then print the PDF.** Printing shrinks your longer messages to two lines ending in "…", which fails the PDF. First scroll top to bottom and **click each of your messages to expand it** (no "…" at the end). Then right-click → **Print** → **Save as PDF** (not "Microsoft Print to PDF", a screenshot, or image print). Name it **trajectory_a.pdf**, open it and check every message is complete, then upload. No trajectory JSON is needed.
 7. Upload the artifacts zip (and the attachments.zip if the task has an ATTACHMENTS block), then rate and score the one model.
+
+> 🚨 **The "…" trap:** if any message in the PDF ends in "…", or is cut off between pages, the task fails. Expand → print → check → upload.
 
 ![AI Mode Model Check: Gemini 4 Hydrogen, with AI Mode visible](media/image4.png)
 
