@@ -15,10 +15,18 @@ Tasks now come in two types. Check the **Scenario Details** step of your task to
 3. Take the **Model Check screenshot** before Turn 1, with **Gemini 4 Hydrogen** and **AI Mode** visible (see below).
 4. Run the whole conversation.
 5. Click **Share** in AI Mode and copy the public link (it looks like `share.google/…`). Do not paste the address-bar URL.
-6. **Expand, then print the PDF.** Printing shrinks your longer messages to two lines ending in "…", which fails the PDF. First scroll top to bottom and **click each of your messages to expand it** (no "…" at the end). Then right-click → **Print** → **Save as PDF** (not "Microsoft Print to PDF", a screenshot, or image print). Name it **trajectory_a.pdf**, open it and check every message is complete, then upload. No trajectory JSON is needed.
+6. **Save the conversation as a single file (not a printed PDF).** In Chrome, scroll from the first message to the last so every turn loads, then right-click an empty area → **Save As…** and choose **Web Page, Single File** (one `.mhtml` file). Save it (for example `trajectory_a`), reopen it in Chrome to confirm every prompt and reply is there, and upload it. No trajectory JSON is needed. (See the walkthrough below.)
 7. Upload the artifacts zip (and the attachments.zip if the task has an ATTACHMENTS block), then rate and score the one model.
 
-> 🚨 **The "…" trap:** if any message in the PDF ends in "…", or is cut off between pages, the task fails. Expand → print → check → upload.
+### Save the conversation (walkthrough)
+
+We've replaced printing to PDF with **saving the page as a single file (.mhtml)** — it captures the whole conversation, so nothing gets trimmed.
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="media/videos/save-mhtml.mov" />
+</video>
+
+[Open the video](media/videos/save-mhtml.mov) · [See an example saved file](media/samples/aimode-example.html)
 
 ![AI Mode Model Check: Gemini 4 Hydrogen, with AI Mode visible](media/image4.png)
 
@@ -32,6 +40,6 @@ Google Workspace is **off by default** in AI Mode, so the model can't send email
 
 [Open the video](media/videos/connect-workspace.mov)
 
-> 💡 **TL;DR for AI Mode.** Share link not working? Turn off **SafeSearch** (top of the chat → profile → SafeSearch → off), then try again; still stuck, send the taskID to a QM. Only the last message showing? **Turn on search history.** PDF: right-click → **Print** → **Save as PDF** (`trajectory_a.pdf`).
+> 💡 **TL;DR for AI Mode.** Share link not working? Turn off **SafeSearch** (top of the chat → profile → SafeSearch → off), then try again; still stuck, send the taskID to a QM. Only the last message showing? **Turn on search history.** Save the chat with **Save As → Web Page, Single File** (`.mhtml`), not Print to PDF.
 
 Full step-by-step is in the Instructions (Materials page), section 2, "Reading your task row".

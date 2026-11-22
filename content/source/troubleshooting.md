@@ -65,7 +65,7 @@ Check the **Scenario Details** step of your task before you start.
 **TL;DR for AI Mode tasks**
 
 - **Share link not working?** Turn off **SafeSearch** (top of the chat → profile → SafeSearch → off), then try again. Still stuck? Send the **taskID** to a QM in the War Room or community.
-- **PDF:** no extension any more. **Right-click the page → Print → Save as PDF**, name it **trajectory_a.pdf**.
+- **Saving the chat:** use **Save As → Web Page, Single File** (`.mhtml`) in Chrome, not Print to PDF (printed PDFs trim long messages).
 - **Only the last message showing?** Turn on **search history**.
 - Select **Gemini 4 Hydrogen** and capture the Model Check screenshot with **AI Mode** visible before Turn 1.
 
@@ -81,23 +81,22 @@ Google Workspace is **off by default**, so AI Mode can't send emails by the end 
 
 Full steps are in the Instructions (Materials), section 2.
 
-## 🚨 Before you print an AI Mode PDF: expand every message
+## 💾 Save the AI Mode conversation (Web Page, Single File)
 
-When you print an AI Mode conversation, Google shrinks your longer messages down to two lines ending in **"…"**. The PDF looks fine at a glance, but half of what you wrote is gone, and **that PDF fails too**.
+**We've replaced printing to PDF with saving the page as a single file (`.mhtml`).** A printed PDF trims long messages to "…" and was the #1 send-back; a single-file save captures the whole conversation.
 
-Before you press **Ctrl + P / ⌘ + P**:
+1. Open the chat in **Chrome**.
+2. Scroll from the first message to the last so **every turn loads**.
+3. Right-click an empty area of the page and choose **Save As…** (or **⌘S** / **Ctrl+S**).
+4. In **Format**, choose **Web Page, Single File** (one `.mhtml` file).
+5. Enter a filename (for example `trajectory_a`) and click **Save**.
+6. **Reopen the saved file in Chrome** and check every user prompt and reply is visible. Then upload it.
 
-1. Scroll through the whole conversation, top to bottom.
-2. Click each of your messages to expand it until the full text shows, with **no "…" at the end**.
-3. Only then **Print → Save as PDF**. Use **Save as PDF**, not "Microsoft Print to PDF", a screenshot, or an image print — those cut lines at page breaks.
-4. Open the PDF and check:
-   - every one of your messages is there in full, with nothing ending in "…"
-   - no message is cut off between pages
-   - every Gemini reply is complete
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="media/videos/save-mhtml.mov" />
+</video>
 
-⚠️ If even one message is cut or missing, **don't upload** — expand and print again. Already uploaded a print with "…" in it? Fix it now, before it comes back to you.
-
-**Expand → print → check → upload.** Thirty seconds that saves your task.
+[Open the video](media/videos/save-mhtml.mov) · [See an example saved file](media/samples/aimode-example.html)
 
 ## 💳 Payment & credit card
 
