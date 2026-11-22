@@ -38,6 +38,24 @@ function getQuickRef(locale: string): string {
   return '';
 }
 
+function getLatest(locale: string): string {
+  const paths =
+    locale !== 'en'
+      ? [
+          path.join(process.cwd(), 'content', 'translations', locale, 'common-errors-latest.md'),
+          path.join(process.cwd(), 'content', 'source', 'common-errors-latest.md'),
+        ]
+      : [path.join(process.cwd(), 'content', 'source', 'common-errors-latest.md')];
+  for (const p of paths) {
+    try {
+      if (fs.existsSync(p)) return renderFull(fs.readFileSync(p, 'utf8'));
+    } catch {
+      /* try next candidate */
+    }
+  }
+  return '';
+}
+
 export default async function CommonErrorsPage({
   params,
 }: {
@@ -51,6 +69,7 @@ export default async function CommonErrorsPage({
   const t = await getTranslations({ locale, namespace: 'commonErrors' });
   const errors = await getCommonErrors(locale);
   const quickRefHtml = getQuickRef(locale);
+  const latestHtml = getLatest(locale);
 
   // Divergence note for slide 13: the deck lists Country fit as tie-breaker 1,
   // but the Instructions are canonical. Link straight to §11 in the QC spec.
@@ -79,6 +98,18 @@ export default async function CommonErrorsPage({
       />
 
       <FallbackNotice show={errors.isFallback} />
+
+      {/* Top send-backs from the latest batches */}
+      {latestHtml && (
+        <section aria-labelledby="latest-heading" style={{ marginBottom: '40px' }}>
+          <h2 id="latest-heading" style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-text-primary)', margin: '0 0 14px' }}>
+            {t('latestHeading')}
+          </h2>
+          <div className="doc-card" style={{ borderLeft: '4px solid var(--color-amber-500)' }}>
+            <Prose html={latestHtml} />
+          </div>
+        </section>
+      )}
 
       {/* Quick reference — scan this before the detailed slides */}
       {quickRefHtml && (

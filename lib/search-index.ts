@@ -55,6 +55,7 @@ export function buildSearchIndex(): SearchEntry[] {
 
   const headings = [
     ...headingsFrom('instructions.md', '/materials', 'Materials'),
+    ...headingsFrom('common-errors-latest.md', '/common-errors', 'Common Errors'),
     ...headingsFrom('common-errors-quickref.md', '/common-errors', 'Common Errors'),
     ...headingsFrom('task-types.md', '/accounts', 'Accounts & Setup'),
     ...headingsFrom('troubleshooting.md', '/troubleshooting', 'Troubleshooting'),
