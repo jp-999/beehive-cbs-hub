@@ -14,6 +14,7 @@
     "qcSpec": "QC Spec Rubric",
     "memoryGuide": "Turn off memory",
     "aiModeVsApp": "AI Mode vs Gemini App",
+    "aimQcSpec": "QC Spec (AI Mode vs App)",
     "commonErrors": "Common Errors",
     "examples": "Examples",
     "troubleshooting": "Troubleshooting",
@@ -117,6 +118,8 @@
     "memoryGuideBreadcrumb": "Turn off memory",
     "aiModeVsAppLink": "AI Mode vs Gemini App",
     "aiModeVsAppBreadcrumb": "AI Mode vs Gemini App",
+    "aimQcSpecLink": "QC Spec (AI Mode vs App)",
+    "aimQcSpecBreadcrumb": "QC Spec (AI Mode vs Gemini App)",
     "stageComingSoon": "Coming soon."
   },
   "rubric": {
