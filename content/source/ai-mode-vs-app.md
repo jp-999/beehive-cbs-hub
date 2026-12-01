@@ -51,7 +51,7 @@ If you have done regular Beehive tasks, this is what is different in these ones.
 | Rubric, country fit, ranking | Yes | None of them |
 | Turns | Follow every next step until the goal is met | **5 turns maximum.** You don't have to cover every next step |
 | Attachments and surface | Files when the task has them, Web or Mobile | No attachments. Desktop web only |
-| Export | Trajectory JSON (comparison tasks) | **Trajectory PDF** for each product, exported with AI Exporter |
+| Export | Trajectory JSON (comparison tasks) | **Trajectory PDF** for each product (AI Mode: saved from Chrome and turned into a PDF with Claude or another LLM; Gemini App: exported with AI Exporter) |
 | Issue tags | L2 sub-dimension + [L3 loss tag] | Q1 factuality tags and Q2 source tags (sections 7 and 8) |
 | Details line | #1: [L3 tag] - what happened | **#1: [Tag] - what was wrong \| Turns: 1, 3** |
 
@@ -60,7 +60,7 @@ If you have done regular Beehive tasks, this is what is different in these ones.
 
 ## Read this first
 
-| **🚨 READ THIS FIRST: the rules for every task**<br>**Gemini 4 Hydrogen in both products.** In the Gemini App, select Chat mode, not Task mode.<br>**Right product, right place.** AI Mode runs on google.com/ai. The Gemini App runs on gemini.google.com in Chat mode. Never swap them.<br>**Turn 1 word for word.** Send the initial prompt exactly as written, in both products. Don't edit, shorten or translate it.<br>**Never go past turn 5.** QA counts the turns in your trajectory PDF and flags anything longer.<br>**Model screenshot before you send.** Hydrogen and the mode visible, your prompt typed but not sent.<br>**Public share links only.** Copy them from Share. The browser address bar is not a share link. |
+| **🚨 READ THIS FIRST: the rules for every task**<br>**Gemini 4 Hydrogen in both products.** In the Gemini App, select Chat mode, not Task mode, and leave the thinking level on Default.<br>**Right product, right place.** AI Mode runs on google.com/ai. The Gemini App runs on gemini.google.com in Chat mode. Never swap them.<br>**Turn 1 word for word.** Send the initial prompt exactly as written, in both products. Don't edit, shorten or translate it.<br>**Never go past turn 5.** QA counts the turns in your trajectory PDF and flags anything longer.<br>**Model screenshot before you send.** Hydrogen and the mode visible, your prompt typed but not sent.<br>**Public share links only.** Copy them from Share. The browser address bar is not a share link. |
 | --- |
 
 ## 2. Before you start
@@ -68,7 +68,7 @@ If you have done regular Beehive tasks, this is what is different in these ones.
 | **Product** | **Where** | **Mode and model** | **Share link looks like** |
 | --- | --- | --- | --- |
 | **Google AI Mode** | google.com/ai | AI Mode · Gemini 4 Hydrogen | https://share.google/aimode/… |
-| **Gemini App** | gemini.google.com | **Chat mode, NOT Task mode** · Gemini 4 Hydrogen | https://g.co/gemini/share/… or https://gemini.google.com/share/… |
+| **Gemini App** | gemini.google.com | **Chat mode, NOT Task mode** · Gemini 4 Hydrogen · Thinking level: Default | https://g.co/gemini/share/…, https://gemini.google.com/share/… or https://share.gemini.google/… |
 
 Before you claim a task:
 
@@ -76,7 +76,7 @@ Before you claim a task:
 
 - **Your assigned demo account****, signed in to both products.**
 
-- **AI Exporter** **installed (https://saveai.net/), for the trajectory PDFs.**
+- **AI Exporter** **installed (https://saveai.net/), for the Gemini App trajectory PDF.** For the AI Mode PDF you need Chrome on a computer and Claude (the Claude Max account created for Beehive) or another LLM of your choice.
 
 - **A screen recorder****, or be ready to take a screenshot of each conversation.**
 
@@ -105,7 +105,7 @@ Do this in each product, one after the other:
 
 - **Open a new conversation** **in the product, signed in with your demo account.**
 
-- **Select Gemini 4 Hydrogen.** **In the Gemini App, also select** **Chat mode****.**
+- **Select Gemini 4 Hydrogen.** **In the Gemini App, also select** **Chat mode****. Leave the thinking level on** **Default****.**
 
 - **Paste the initial prompt** **into the box. Don't send it yet.**
 
@@ -117,7 +117,21 @@ Do this in each product, one after the other:
 
 - **Stop at turn 5 at the latest****, even if the goal isn't reached. Rate what you saw.**
 
-- **Click Share and copy the public link.** **Then export the trajectory PDF with AI Exporter.**
+- **Click Share and copy the public link.** **Then save the trajectory PDF: in the Gemini App, export it with AI Exporter; in AI Mode, follow "Saving the AI Mode trajectory PDF" below.**
+
+**Saving the AI Mode trajectory PDF (trajectory_aim.pdf)**
+
+**This applies to AI Mode only. The Gemini App PDF is still exported with AI Exporter.**
+
+**1. Export the chat as MHTML.** **Open the completed conversation in Chrome on a computer. Scroll from your first prompt to the final reply and click Show more on every shortened message. Press Ctrl+S on Windows or ⌘S on Mac, choose Web Page, Single File, and save the .mhtml file. Do not send any more messages after saving.**
+
+**2. Attach it to Claude or any other LLM of choice (if you use GEMINI do it in a new chat).** If you use Claude, sign in with the Claude Max account created for Beehive. Attach the .mhtml file you just saved and send this exact prompt with the attachment:
+
+**Create a downloadable PDF from the transcript below. Include every user message and Gemini reply in full, in the original language and order. Preserve the wording, speaker labels, lists, tables and code. Include only the transcript in the PDF.**
+
+**3. Download and check the PDF.** **Compare it with the original chat. Make sure every prompt and reply appears in full and in order, including the ends of long messages and text across page breaks.**
+
+**4. Upload only trajectory_aim.pdf.** **Rename the downloaded PDF if needed, then attach it to the AI Mode trajectory PDF field.**
 
 | 🚨  **One turn = one message you send + the model's reply.** Turn 1 is the initial prompt. Never go past turn 5 in either product. |
 | --- |
@@ -151,9 +165,9 @@ Upload these four items for AI Mode, then the same four for the Gemini App.
 | **Upload** | **What it must show** | **Don't** |
 | --- | --- | --- |
 | **Model screenshot** (1 PNG or JPG) | Taken **before you send Turn 1**: Gemini 4 Hydrogen selected, AI Mode (label or google.com/ai) or Chat mode, and your typed prompt | Take it after sending, or show Task mode |
-| **Conversation link** | The public link from **Share**: share.google/aimode/… for AI Mode, g.co/gemini/share/… or gemini.google.com/share/… for the App | Paste the browser address bar |
+| **Conversation link** | The public link from **Share**: share.google/aimode/… for AI Mode, g.co/gemini/share/…, gemini.google.com/share/… or share.gemini.google/… for the App | Paste the browser address bar |
 | **Screen recording** | A recording of the whole conversation, or a screenshot of it (MP4, MOV, WEBM, GIF, PNG or JPG) | Put the model screenshot here: it has its own field |
-| **Trajectory PDF** | The whole conversation, exported with AI Exporter (https://saveai.net/). Name it **trajectory_aim.pdf** or **trajectory_app.pdf** | Upload a PDF with missing turns, or the other product's PDF |
+| **Trajectory PDF** | The whole conversation. AI Mode: saved as MHTML in Chrome and turned into a PDF in Claude or another LLM (see section 4). Gemini App: exported with AI Exporter (https://saveai.net/). Name them **trajectory_aim.pdf** or **trajectory_app.pdf** | Upload a PDF with missing turns, or the other product's PDF |
 
 ## 6. Checking the facts
 
@@ -290,7 +304,7 @@ At least 100 characters. Name specific claims and sources from each conversation
 
 ## 12. Pre-submission checklist
 
-| ☐ | Both conversations ran on **Gemini 4 Hydrogen**, the App in **Chat mode** |
+| ☐ | Both conversations ran on **Gemini 4 Hydrogen**, the App in **Chat mode**, thinking level on Default |
 | --- | --- |
 | ☐ | Turn 1 is the initial prompt, **word for word**, in both products |
 | ☐ | Neither conversation goes **past turn 5** (Turn-1 Only: 1 turn) |
