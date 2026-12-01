@@ -66,7 +66,7 @@ Check the **Scenario Details** step of your task before you start.
 **TL;DR for AI Mode tasks**
 
 - **Share link not working?** Turn off **SafeSearch** (top of the chat → profile → SafeSearch → off), then try again. Still stuck? Send the **taskID** to a QM in the War Room or community.
-- **Saving the chat:** use **Save As → Web Page, Single File** (`.mhtml`) in Chrome, not Print to PDF (printed PDFs trim long messages).
+- **The upload PDF:** export the chat as **MHTML** (Chrome → Save As → Web Page, Single File), then have **Claude** turn it into `trajectory_a.pdf` (see the section below). Don't print to PDF.
 - **Only the last message showing?** Turn on **search history**.
 - Select **Gemini 4 Hydrogen** and capture the Model Check screenshot with **AI Mode** visible before Turn 1.
 
@@ -82,22 +82,22 @@ Google Workspace is **off by default**, so AI Mode can't send emails by the end 
 
 Full steps are in the Instructions (Materials), section 2.
 
-## 💾 Save the AI Mode conversation (Web Page, Single File)
+## 💾 Make the AI Mode transcript PDF (MHTML → Claude → PDF)
 
-**We've replaced printing to PDF with saving the page as a single file (`.mhtml`).** A printed PDF trims long messages to "…" and was the #1 send-back; a single-file save captures the whole conversation.
+Printing to PDF trimmed long messages and was the #1 send-back. This solution generates a clean transcript PDF with no truncation.
 
-1. Open the chat in **Chrome**.
-2. Scroll from the first message to the last so **every turn loads**.
-3. Right-click an empty area of the page and choose **Save As…** (or **⌘S** / **Ctrl+S**).
-4. In **Format**, choose **Web Page, Single File** (one `.mhtml` file).
-5. Enter a filename (for example `trajectory_a`) and click **Save**.
-6. **Reopen the saved file in Chrome** and check every user prompt and reply is visible. Then upload it.
+1. **Export the chat as MHTML.** Open the completed conversation in **Chrome**. Scroll from your first prompt to Gemini's final reply and click **Show more** on every shortened message. Press **Ctrl+S** (Windows) / **⌘S** (Mac), choose **Web Page, Single File**, and save the `.mhtml` file.
+2. **Attach the MHTML to Claude.** Sign in with the **Claude Max account created for Beehive**. Open a new Claude chat and attach the `.mhtml` file you just saved.
+3. **Send this exact prompt** with the attachment:
+   > Create a downloadable PDF from the transcript below. Include every user message and Gemini reply in full, in the original language and order. Preserve the wording, speaker labels, lists, tables and code. Include only the transcript in the PDF.
+4. **Download and check the PDF.** Compare it with the original chat: every prompt and reply in full and in order, including the ends of long messages and text across page breaks.
+5. **Upload only `trajectory_a.pdf`.** Rename the downloaded PDF if needed, then attach it to the trajectory upload field.
 
 <video class="hub-video" controls preload="metadata" playsinline>
-  <source src="media/videos/save-mhtml.mov" />
+  <source src="media/videos/pdf-solution.mov" />
 </video>
 
-[Open the video](media/videos/save-mhtml.mov) · [See an example saved file](media/samples/aimode-example.html)
+[Open the video](media/videos/pdf-solution.mov)
 
 ## 💳 Payment & credit card
 

@@ -2,8 +2,8 @@ These are the mistakes behind most send-backs in the latest batches. A two-minut
 
 ### 📄 Gemini-only: PDFs
 
-- **Trimmed or collapsed PDFs are the #1 send-back.** Printing to PDF trims long messages, so **don't print** — in Chrome, right-click the page → **Save As… → Web Page, Single File** (`.mhtml`) and upload that file.
-- Before saving, scroll the whole chat so every turn loads. Then reopen the saved file: every **"You"** block must show your **own full text**, must not repeat the model's reply, end in "…", or be hidden under the input box.
+- **Trimmed or collapsed PDFs are the #1 send-back.** Don't print to PDF; it trims long messages. Export the chat as **MHTML** (Chrome → Save As → Web Page, Single File) and have **Claude** turn it into the transcript PDF (`trajectory_a.pdf`). See Troubleshooting for the steps.
+- Before exporting, scroll the whole chat and click **Show more** on every shortened message. Then check the PDF: every **"You"** block shows your **own full text** in full, with nothing truncated or cut across page breaks.
 - The link must be **`share.google/aimode/…`**. A **`share.gemini.google`** link means you ran it in the Gemini app, which is a **fail**.
 
 ### 🤖 Models and screenshots
