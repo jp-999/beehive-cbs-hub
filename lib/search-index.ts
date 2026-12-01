@@ -45,6 +45,7 @@ export function buildSearchIndex(): SearchEntry[] {
     { title: 'Onboarding', group: 'Page', href: '/onboarding', snippet: 'webinar video, getting started' },
     { title: 'Materials — Beehive Instructions', group: 'Page', href: '/materials', snippet: 'guidelines, rating template, task types' },
     { title: 'QC Spec Rubric', group: 'Page', href: '/materials/qc-spec', snippet: 'rubric dimensions, bands, scoring' },
+    { title: 'AI Mode vs Gemini App', group: 'Page', href: '/materials/ai-mode-vs-gemini-app', snippet: 'UK KR, two products, Gemini 4 Hydrogen, factuality, Q1 Q2 sources, side by side preference' },
     { title: 'Turn off memory', group: 'Page', href: '/materials/memory-guide', snippet: 'ChatGPT Claude Gemini memory off' },
     { title: 'Accounts & Setup', group: 'Page', href: '/accounts', snippet: 'email, Claude Max, ChatGPT Plus, demo account, task types, AI Mode' },
     { title: 'Common Errors', group: 'Page', href: '/common-errors', snippet: 'send-backs, quick reference, quiz' },
@@ -60,6 +61,7 @@ export function buildSearchIndex(): SearchEntry[] {
     ...headingsFrom('task-types.md', '/accounts', 'Accounts & Setup'),
     ...headingsFrom('troubleshooting.md', '/troubleshooting', 'Troubleshooting'),
     ...headingsFrom('memory-guide.md', '/materials/memory-guide', 'Materials'),
+    ...headingsFrom('ai-mode-vs-app.md', '/materials/ai-mode-vs-gemini-app', 'AI Mode vs Gemini App'),
   ];
 
   const examples: SearchEntry[] = EXAMPLES.map((e) => ({

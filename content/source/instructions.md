@@ -128,6 +128,8 @@ Tasks now come in two types. Check the Scenario Details step of your task to see
 
 - **Single-model tasks (Google AI Mode, Gemini 4 Hydrogen):** the Scenario Details step shows "🤖 MODEL — GOOGLE AI MODE, GEMINI 4 HYDROGEN". You chat with one model only, so you rate one model and there is no ranking step.
 
+> UK and KR also have a separate task type, **AI Mode vs Gemini App** (two products on Gemini 4 Hydrogen, factuality only). It has its own guide: open it from Materials, "AI Mode vs Gemini App".
+
 ### Single-model task: what to do NEW
 
 - **Go to https://google.com/ai** and run the whole conversation there. Sign in with your assigned demo account and select **Gemini 4 Hydrogen** before you send Turn 1. There is no Task mode: just select the model.

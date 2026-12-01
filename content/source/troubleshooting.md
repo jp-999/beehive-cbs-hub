@@ -61,6 +61,7 @@ Check the **Scenario Details** step of your task before you start.
 
 - **Comparison task (3 models):** run Gemini at **gemini.google.com** (web) or the **Gemini app** (mobile), with auto model selection turned off.
 - **Single-model task** (Scenario Details shows **🤖 MODEL — GOOGLE AI MODE, GEMINI 4 HYDROGEN**): run the whole chat in **Google Search → AI Mode** (web) or the **Google app** (mobile). **Do not** use the Gemini app or gemini.google.com for this type.
+- **AI Mode vs Gemini App (UK & KR):** two products on Gemini 4 Hydrogen (AI Mode and the Gemini App in Chat mode), factuality only, no ranking. See its own guide under Materials, "AI Mode vs Gemini App".
 
 **TL;DR for AI Mode tasks**
 

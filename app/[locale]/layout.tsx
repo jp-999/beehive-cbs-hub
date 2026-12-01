@@ -53,6 +53,7 @@ export default async function LocaleLayout({
       items: [
         { label: tNav('materials'), href: '/materials' as const },
         { label: tNav('qcSpec'), href: '/materials/qc-spec' as const },
+        { label: tNav('aiModeVsApp'), href: '/materials/ai-mode-vs-gemini-app' as const },
         { label: tNav('commonErrors'), href: '/common-errors' as const },
         { label: tNav('examples'), href: '/examples' as const },
         { label: tNav('memoryGuide'), href: '/materials/memory-guide' as const },
