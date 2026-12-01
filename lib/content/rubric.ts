@@ -180,3 +180,24 @@ export const getRubric = cache(
     }
   },
 );
+
+export const getAimRubric = cache(
+  async (locale: Locale): Promise<Localized<RubricDoc>> => {
+    const file = readContent(locale, 'aim-qc-spec.md');
+    if (locale !== 'en' && file.isFallback) {
+      console.warn(`[rubric] Falling back to English for locale: ${locale}`);
+    }
+    try {
+      const doc = parseRubric(file.text);
+      return { ...doc, contentLocale: file.contentLocale, isFallback: file.isFallback };
+    } catch (err) {
+      if (file.isFallback) {
+        console.warn('[rubric] AIM translation parse failed, using English:', err);
+        const enFile = readContent('en', 'aim-qc-spec.md');
+        const doc = parseRubric(enFile.text);
+        return { ...doc, contentLocale: 'en', isFallback: true };
+      }
+      throw err;
+    }
+  },
+);
