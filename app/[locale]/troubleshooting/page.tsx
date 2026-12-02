@@ -31,7 +31,6 @@ export default async function TroubleshootingPage({
 
   const t = await getTranslations({ locale, namespace: 'troubleshooting' });
   const body = getPageMd(locale, 'troubleshooting.md');
-  const replacement = getPageMd(locale, 'replacement-account.md');
   const { warRoom, dashboard, outlierCommunity, demoAccountClaim } = siteConfig.links;
 
   return (
@@ -61,12 +60,6 @@ export default async function TroubleshootingPage({
               {t('demo.cta')} <span aria-hidden="true">↗</span>
             </a>
           </p>
-        )}
-
-        {replacement && (
-          <section style={{ ...cardStyle, borderLeft: '4px solid var(--color-amber-500)' }}>
-            <Prose html={replacement} />
-          </section>
         )}
 
         {body && (

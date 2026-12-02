@@ -32,40 +32,6 @@
     "ctaExamples": "Beispiele ansehen",
     "mascotAlt": "Buzz, das Bienen-Maskottchen"
   },
-  "sections": {
-    "onboarding": {
-      "title": "Onboarding",
-      "description": "Lies deine Aufgabenzeile, schließe die Einrichtung ab und lerne den Einreichungsablauf."
-    },
-    "materials": {
-      "title": "Materialien",
-      "description": "Die vollständigen Beehive-Anweisungen und die QC-Spec-Rubrik."
-    },
-    "accounts": {
-      "title": "Konten & Einrichtung",
-      "description": "Neue E-Mail einrichten, Claude Max 5x + ChatGPT Plus kaufen und dein Demo-Konto konfigurieren."
-    },
-    "common-errors": {
-      "title": "Häufige Fehler",
-      "description": "Interaktive SxSxS-Präsentation der häufigen Fehler — Gruppen Redo und Form Error."
-    },
-    "examples": {
-      "title": "Beispiele",
-      "description": "Von der QC bewertete Beispiele mit Satisfaction, Issues, Rubric und Country fit."
-    },
-    "troubleshooting": {
-      "title": "Fehlerbehebung",
-      "description": "Lösungen für Demo-Konten sowie Zahlungs- und Kreditkartenprobleme."
-    },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "Tritt dem Beehive-Kanal für Neuigkeiten, Updates und die War Room bei."
-    },
-    "contact": {
-      "title": "Wer zu kontaktieren ist",
-      "description": "Finde deine QMs, die War Room, den Community-Link und das Dashboard."
-    }
-  },
   "home": {
     "cardGridLabel": "Hub-Bereiche"
   },
@@ -163,25 +129,11 @@
     "comingSoon": "Ausgearbeitete Beispiele werden vorbereitet.",
     "stageComingSoon": "Bald verfügbar."
   },
-  "accounts": {
-    "title": "Konten & Einrichtung",
-    "description": "Neue E-Mail, Claude Max 5x, ChatGPT Plus und Demo-Konto-Einrichtung.",
-    "breadcrumbHome": "Start",
-    "breadcrumbSelf": "Konten & Einrichtung",
-    "stageComingSoon": "Bald verfügbar."
-  },
   "troubleshooting": {
-    "title": "Fehlerbehebung",
-    "description": "Lösungen für häufige Blocker — dein Demo-Konto sowie Zahlungs- und Kreditkartenprobleme.",
     "breadcrumbHome": "Start",
-    "breadcrumbSelf": "Fehlerbehebung",
     "demo": {
       "title": "Demo-Konto",
       "body": "Du kannst dein Demo-Konto nicht öffnen, beanspruchen oder laden, oder es lässt dich die Aufgabe nicht starten."
-    },
-    "payment": {
-      "title": "Zahlung & Kreditkarte",
-      "body": "Deine Karte wurde abgelehnt, die Abrechnung zeigt einen Fehler, oder du musst eine Zahlungsmethode hinzufügen oder ändern."
     },
     "helpTitle": "Immer noch blockiert? Hol dir Hilfe",
     "helpBody": "Das Team ist jetzt in diesen Kanälen — melde dich mit einer kurzen Beschreibung und einem Screenshot:",

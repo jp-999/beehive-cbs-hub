@@ -32,40 +32,6 @@
     "ctaExamples": "예시 보기",
     "mascotAlt": "꿀벌 마스코트 Buzz"
   },
-  "sections": {
-    "onboarding": {
-      "title": "온보딩",
-      "description": "작업 행을 읽고, 설정을 완료하고, 제출 절차를 익히세요."
-    },
-    "materials": {
-      "title": "자료",
-      "description": "전체 Beehive 지침과 QC Spec 루브릭."
-    },
-    "accounts": {
-      "title": "계정 및 설정",
-      "description": "새 이메일 설정, Claude Max 5x + ChatGPT Plus 구매, 데모 계정 설정."
-    },
-    "common-errors": {
-      "title": "자주 발생하는 오류",
-      "description": "SxSxS 자주 발생하는 오류의 인터랙티브 자료 — Redo 및 Form Error 그룹."
-    },
-    "examples": {
-      "title": "예시",
-      "description": "QC가 채점한 작업 예시. satisfaction, issues, rubric, country fit 포함."
-    },
-    "troubleshooting": {
-      "title": "문제 해결",
-      "description": "데모 계정과 결제·신용카드 문제 해결 방법."
-    },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "뉴스, 업데이트, War Room을 위해 Beehive 채널에 참여하세요."
-    },
-    "contact": {
-      "title": "문의처",
-      "description": "담당 QM, War Room, 커뮤니티 링크, 대시보드를 찾아보세요."
-    }
-  },
   "home": {
     "cardGridLabel": "허브 섹션"
   },
@@ -163,25 +129,11 @@
     "comingSoon": "작업 예시를 준비 중입니다.",
     "stageComingSoon": "곧 제공됩니다."
   },
-  "accounts": {
-    "title": "계정 및 설정",
-    "description": "새 이메일, Claude Max 5x, ChatGPT Plus, 데모 계정 설정.",
-    "breadcrumbHome": "홈",
-    "breadcrumbSelf": "계정 및 설정",
-    "stageComingSoon": "곧 제공됩니다."
-  },
   "troubleshooting": {
-    "title": "문제 해결",
-    "description": "자주 발생하는 장애 해결 방법 — 데모 계정과 결제·신용카드 문제.",
     "breadcrumbHome": "홈",
-    "breadcrumbSelf": "문제 해결",
     "demo": {
       "title": "데모 계정",
       "body": "데모 계정을 열거나, 받거나, 불러올 수 없거나 작업을 시작할 수 없는 경우."
-    },
-    "payment": {
-      "title": "결제 및 신용카드",
-      "body": "카드가 거절되었거나, 청구에 오류가 표시되거나, 결제 수단을 추가·변경해야 하는 경우."
     },
     "helpTitle": "여전히 막혔나요? 도움받기",
     "helpBody": "팀은 지금 다음 채널에 있습니다. 간단한 설명과 스크린샷과 함께 문의하세요:",

@@ -32,40 +32,6 @@
     "ctaExamples": "Voir les exemples",
     "mascotAlt": "Buzz, la mascotte abeille"
   },
-  "sections": {
-    "onboarding": {
-      "title": "Intégration",
-      "description": "Lisez votre ligne de tâche, terminez la configuration et apprenez le flux de soumission."
-    },
-    "materials": {
-      "title": "Ressources",
-      "description": "Les consignes Beehive complètes et la grille QC Spec."
-    },
-    "accounts": {
-      "title": "Comptes et configuration",
-      "description": "Création d'un nouvel e-mail, achat de Claude Max 5x + ChatGPT Plus et configuration de votre compte démo."
-    },
-    "common-errors": {
-      "title": "Erreurs courantes",
-      "description": "Présentation interactive des erreurs courantes SxSxS — groupes Redo et Form Error."
-    },
-    "examples": {
-      "title": "Exemples",
-      "description": "Exemples corrigés notés par la QC, avec satisfaction, issues, rubric et country fit."
-    },
-    "troubleshooting": {
-      "title": "Dépannage",
-      "description": "Solutions pour les comptes démo et les problèmes de paiement ou de carte bancaire."
-    },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "Rejoignez le canal Beehive pour les actualités, les mises à jour et la War Room."
-    },
-    "contact": {
-      "title": "Qui contacter",
-      "description": "Trouvez vos QM, la War Room, le lien de la communauté et le tableau de bord."
-    }
-  },
   "home": {
     "cardGridLabel": "Sections du hub"
   },
@@ -163,25 +129,11 @@
     "comingSoon": "Les exemples corrigés sont en préparation.",
     "stageComingSoon": "Bientôt disponible."
   },
-  "accounts": {
-    "title": "Comptes et configuration",
-    "description": "Nouvel e-mail, Claude Max 5x, ChatGPT Plus et configuration du compte démo.",
-    "breadcrumbHome": "Accueil",
-    "breadcrumbSelf": "Comptes et configuration",
-    "stageComingSoon": "Bientôt disponible."
-  },
   "troubleshooting": {
-    "title": "Dépannage",
-    "description": "Solutions aux blocages courants — votre compte démo et les problèmes de paiement ou de carte bancaire.",
     "breadcrumbHome": "Accueil",
-    "breadcrumbSelf": "Dépannage",
     "demo": {
       "title": "Compte démo",
       "body": "Vous n'arrivez pas à ouvrir, réclamer ou charger votre compte démo, ou il ne vous laisse pas démarrer la tâche."
-    },
-    "payment": {
-      "title": "Paiement et carte bancaire",
-      "body": "Votre carte a été refusée, la facturation affiche une erreur, ou vous devez ajouter ou modifier un moyen de paiement."
     },
     "helpTitle": "Toujours bloqué ? Obtenez de l'aide",
     "helpBody": "L'équipe est disponible sur ces canaux — contactez-la avec une brève description et une capture d'écran :",

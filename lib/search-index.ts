@@ -2,11 +2,10 @@ import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
 import GithubSlugger from 'github-slugger';
-import { EXAMPLES } from '@/lib/examples-data';
 
 export interface SearchEntry {
   title: string;
-  group: string; // where it lives, e.g. "Materials", "Troubleshooting"
+  group: string; // where it lives, e.g. "Task guide", "Common Errors"
   href: string; // locale-agnostic internal path, e.g. "/materials#slug"
   snippet?: string;
 }
@@ -42,36 +41,24 @@ function headingsFrom(file: string, basePath: string, group: string): SearchEntr
 
 export function buildSearchIndex(): SearchEntry[] {
   const pages: SearchEntry[] = [
-    { title: 'Onboarding', group: 'Page', href: '/onboarding', snippet: 'webinar video, getting started' },
-    { title: 'Materials — Beehive Instructions', group: 'Page', href: '/materials', snippet: 'guidelines, rating template, task types' },
-    { title: 'QC Spec Rubric', group: 'Page', href: '/materials/qc-spec', snippet: 'rubric dimensions, bands, scoring' },
-    { title: 'AI Mode vs Gemini App', group: 'Page', href: '/materials/ai-mode-vs-gemini-app', snippet: 'UK KR, two products, Gemini 4 Hydrogen, factuality, Q1 Q2 sources, side by side preference' },
-    { title: 'QC Spec (AI Mode vs Gemini App)', group: 'Page', href: '/materials/aim-qc-spec', snippet: 'V16 audit rubric, dimensions, fail non-fail no issues, how QC scores the new tasks' },
-    { title: 'Turn off memory', group: 'Page', href: '/materials/memory-guide', snippet: 'ChatGPT Claude Gemini memory off' },
-    { title: 'Accounts & Setup', group: 'Page', href: '/accounts', snippet: 'email, Claude Max, ChatGPT Plus, demo account, task types, AI Mode' },
-    { title: 'Common Errors', group: 'Page', href: '/common-errors', snippet: 'send-backs, quick reference, quiz' },
-    { title: 'Examples', group: 'Page', href: '/examples', snippet: 'worked tasks, clean passes, common failures' },
-    { title: 'Troubleshooting', group: 'Page', href: '/troubleshooting', snippet: 'demo account, credit card, courses, AI Mode, SafeSearch, Workspace' },
+    { title: 'Onboarding', group: 'Page', href: '/onboarding', snippet: 'intro video, getting started, demo account' },
+    { title: 'Task guide — AI Mode vs Gemini App', group: 'Page', href: '/materials/ai-mode-vs-gemini-app', snippet: 'two products, Gemini 4 Hydrogen, factuality, Q1 Q2 sources, side by side preference' },
+    { title: 'QC Spec', group: 'Page', href: '/materials/aim-qc-spec', snippet: 'V16 audit rubric, dimensions, fail non-fail no issues, how QC scores the new tasks' },
+    { title: 'Common Errors', group: 'Page', href: '/common-errors', snippet: 'top QC fails, send-backs, mistakes to avoid' },
+    { title: 'Examples', group: 'Page', href: '/examples', snippet: 'worked examples, weak vs strong issue lines, preference, follow-ups' },
+    { title: 'Webinars', group: 'Page', href: '/webinars', snippet: 'live sessions, dates, times, recordings' },
+    { title: 'Help & demo account', group: 'Page', href: '/troubleshooting', snippet: 'demo account, AI Mode transcript PDF, MHTML, SafeSearch, War Room' },
     { title: 'Who to Contact', group: 'Page', href: '/contact', snippet: 'QMs, War Room, dashboard, community' },
   ];
 
   const headings = [
-    ...headingsFrom('instructions.md', '/materials', 'Materials'),
-    ...headingsFrom('common-errors-latest.md', '/common-errors', 'Common Errors'),
-    ...headingsFrom('common-errors-quickref.md', '/common-errors', 'Common Errors'),
-    ...headingsFrom('task-types.md', '/accounts', 'Accounts & Setup'),
-    ...headingsFrom('troubleshooting.md', '/troubleshooting', 'Troubleshooting'),
-    ...headingsFrom('memory-guide.md', '/materials/memory-guide', 'Materials'),
-    ...headingsFrom('ai-mode-vs-app.md', '/materials/ai-mode-vs-gemini-app', 'AI Mode vs Gemini App'),
-    ...headingsFrom('aim-qc-spec.md', '/materials/aim-qc-spec', 'QC Spec (AI Mode vs Gemini App)'),
+    ...headingsFrom('ai-mode-vs-app.md', '/materials/ai-mode-vs-gemini-app', 'Task guide'),
+    ...headingsFrom('aim-qc-spec.md', '/materials/aim-qc-spec', 'QC Spec'),
+    ...headingsFrom('common-errors-aim.md', '/common-errors', 'Common Errors'),
+    ...headingsFrom('examples-aim.md', '/examples', 'Examples'),
+    ...headingsFrom('webinars.md', '/webinars', 'Webinars'),
+    ...headingsFrom('troubleshooting.md', '/troubleshooting', 'Help'),
   ];
 
-  const examples: SearchEntry[] = EXAMPLES.map((e) => ({
-    title: e.title,
-    group: 'Examples',
-    href: `/examples/${e.slug}`,
-    snippet: e.finding,
-  }));
-
-  return [...pages, ...headings, ...examples];
+  return [...pages, ...headings];
 }

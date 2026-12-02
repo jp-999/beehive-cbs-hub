@@ -125,8 +125,8 @@ export default async function OnboardingPage({
           <h2 style={{ margin: '0 0 6px', fontSize: '1.15rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>{t('nextStepsTitle')}</h2>
           <p style={{ margin: '0 0 12px', color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>{t('nextStepsBody')}</p>
           <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '8px', color: 'var(--color-text-secondary)', fontSize: '0.9rem' }}>
-            <li><Link href="/accounts" style={linkStyle}>{t('stepAccounts')}</Link></li>
-            <li><Link href="/materials" style={linkStyle}>{t('stepMaterials')}</Link></li>
+            <li><Link href="/materials/ai-mode-vs-gemini-app" style={linkStyle}>{t('stepGuide')}</Link></li>
+            <li><Link href="/materials/aim-qc-spec" style={linkStyle}>{t('stepQcSpec')}</Link></li>
             <li><Link href="/common-errors" style={linkStyle}>{t('stepCommonErrors')}</Link></li>
           </ul>
         </section>

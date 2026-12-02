@@ -44,20 +44,23 @@ export default async function LocaleLayout({
       label: tNav('groupStart'),
       items: [
         { label: tNav('onboarding'), href: '/onboarding' as const },
-        { label: tNav('accounts'), href: '/accounts' as const },
+        { label: tNav('webinars'), href: '/webinars' as const },
       ],
     },
     {
-      id: 'guidelines',
-      label: tNav('groupGuidelines'),
+      id: 'task',
+      label: tNav('groupTask'),
       items: [
-        { label: tNav('materials'), href: '/materials' as const },
-        { label: tNav('qcSpec'), href: '/materials/qc-spec' as const },
-        { label: tNav('aiModeVsApp'), href: '/materials/ai-mode-vs-gemini-app' as const },
+        { label: tNav('guide'), href: '/materials/ai-mode-vs-gemini-app' as const },
         { label: tNav('aimQcSpec'), href: '/materials/aim-qc-spec' as const },
+      ],
+    },
+    {
+      id: 'quality',
+      label: tNav('groupQuality'),
+      items: [
         { label: tNav('commonErrors'), href: '/common-errors' as const },
         { label: tNav('examples'), href: '/examples' as const },
-        { label: tNav('memoryGuide'), href: '/materials/memory-guide' as const },
       ],
     },
     {
@@ -70,8 +73,8 @@ export default async function LocaleLayout({
     },
   ];
 
-  const oc = siteConfig.links.outlierCommunity;
-  const community = oc.status === 'ready' ? { label: tNav('outlierCommunity'), href: oc.value } : null;
+  const wr = siteConfig.links.warRoom;
+  const community = wr.status === 'ready' ? { label: tNav('warRoom'), href: wr.value } : null;
 
   const searchEntries = buildSearchIndex();
   const searchStrings = {

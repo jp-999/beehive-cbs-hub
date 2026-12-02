@@ -32,40 +32,6 @@
     "ctaExamples": "Ver exemplos",
     "mascotAlt": "Buzz, o mascote abelha"
   },
-  "sections": {
-    "onboarding": {
-      "title": "Integração",
-      "description": "Leia a linha da sua tarefa, conclua a configuração e aprenda o fluxo de envio."
-    },
-    "materials": {
-      "title": "Materiais",
-      "description": "As Instruções completas do Beehive e a rubrica QC Spec."
-    },
-    "accounts": {
-      "title": "Contas e configuração",
-      "description": "Criar novo e-mail, comprar Claude Max 5x + ChatGPT Plus e configurar sua conta demo."
-    },
-    "common-errors": {
-      "title": "Erros comuns",
-      "description": "Apresentação interativa de erros comuns SxSxS — grupos Redo e Form Error."
-    },
-    "examples": {
-      "title": "Exemplos",
-      "description": "Exemplos avaliados pela QC, com satisfaction, issues, rubric e country fit."
-    },
-    "troubleshooting": {
-      "title": "Solução de problemas",
-      "description": "Soluções para contas demo e problemas de pagamento ou cartão de crédito."
-    },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "Entre no canal Beehive para novidades, atualizações e a War Room."
-    },
-    "contact": {
-      "title": "Quem contatar",
-      "description": "Encontre seus QMs, a War Room, o link da comunidade e o painel."
-    }
-  },
   "home": {
     "cardGridLabel": "Seções do hub"
   },
@@ -163,25 +129,11 @@
     "comingSoon": "Os exemplos resolvidos estão em preparação.",
     "stageComingSoon": "Em breve."
   },
-  "accounts": {
-    "title": "Contas e configuração",
-    "description": "Novo e-mail, Claude Max 5x, ChatGPT Plus e configuração da conta demo.",
-    "breadcrumbHome": "Início",
-    "breadcrumbSelf": "Contas e configuração",
-    "stageComingSoon": "Em breve."
-  },
   "troubleshooting": {
-    "title": "Solução de problemas",
-    "description": "Soluções para os bloqueios comuns — sua conta demo e problemas de pagamento ou cartão de crédito.",
     "breadcrumbHome": "Início",
-    "breadcrumbSelf": "Solução de problemas",
     "demo": {
       "title": "Conta demo",
       "body": "Você não consegue abrir, reivindicar ou carregar sua conta demo, ou ela não deixa você iniciar a tarefa."
-    },
-    "payment": {
-      "title": "Pagamento e cartão de crédito",
-      "body": "Seu cartão foi recusado, a cobrança mostra um erro, ou você precisa adicionar ou alterar uma forma de pagamento."
     },
     "helpTitle": "Ainda travado? Peça ajuda",
     "helpBody": "A equipe está nestes canais agora — entre em contato com uma breve descrição e uma captura de tela:",

@@ -32,40 +32,6 @@
     "ctaExamples": "例を見る",
     "mascotAlt": "ミツバチのマスコット Buzz"
   },
-  "sections": {
-    "onboarding": {
-      "title": "オンボーディング",
-      "description": "タスク行を読み、セットアップを完了し、提出の流れを学びましょう。"
-    },
-    "materials": {
-      "title": "資料",
-      "description": "Beehive の完全な手順書と QC Spec ルーブリック。"
-    },
-    "accounts": {
-      "title": "アカウントとセットアップ",
-      "description": "新しいメールの設定、Claude Max 5x と ChatGPT Plus の購入、デモアカウントの設定。"
-    },
-    "common-errors": {
-      "title": "よくある誤り",
-      "description": "SxSxS のよくある誤りのインタラクティブな資料 — Redo と Form Error のグループ。"
-    },
-    "examples": {
-      "title": "例",
-      "description": "QC が採点した実例。satisfaction、issues、rubric、country fit 付き。"
-    },
-    "troubleshooting": {
-      "title": "トラブルシューティング",
-      "description": "デモアカウントや、支払い・クレジットカードの問題の解決方法。"
-    },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "ニュース、更新、War Room のために Beehive チャンネルに参加しましょう。"
-    },
-    "contact": {
-      "title": "連絡先",
-      "description": "担当 QM、War Room、コミュニティのリンク、ダッシュボードを見つけましょう。"
-    }
-  },
   "home": {
     "cardGridLabel": "ハブのセクション"
   },
@@ -163,25 +129,11 @@
     "comingSoon": "実例を準備中です。",
     "stageComingSoon": "近日公開。"
   },
-  "accounts": {
-    "title": "アカウントとセットアップ",
-    "description": "新しいメール、Claude Max 5x、ChatGPT Plus、デモアカウントのセットアップ。",
-    "breadcrumbHome": "ホーム",
-    "breadcrumbSelf": "アカウントとセットアップ",
-    "stageComingSoon": "近日公開。"
-  },
   "troubleshooting": {
-    "title": "トラブルシューティング",
-    "description": "よくある障害の解決方法 — デモアカウントと、支払い・クレジットカードの問題。",
     "breadcrumbHome": "ホーム",
-    "breadcrumbSelf": "トラブルシューティング",
     "demo": {
       "title": "デモアカウント",
       "body": "デモアカウントを開けない・取得できない・読み込めない、またはタスクを開始できない場合。"
-    },
-    "payment": {
-      "title": "支払いとクレジットカード",
-      "body": "カードが拒否された、請求にエラーが表示される、または支払い方法の追加・変更が必要な場合。"
     },
     "helpTitle": "まだ解決しませんか？ サポートを受ける",
     "helpBody": "チームは現在これらのチャンネルにいます。簡単な説明とスクリーンショットを添えて連絡してください:",

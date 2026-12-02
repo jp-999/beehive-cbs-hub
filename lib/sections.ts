@@ -2,12 +2,13 @@ import type { Placeholder } from '@/site.config';
 
 export type SectionId =
   | 'onboarding'
-  | 'materials'
-  | 'accounts'
+  | 'guide'
+  | 'qc-spec'
   | 'common-errors'
   | 'examples'
+  | 'webinars'
   | 'troubleshooting'
-  | 'outlier-community'
+  | 'war-room'
   | 'contact';
 
 export type IconName = string; // emoji or identifier
@@ -35,17 +36,17 @@ export const SECTIONS: Section[] = [
     inGrid: true,
   },
   {
-    id: 'materials',
-    target: { kind: 'internal', href: '/materials' },
-    icon: '📚',
+    id: 'guide',
+    target: { kind: 'internal', href: '/materials/ai-mode-vs-gemini-app' },
+    icon: '📋',
     inNav: true,
     inGrid: true,
   },
   {
-    id: 'accounts',
-    target: { kind: 'internal', href: '/accounts' },
-    icon: '💳',
-    inNav: false,
+    id: 'qc-spec',
+    target: { kind: 'internal', href: '/materials/aim-qc-spec' },
+    icon: '✅',
+    inNav: true,
     inGrid: true,
   },
   {
@@ -63,6 +64,13 @@ export const SECTIONS: Section[] = [
     inGrid: true,
   },
   {
+    id: 'webinars',
+    target: { kind: 'internal', href: '/webinars' },
+    icon: '🎥',
+    inNav: true,
+    inGrid: true,
+  },
+  {
     id: 'troubleshooting',
     target: { kind: 'internal', href: '/troubleshooting' },
     icon: '🛠️',
@@ -70,10 +78,10 @@ export const SECTIONS: Section[] = [
     inGrid: true,
   },
   {
-    id: 'outlier-community',
-    target: { kind: 'external', link: siteConfig.links.outlierCommunity },
-    icon: '🌐',
-    inNav: true,
+    id: 'war-room',
+    target: { kind: 'external', link: siteConfig.links.warRoom },
+    icon: '🚨',
+    inNav: false,
     inGrid: true,
   },
   {
@@ -85,4 +93,4 @@ export const SECTIONS: Section[] = [
   },
 ];
 
-export const HERO_CTAS: SectionId[] = ['materials', 'common-errors', 'examples'];
+export const HERO_CTAS: SectionId[] = ['guide', 'common-errors', 'examples'];

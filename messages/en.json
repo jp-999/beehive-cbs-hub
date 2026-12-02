@@ -9,22 +9,20 @@
   "nav": {
     "home": "Home",
     "onboarding": "Onboarding",
-    "accounts": "Accounts & Setup",
-    "materials": "Materials",
-    "qcSpec": "QC Spec Rubric",
-    "memoryGuide": "Turn off memory",
-    "aiModeVsApp": "AI Mode vs Gemini App",
-    "aimQcSpec": "QC Spec (AI Mode vs App)",
+    "webinars": "Webinars",
+    "guide": "Task guide",
+    "aimQcSpec": "QC Spec",
     "commonErrors": "Common Errors",
     "examples": "Examples",
-    "troubleshooting": "Troubleshooting",
+    "troubleshooting": "Help",
     "contact": "Contact",
-    "outlierCommunity": "Outlier Community",
+    "warRoom": "War Room",
     "groupStart": "Start",
-    "groupGuidelines": "Guidelines",
+    "groupTask": "Task",
+    "groupQuality": "Quality",
     "groupHelp": "Help",
     "searchLabel": "Search the hub",
-    "searchPlaceholder": "Search guidelines, errors, examples…",
+    "searchPlaceholder": "Search the guide, errors, examples…",
     "searchHint": "Search",
     "searchNoResults": "No matches. Try another keyword."
   },
@@ -37,9 +35,9 @@
   },
   "hero": {
     "title": "Beehive CBs Hub",
-    "intro": "Hi, I'm Buzz 🐝 — everything you need for Beehive is right here: the guidelines in your language, the QC rubric, the common errors that send tasks back, and worked examples.",
+    "intro": "Hi, I'm Buzz 🐝 — everything you need for the AI Mode vs Gemini App tasks is right here: the task guide, the QC spec, the common errors and top QC fails, worked examples, and the webinars.",
     "ctaOnboarding": "Start onboarding",
-    "ctaMaterials": "Open materials",
+    "ctaMaterials": "Read the guide",
     "ctaCommonErrors": "Common errors",
     "ctaExamples": "See examples",
     "mascotAlt": "Buzz the bee mascot"
@@ -47,31 +45,35 @@
   "sections": {
     "onboarding": {
       "title": "Onboarding",
-      "description": "Watch the onboarding webinar for your language and get set up."
+      "description": "New here? Watch the intro and get your demo account ready."
     },
-    "materials": {
-      "title": "Materials",
-      "description": "The full Beehive Instructions and the QC Spec rubric."
+    "guide": {
+      "title": "Task guide",
+      "description": "AI Mode vs Gemini App — the full walkthrough of how to run and rate a task."
     },
-    "accounts": {
-      "title": "Accounts & Setup",
-      "description": "New email setup, buy Claude Max 5x + ChatGPT Plus, and configure your demo account."
+    "qc-spec": {
+      "title": "QC Spec",
+      "description": "How QC scores the new tasks — every dimension and band in one searchable table."
     },
     "common-errors": {
       "title": "Common Errors",
-      "description": "Interactive SxSxS common-errors deck — Redo and Form Error groups."
+      "description": "The mistakes that send tasks back, and the top QC fails to avoid."
     },
     "examples": {
       "title": "Examples",
-      "description": "QC-scored worked examples with satisfaction, issues, rubric, and country fit."
+      "description": "Worked examples — weak vs strong issue lines, preference, and follow-ups."
+    },
+    "webinars": {
+      "title": "Webinars",
+      "description": "Live sessions: dates, times, and what each one covers."
     },
     "troubleshooting": {
-      "title": "Troubleshooting",
-      "description": "Fixes for demo accounts and payment or credit-card issues."
+      "title": "Help & demo account",
+      "description": "Claim your demo account, make the AI Mode PDF, and fix common blockers."
     },
-    "outlier-community": {
-      "title": "Outlier Community",
-      "description": "Join the Beehive channel for news, updates, and the War Room."
+    "war-room": {
+      "title": "War Room",
+      "description": "Ask a QM live on Google Meet — bring your Task ID and a screenshot."
     },
     "contact": {
       "title": "Who to Contact",
@@ -97,10 +99,10 @@
     "watchRecording": "Watch the {language} recording",
     "download": "Download the video",
     "nextStepsTitle": "After the webinar",
-    "nextStepsBody": "Finish your setup and skim the rules before your first task:",
-    "stepAccounts": "Set up your accounts and demo account",
-    "stepMaterials": "Read the Beehive Instructions",
-    "stepCommonErrors": "Check the errors that send tasks back",
+    "nextStepsBody": "Get ready for your first AI Mode vs Gemini App task:",
+    "stepGuide": "Read the task guide",
+    "stepQcSpec": "Skim the QC spec",
+    "stepCommonErrors": "Check the common errors and top QC fails",
     "comingSoon": "Onboarding videos will appear here. Check back soon.",
     "stageComingSoon": "Coming soon.",
     "videoComingSoon": "Video URL coming soon",
@@ -108,7 +110,7 @@
   },
   "materials": {
     "title": "Materials",
-    "description": "The full Beehive Instructions and the QC Spec rubric.",
+    "description": "The two documents you need for AI Mode vs Gemini App: the task guide and the QC spec.",
     "breadcrumbHome": "Home",
     "breadcrumbSelf": "Materials",
     "tocLabel": "Page contents",
@@ -148,7 +150,7 @@
   },
   "commonErrors": {
     "title": "Common Errors",
-    "description": "SxSxS common errors grouped by Redo and Form Error type.",
+    "description": "The mistakes we see most on AI Mode vs Gemini App tasks, the top QC fails, and how to avoid them. From the webinar decks.",
     "breadcrumbHome": "Home",
     "breadcrumbSelf": "Common Errors",
     "redoGroup": "Redo Errors",
@@ -174,7 +176,7 @@
   },
   "examples": {
     "title": "Examples",
-    "description": "Real, anonymised tasks reviewed by QC — clean passes and one of each common failure.",
+    "description": "Worked examples for AI Mode vs Gemini App — weak vs strong issue lines, preference justifications, and follow-ups.",
     "breadcrumbHome": "Home",
     "breadcrumbSelf": "Examples",
     "cleanPasses": "Clean passes — what to aim for",
@@ -195,26 +197,21 @@
     "comingSoon": "Worked examples are being prepared.",
     "stageComingSoon": "Coming soon."
   },
-  "accounts": {
-    "title": "Accounts & Setup",
-    "description": "New email, Claude Max 5x, ChatGPT Plus, and demo account setup.",
+  "webinars": {
+    "title": "Webinars",
+    "description": "Live sessions where we walk through the AI Mode vs Gemini App tasks and answer your questions.",
     "breadcrumbHome": "Home",
-    "breadcrumbSelf": "Accounts & Setup",
-    "stageComingSoon": "Coming soon."
+    "breadcrumbSelf": "Webinars"
   },
   "troubleshooting": {
-    "title": "Troubleshooting",
-    "description": "Fixes for the common blockers — your demo account and payment or credit-card issues.",
+    "title": "Help & demo account",
+    "description": "Claim your demo account, make the AI Mode transcript PDF, and fix the common blockers.",
     "breadcrumbHome": "Home",
-    "breadcrumbSelf": "Troubleshooting",
+    "breadcrumbSelf": "Help",
     "demo": {
       "title": "Demo account",
       "body": "You can't open, claim, or load your demo account, or it won't let you start the task.",
       "cta": "Claim a demo account"
-    },
-    "payment": {
-      "title": "Payment & credit card",
-      "body": "Your card was declined, billing shows an error, or you need to add or change a payment method."
     },
     "helpTitle": "Still stuck? Get help",
     "helpBody": "The team is in these channels now — reach out with a short description and a screenshot:",
