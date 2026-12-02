@@ -1,19 +1,51 @@
 # Common errors (AI Mode vs Gemini App)
 
-Check your work against this list before you submit. **"Seen often"** means it already happened a lot. **"Watch for"** means we expect it under the new rules.
+Based on **285 reviewed v34 tasks** (1 Dec afternoon, 1 Dec night, and 2 Dec morning). A task can have more than one error. The five habits below prevent nearly all of them.
 
-## 🚨 Top QC fails (seen often)
+## 🚨 Top QC fails (v34)
 
-The mistakes that come up most in real reviews. Fix these first:
+### Why tasks are sent back (about 20% of tasks)
 
-- **Model screenshot wrong** — it only shows the AI Mode box, or was taken after sending. Take it **before Turn 1**, showing Gemini 4 Hydrogen, the mode, and your typed prompt.
-- **Trajectory PDF incomplete** — missing turns, or the other product's PDF. Upload the right PDF for each product.
-- **PDF not checked** — uploaded without opening it, so turns cut off with "…" slip through. Open it first: every message and reply in full, nothing cut off.
-- **A false fact left out** — listing a small slip while a bigger false fact is still there. List every false fact a user could act on; the most serious at **Issue #1**.
-- **Q1 too soft** — giving Q1 a 3 when a big false claim was never corrected. A false claim that could lead the user into a mistake belongs at **2 or lower**.
-- **Wrong Q1 tag** — using [Wrong answer] for a false fact. [Hallucination / false claim] is for a false or invented fact; [Wrong answer] is a calculation or logic mistake.
-- **Issues #2 and #3 left as "none"** while real problems remain. Add them when real, most serious first.
-- **Citing the wrong turn**, or writing about something the conversation doesn't show. Quote the exact words, and re-check every turn number against the PDF.
+- **AI Mode PDF unreadable (46):** the "You" blocks repeat the model's reply, or the prompt is hidden under the "Ask anything" box, so the user's prompts can't be read.
+- **Wrong or duplicate conversation uploaded (6):** the same file in both slots, an AI Mode export in the App slot, or another task's PDF.
+- **Model problems (3):** the App PDF labelled "Gemini 3 Flash", or the model screenshot taken the day after the chat.
+- **Too many turns (2):** 6 turns on a 5-turn task, or follow-ups on a Turn-1-only task.
+- **A link in the wrong field (2):** an AI Mode link pasted as the App link.
+- **Opening prompt changed (1):** a pasted "English reference" copy inside the prompt.
+
+### Most common form errors (share of tasks)
+
+These don't always send a task back, but they cost points:
+
+- Issues identified, the Q1/Q2 tags: **58%**
+- Details format: **37%**
+- Ratings (Q1/Q2) off: **27%**
+- Preference disagrees with the reviewer: **27%**
+- Preference doesn't follow the contributor's own scores: **19%**
+- Justification doesn't state a verdict or the tie: **10%**
+
+### Issues: what goes wrong (124 fails)
+
+- A listed issue isn't real: the PDF or an official source shows the product was right (**96**).
+- A real error is left out while an issue slot is still free (**68**).
+- A product is rated 5 despite a factual error in its answer (**59**).
+- An issue is pinned on the wrong product: AI Mode's error listed under the App, or the reverse (**17**).
+
+### Details format: the slips (105 fails)
+
+- `Turn:` instead of `Turns:`, `Turns` with no colon, or typos like `Truns` (**60**).
+- No `" | "` before `Turns:`, for example `. Turns:`, `/ Turns`, `l Turns` (**38**).
+- Missing `#N:` or brackets around the tag (**22**).
+- Lines that don't match the slots: two issues on one line, or a tag that differs from the slot (**15**).
+- A tag label not written exactly as on the form (**8**).
+
+## ✅ Five habits that prevent most of these
+
+1. **Open the AI Mode PDF before you upload it.** Check that every turn shows your own prompt, not a repeat of the model's reply, and that nothing is hidden under the "Ask anything" box. If a prompt can't be read, the task comes straight back.
+2. **Check every issue against an official source.** Confirm an issue is real before you list it, then keep reading and log every factual error you can support while a slot is still free. Most Issue fails are issues that were not actually wrong.
+3. **Never give a 5 when the answer has a wrong fact.** If the answer contains any wrong fact, figure or date, it cannot be a 5. Score it down and log the error.
+4. **Copy the Details format exactly:** `#1: [Exact Tag Label] - what was wrong | Turns: 2, 4`. Watch the `Turns:` spelling, the `" | "` before it, the `#N:`, the brackets, and the exact tag label from the form.
+5. **Make the preference follow your own scores.** Decide on facts first (Q1), then sources (Q2), and let the better scores pick the winner. State the verdict in the justification. If it is `about_the_same`, say it is a tie and say why.
 
 ## The task in one minute
 
