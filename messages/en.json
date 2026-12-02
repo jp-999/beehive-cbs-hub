@@ -150,7 +150,7 @@
   },
   "commonErrors": {
     "title": "Common Errors",
-    "description": "The mistakes we see most on AI Mode vs Gemini App tasks, the top QC fails, and how to avoid them. Based on 285 reviewed v34 tasks.",
+    "description": "The mistakes we see most on AI Mode vs Gemini App tasks, the top QC fails, and how to avoid them.",
     "breadcrumbHome": "Home",
     "breadcrumbSelf": "Common Errors",
     "redoGroup": "Redo Errors",

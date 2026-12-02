@@ -1,6 +1,6 @@
 # Common errors (AI Mode vs Gemini App)
 
-Based on **285 reviewed v34 tasks** (1 Dec afternoon, 1 Dec night, and 2 Dec morning). A task can have more than one error. The five habits below prevent nearly all of them.
+What sends tasks back, and how to avoid it. A task can have more than one error. The five habits below prevent nearly all of them.
 
 ## 🚨 Top QC fails (v34)
 
