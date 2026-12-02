@@ -4,6 +4,49 @@ Short, worked examples of what a strong submission looks like. Compare the weak 
 
 > Full end-to-end example tasks (a complete conversation with scoring) are being prepared. For the full flow, see the **AI Mode vs Gemini App** guide under Materials.
 
+## Example recordings
+
+For each product you upload a screen recording of the **whole conversation**, from your first prompt to the final reply. These two show what a complete recording looks like.
+
+**AI Mode**
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="https://static.remotasks.com/uploads/6ae1115bd103bdba12c06461/A6PVuLQI8SJxWu7.mov" />
+</video>
+
+[Open the AI Mode recording](https://static.remotasks.com/uploads/6ae1115bd103bdba12c06461/A6PVuLQI8SJxWu7.mov)
+
+**Gemini App**
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="https://static.remotasks.com/uploads/6ae1115bd103bdba12c06461/SCIdoyNMXRP5Mt3.mov" />
+</video>
+
+[Open the Gemini App recording](https://static.remotasks.com/uploads/6ae1115bd103bdba12c06461/SCIdoyNMXRP5Mt3.mov)
+
+### How to record your screen
+
+**Windows 11 (Snipping Tool)**
+
+- **Start:** press **Windows + Shift + R**, or open Snipping Tool from the Start menu and select the video camera icon.
+- **Select area:** click **New**, drag a box over the area you want to record, and toggle microphone or system audio if needed.
+- **Record and stop:** click **Start**. When finished, click the red **Stop** button.
+- **Save:** save the MP4 file (usually in `Videos\Screen Recordings`).
+
+**Mac (Shift + Command + 5)**
+
+Start recording:
+
+1. Press **Shift + Command + 5** to show the on-screen controls.
+2. Select **Record Entire Screen** or **Record Selected Portion** (drag the box to adjust the area).
+3. Click **Options** to choose a microphone, save location, timer, or **Include System Audio** (macOS 27 or later).
+4. Click **Record** to begin.
+
+Stop and save:
+
+- Click the **Stop** button in the top menu bar, or press **Control + Command + Esc**.
+- By default, the recording saves as a `.mov` file on your desktop (or opens in QuickTime Player, depending on your macOS version).
+
 ## A strong Q1 (factuality) issue line
 
 **Weak**
