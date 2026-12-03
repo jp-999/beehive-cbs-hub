@@ -29,16 +29,15 @@
 
 ## 💾 Make the AI Mode transcript PDF (MHTML → LLM → PDF)
 
-Printing to PDF trims long messages and was the #1 send-back. This makes a clean transcript PDF with no truncation.
+This applies to **AI Mode only** — the Gemini App PDF is still exported with **AI Exporter**. Printing to PDF trims long messages and was the #1 send-back, so use this instead.
 
-1. **Export the chat as MHTML.** Open the completed conversation in **Chrome**. Scroll from your first prompt to the final reply and click **Show more** on every shortened message. Press **Ctrl+S** (Windows) / **⌘S** (Mac), choose **Web Page, Single File**, and save the `.mhtml` file.
-2. **Attach the MHTML to your LLM.** Sign in with the **Claude Max account created for Beehive**. Open a new chat and attach the `.mhtml` file you just saved.
-3. **Send this exact prompt** with the attachment:
-   > Create a downloadable PDF from the transcript below. Include every user message and model reply in full, in the original language and order. Preserve the wording, speaker labels, lists, tables and code. Include only the transcript in the PDF.
-4. **Download and check the PDF.** Compare it with the original chat: every prompt and reply in full and in order, including the ends of long messages and text across page breaks.
-5. **Upload it as `trajectory_aim.pdf`.** Rename the downloaded PDF if needed, then attach it to the AI Mode trajectory field.
+1. **Export the chat as MHTML.** Open the completed conversation in **Chrome** on a computer. Scroll from your first prompt to the final reply and click **Show more** on every shortened message. Press **Ctrl+S** (Windows) / **⌘S** (Mac), choose **Web Page, Single File**, and save the `.mhtml` file. **Do not send any more messages after saving.**
+2. **Attach it to Claude or any other LLM of your choice** (if you use **Gemini**, do it in a new chat). If you use Claude, sign in with the **Claude Max account created for Beehive**. Attach the `.mhtml` file you just saved and send this exact prompt with the attachment:
+   > Create a downloadable PDF from the transcript below. Include every user message and Gemini reply in full, in the original language and order. Preserve the wording, speaker labels, lists, tables and code. Include only the transcript in the PDF.
+3. **Download and check the PDF.** Compare it with the original chat: every prompt and reply in full and in order, including the ends of long messages and text across page breaks.
+4. **Upload only `trajectory_aim.pdf`.** Rename the downloaded PDF if needed, then attach it to the AI Mode trajectory PDF field.
 
-> For the **Gemini App**, you don't need this — export the chat with **AI Exporter** and upload it as `trajectory_app.pdf`.
+> For the **Gemini App**, export the chat with **AI Exporter** (https://saveai.net/) and upload it as `trajectory_app.pdf`.
 
 <video class="hub-video" controls preload="metadata" playsinline>
   <source src="media/videos/pdf-solution.mov" />
