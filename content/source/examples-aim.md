@@ -4,6 +4,20 @@ Short, worked examples of what a strong submission looks like. Compare the weak 
 
 > Full end-to-end example tasks (a complete conversation with scoring) are being prepared. For the full flow, see the **AI Mode vs Gemini App** guide under Materials.
 
+## The model screenshot (take it before Turn 1)
+
+Take a screenshot in **each** product **before you send Turn 1**, showing **Gemini 4 Hydrogen**, the mode, and your typed prompt. Here is a correct one for each product.
+
+**Gemini App** — on `gemini.google.com`, in **Chat mode** (not Task), the model shows **Hydrogen**, and the prompt is typed but not sent.
+
+![Correct model screenshot for the Gemini App: gemini.google.com in Chat mode, model Hydrogen, prompt typed before sending](media/aimode-app/model-screenshot-app.png)
+
+**AI Mode** — on `google.com` AI Mode, the model menu shows **4 Hydrogen**, and the prompt is typed but not sent.
+
+![Correct model screenshot for AI Mode: google.com AI Mode, model 4 Hydrogen shown in the menu, prompt typed before sending](media/aimode-app/model-screenshot-aimode.png)
+
+**Why they're correct:** each one shows the model is **Gemini 4 Hydrogen**, the right surface and mode (**Chat mode** in the App, **AI Mode** on Google), and the prompt **typed before sending**. Taking the screenshot after you send, or showing **Task mode**, is a send-back.
+
 ## Example recordings
 
 For each product you upload a screen recording of the **whole conversation**, from your first prompt to the final reply. These two show what a complete recording looks like.
