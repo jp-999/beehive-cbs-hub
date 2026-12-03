@@ -129,7 +129,7 @@ export default function CommonErrorsQuiz(strings: QuizStrings) {
                       {q.exampleSlug && (
                         <>
                           {' '}
-                          <Link href={`/examples/${q.exampleSlug}` as `/${string}`} style={{ color: 'var(--color-amber-400)', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                          <Link href={`/classic/examples/${q.exampleSlug}` as `/${string}`} style={{ color: 'var(--color-amber-400)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                             {exampleLabel} →
                           </Link>
                         </>

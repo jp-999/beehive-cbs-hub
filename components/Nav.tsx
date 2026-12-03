@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Link, usePathname } from '@/i18n/navigation';
+import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import LanguageSwitcher from './LanguageSwitcher';
 import SearchBar from './SearchBar';
 import type { SearchEntry } from '@/lib/search-index';
@@ -22,48 +22,65 @@ interface SearchStrings {
   noResults: string;
 }
 
-interface NavProps {
-  brand: { label: string; href: '/' };
-  homeLabel: string;
+export interface TaskTypeNav {
+  id: 'aim' | 'classic';
+  label: string;
+  homeHref: `/${string}`;
   groups: NavGroup[];
   community: { label: string; href: string } | null;
+  searchEntries: SearchEntry[];
+}
+
+interface NavProps {
+  brandLabel: string;
+  homeLabel: string;
+  taskTypes: TaskTypeNav[];
+  switchLabel: string;
   locales: readonly { code: string; label: string }[];
   currentLocale: string;
   languageSwitcherLabel: string;
-  searchEntries: SearchEntry[];
   searchStrings: SearchStrings;
 }
 
+export const TASK_TYPE_STORAGE_KEY = 'beehive-task-type';
+
 export default function Nav({
-  brand,
+  brandLabel,
   homeLabel,
-  groups,
-  community,
+  taskTypes,
+  switchLabel,
   locales,
   currentLocale,
   languageSwitcherLabel,
-  searchEntries,
   searchStrings,
 }: NavProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+
+  const currentTaskId: 'aim' | 'classic' = pathname.startsWith('/classic') ? 'classic' : 'aim';
+  const tt = taskTypes.find((t) => t.id === currentTaskId) ?? taskTypes[0];
+  const { groups, community, searchEntries, homeHref } = tt;
 
   const isLinkActive = (href: string) => {
     const base = href.split('#')[0];
-    return base === '/' ? pathname === '/' : pathname.startsWith(base);
+    if (base === '/' || base === '/classic') return pathname === base;
+    return pathname.startsWith(base);
   };
   const isGroupActive = (g: NavGroup) => g.items.some((it) => isLinkActive(it.href));
 
   // Close dropdowns on outside click / Escape.
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
-      const t = e.target as HTMLElement | null;
-      if (!t?.closest('[data-nav-group]')) setOpenGroup(null);
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('[data-nav-group]')) setOpenGroup(null);
+      if (!target?.closest('[data-task-switcher]')) setSwitcherOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') { setOpenGroup(null); setDrawerOpen(false); }
+      if (e.key === 'Escape') { setOpenGroup(null); setDrawerOpen(false); setSwitcherOpen(false); }
     }
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onKey);
@@ -71,7 +88,14 @@ export default function Nav({
   }, []);
 
   // Close everything when the route changes.
-  useEffect(() => { setOpenGroup(null); setDrawerOpen(false); }, [pathname]);
+  useEffect(() => { setOpenGroup(null); setDrawerOpen(false); setSwitcherOpen(false); }, [pathname]);
+
+  const chooseTaskType = (t: TaskTypeNav) => {
+    try { localStorage.setItem(TASK_TYPE_STORAGE_KEY, t.id); } catch { /* ignore */ }
+    setSwitcherOpen(false);
+    setDrawerOpen(false);
+    if (t.id !== currentTaskId) router.push(t.homeHref);
+  };
 
   const linkStyle = (active: boolean): React.CSSProperties => ({
     color: active ? 'var(--color-amber-400)' : 'var(--color-text-secondary)',
@@ -113,6 +137,50 @@ export default function Nav({
     </a>
   );
 
+  // Task-type switcher (top-right). Shows the current task type and lets the CB switch.
+  const taskSwitcher = (inDrawer = false) => {
+    const btnStyle: React.CSSProperties = inDrawer
+      ? { display: 'flex', alignItems: 'center', gap: '6px', background: 'transparent', border: 'none', cursor: 'pointer', color: 'var(--color-text-secondary)', fontSize: '1rem', padding: '10px 0', width: '100%', textAlign: 'left' }
+      : {
+          display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer',
+          background: 'var(--color-bg-icon-tile)', border: '1px solid var(--color-border-default)',
+          borderRadius: 'var(--radius-full)', color: 'var(--color-text-primary)',
+          fontSize: '0.8125rem', fontWeight: 600, padding: '6px 12px', whiteSpace: 'nowrap',
+        };
+    return (
+      <div data-task-switcher style={{ position: 'relative' }}>
+        <button
+          type="button"
+          aria-haspopup="true"
+          aria-expanded={switcherOpen}
+          onClick={() => setSwitcherOpen((v) => !v)}
+          style={btnStyle}
+        >
+          <span aria-hidden="true">🗂️</span>
+          <span style={{ color: 'var(--color-text-muted)', fontWeight: 400 }}>{switchLabel}:</span>
+          {tt.label}
+          <span aria-hidden="true" style={{ fontSize: '0.7em', opacity: 0.8 }}>▾</span>
+        </button>
+        {switcherOpen && (
+          <div role="menu" style={{ ...dropdownPanel, left: 'auto', right: 0, minWidth: '260px' }}>
+            {taskTypes.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={t.id === currentTaskId}
+                onClick={() => chooseTaskType(t)}
+                style={{ ...dropdownItemStyle(t.id === currentTaskId), textAlign: 'left', background: t.id === currentTaskId ? 'var(--color-bg-icon-tile)' : 'transparent', border: 'none', cursor: 'pointer', width: '100%' }}
+              >
+                {t.id === currentTaskId ? '✓ ' : ''}{t.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <nav
       ref={navRef}
@@ -125,13 +193,13 @@ export default function Nav({
       }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%', display: 'flex', alignItems: 'center', gap: '20px' }}>
-        <Link href="/" style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--color-text-primary)', textDecoration: 'none', flexShrink: 0, letterSpacing: '-0.01em' }}>
-          {brand.label}
+        <Link href={homeHref} style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--color-text-primary)', textDecoration: 'none', flexShrink: 0, letterSpacing: '-0.01em' }}>
+          {brandLabel}
         </Link>
 
         {/* Desktop grouped links */}
         <div className="nav-links-desktop" style={{ display: 'flex', alignItems: 'center', gap: '18px', flex: 1 }}>
-          <Link href="/" style={linkStyle(pathname === '/')}>{homeLabel}</Link>
+          <Link href={homeHref} style={linkStyle(pathname === homeHref)}>{homeLabel}</Link>
           {groups.map((g) => (
             <div key={g.id} data-nav-group style={{ position: 'relative' }}>
               <button
@@ -157,8 +225,9 @@ export default function Nav({
           {community && externalLink(community.label, community.href)}
         </div>
 
-        {/* Right cluster: search + language (desktop) */}
+        {/* Right cluster: task switcher + search + language (desktop) */}
         <div className="nav-right" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginLeft: 'auto' }}>
+          <div className="nav-task-switcher">{taskSwitcher(false)}</div>
           <div className="nav-search"><SearchBar entries={searchEntries} strings={searchStrings} /></div>
           <div className="nav-lang-desktop"><LanguageSwitcher locales={locales} current={currentLocale} label={languageSwitcherLabel} /></div>
         </div>
@@ -190,7 +259,10 @@ export default function Nav({
             borderTop: '1px solid var(--color-border-default)', overflowY: 'auto',
           }}
         >
-          <Link href="/" onClick={() => setDrawerOpen(false)} style={{ ...linkStyle(pathname === '/'), fontSize: '1rem', padding: '10px 0' }}>{homeLabel}</Link>
+          <div style={{ paddingBottom: '12px', borderBottom: '1px solid var(--color-border-default)', marginBottom: '6px' }}>
+            {taskSwitcher(true)}
+          </div>
+          <Link href={homeHref} onClick={() => setDrawerOpen(false)} style={{ ...linkStyle(pathname === homeHref), fontSize: '1rem', padding: '10px 0' }}>{homeLabel}</Link>
           {groups.map((g) => (
             <div key={g.id} style={{ marginTop: '10px' }}>
               <p style={{ margin: '0 0 2px', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)' }}>{g.label}</p>
@@ -212,6 +284,7 @@ export default function Nav({
         @media (max-width: 900px) {
           .nav-links-desktop { display: none !important; }
           .nav-lang-desktop { display: none !important; }
+          .nav-task-switcher { display: none !important; }
           .nav-hamburger { display: flex !important; }
           .search-hint { display: none !important; }
         }

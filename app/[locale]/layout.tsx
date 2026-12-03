@@ -5,7 +5,9 @@ import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { siteConfig } from '@/site.config';
 import { buildSearchIndex } from '@/lib/search-index';
-import Nav from '@/components/Nav';
+import { buildClassicSearchIndex } from '@/lib/search-index-classic';
+import Nav, { type TaskTypeNav } from '@/components/Nav';
+import TaskTypePopup from '@/components/TaskTypePopup';
 import Footer from '@/components/Footer';
 import BeeLoader from '@/components/BeeLoader';
 import '../globals.css';
@@ -34,11 +36,13 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
   const tNav = await getTranslations({ locale, namespace: 'nav' });
+  const tNavC = await getTranslations({ locale, namespace: 'classic.nav' });
+  const tTask = await getTranslations({ locale, namespace: 'taskSwitch' });
   const tSkip = await getTranslations({ locale, namespace: 'skipLink' });
   const tLang = await getTranslations({ locale, namespace: 'languageSwitcher' });
 
-  // Grouped nav + search
-  const groups = [
+  // AIM (new task type) grouped nav — lives at the root paths
+  const aimGroups = [
     {
       id: 'start',
       label: tNav('groupStart'),
@@ -73,10 +77,47 @@ export default async function LocaleLayout({
     },
   ];
 
-  const wr = siteConfig.links.warRoom;
-  const community = wr.status === 'ready' ? { label: tNav('warRoom'), href: wr.value } : null;
+  // Classic (old 3-model comparison task type) grouped nav — lives under /classic
+  const classicGroups = [
+    {
+      id: 'start',
+      label: tNavC('groupStart'),
+      items: [
+        { label: tNavC('onboarding'), href: '/classic/onboarding' as const },
+        { label: tNavC('accounts'), href: '/classic/accounts' as const },
+      ],
+    },
+    {
+      id: 'guidelines',
+      label: tNavC('groupGuidelines'),
+      items: [
+        { label: tNavC('materials'), href: '/classic/materials' as const },
+        { label: tNavC('qcSpec'), href: '/classic/materials/qc-spec' as const },
+        { label: tNavC('commonErrors'), href: '/classic/common-errors' as const },
+        { label: tNavC('examples'), href: '/classic/examples' as const },
+        { label: tNavC('memoryGuide'), href: '/classic/materials/memory-guide' as const },
+      ],
+    },
+    {
+      id: 'help',
+      label: tNavC('groupHelp'),
+      items: [
+        { label: tNavC('troubleshooting'), href: '/classic/troubleshooting' as const },
+        { label: tNavC('contact'), href: '/classic/contact' as const },
+      ],
+    },
+  ];
 
-  const searchEntries = buildSearchIndex();
+  const wr = siteConfig.links.warRoom;
+  const aimCommunity = wr.status === 'ready' ? { label: tNav('warRoom'), href: wr.value } : null;
+  const oc = siteConfig.links.outlierCommunity;
+  const classicCommunity = oc.status === 'ready' ? { label: tNavC('outlierCommunity'), href: oc.value } : null;
+
+  const taskTypes: TaskTypeNav[] = [
+    { id: 'aim', label: tTask('aimLabel'), homeHref: '/', groups: aimGroups, community: aimCommunity, searchEntries: buildSearchIndex() },
+    { id: 'classic', label: tTask('classicLabel'), homeHref: '/classic', groups: classicGroups, community: classicCommunity, searchEntries: buildClassicSearchIndex() },
+  ];
+
   const searchStrings = {
     triggerLabel: tNav('searchLabel'),
     placeholder: tNav('searchPlaceholder'),
@@ -106,15 +147,23 @@ export default async function LocaleLayout({
             {tSkip('label')}
           </a>
           <Nav
-            brand={{ label: '🐝 Beehive CBs Hub', href: '/' }}
+            brandLabel="🐝 Beehive CBs Hub"
             homeLabel={tNav('home')}
-            groups={groups}
-            community={community}
+            taskTypes={taskTypes}
+            switchLabel={tTask('label')}
             locales={siteConfig.locales}
             currentLocale={locale}
             languageSwitcherLabel={languageSwitcherLabel}
-            searchEntries={searchEntries}
             searchStrings={searchStrings}
+          />
+          <TaskTypePopup
+            heading={tTask('chooseHeading')}
+            subheading={tTask('chooseSubheading')}
+            switchHint={tTask('switchHint')}
+            options={[
+              { id: 'aim', label: tTask('aimLabel'), description: tTask('aimDesc'), href: '/' },
+              { id: 'classic', label: tTask('classicLabel'), description: tTask('classicDesc'), href: '/classic' },
+            ]}
           />
           <main
             id="main"

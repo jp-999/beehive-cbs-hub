@@ -9,7 +9,11 @@ export type SectionId =
   | 'webinars'
   | 'troubleshooting'
   | 'war-room'
-  | 'contact';
+  | 'contact'
+  // classic (old task type) ids
+  | 'materials'
+  | 'accounts'
+  | 'outlier-community';
 
 export type IconName = string; // emoji or identifier
 
