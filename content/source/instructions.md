@@ -8,7 +8,7 @@ Carry a real-world scenario through a natural multi-turn conversation with each 
 
 | **Topic** | **What you do now** |
 | --- | --- |
-| **Accounts and subscriptions**  **NEW** | Use one new email address to buy ChatGPT Plus (100) with the virtual credit card. Do not use the demo account for any new subscription (see "Accounts and subscriptions"). |
+| **Accounts and subscriptions**  **NEW** | Use one new email address to buy ChatGPT Plus ($20) and Claude Max 5x ($100) with the virtual credit card. Do not use the demo account for any new subscription (see "Accounts and subscriptions"). |
 | **Model settings**  **NEW** | Use this thinking mode: **ChatGPT Light, Fable Medium**. Don't change it (section 2). |
 | **Memory**  **NEW** | Turn memory **off for all the models** (ChatGPT, Claude and Gemini) before you start. Follow the memory guide (section 2). |
 | **Run the chats in parallel**  **NEW** | **Run the chats of all 3 models at the same time.** Do not wait for one model to finish answering before you start the next. Send your message to each model, then move on to the others while they respond (see "Rules for carrying on the conversation"). |
