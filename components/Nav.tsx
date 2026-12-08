@@ -27,6 +27,7 @@ export interface TaskTypeNav {
   label: string;
   homeHref: `/${string}`;
   groups: NavGroup[];
+  hiveTool: { label: string; href: string } | null;
   community: { label: string; href: string } | null;
   searchEntries: SearchEntry[];
 }
@@ -63,7 +64,7 @@ export default function Nav({
 
   const currentTaskId: 'aim' | 'classic' = pathname.startsWith('/classic') ? 'classic' : 'aim';
   const tt = taskTypes.find((t) => t.id === currentTaskId) ?? taskTypes[0];
-  const { groups, community, searchEntries, homeHref } = tt;
+  const { groups, hiveTool, community, searchEntries, homeHref } = tt;
 
   const isLinkActive = (href: string) => {
     const base = href.split('#')[0];
@@ -222,6 +223,7 @@ export default function Nav({
               )}
             </div>
           ))}
+          {hiveTool && externalLink(hiveTool.label, hiveTool.href)}
           {community && externalLink(community.label, community.href)}
         </div>
 
@@ -273,6 +275,7 @@ export default function Nav({
               ))}
             </div>
           ))}
+          {hiveTool && <div style={{ marginTop: '10px' }}>{externalLink(hiveTool.label, hiveTool.href, true)}</div>}
           {community && <div style={{ marginTop: '10px' }}>{externalLink(community.label, community.href, true)}</div>}
           <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--color-border-default)' }}>
             <LanguageSwitcher locales={locales} current={currentLocale} label={languageSwitcherLabel} />

@@ -48,6 +48,41 @@ export default async function HomePage({
         intro={tHero('intro')}
         ctas={ctas}
       />
+      <section aria-label="Hive Tool" style={{ marginTop: '32px' }}>
+        <a
+          href="https://jp-999.github.io/hive-tool/?project=beehive"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '16px',
+            flexWrap: 'wrap',
+            padding: '18px 22px',
+            borderRadius: 'var(--radius-lg)',
+            background: 'var(--color-bg-surface)',
+            border: '1px solid var(--color-amber-400)',
+            textDecoration: 'none',
+            color: 'var(--color-text-primary)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <span aria-hidden="true" style={{ fontSize: '1.6rem' }}>🐝</span>
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>
+                Hive Tool <span aria-hidden="true">↗</span>
+              </div>
+              <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.92rem', marginTop: '2px' }}>
+                Build every column in the exact format and lint your row before submitting — catches QC send-backs automatically.
+              </div>
+            </div>
+          </div>
+          <span style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-amber-400)', whiteSpace: 'nowrap' }}>
+            Open Hive Tool ↗
+          </span>
+        </a>
+      </section>
       <section
         aria-labelledby="cards-heading"
         style={{ marginTop: '48px', paddingBottom: '48px' }}

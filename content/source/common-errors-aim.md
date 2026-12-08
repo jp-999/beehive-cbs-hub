@@ -2,6 +2,8 @@
 
 What sends tasks back, and how to avoid it. A task can have more than one error. The five habits below prevent nearly all of them.
 
+> 🐝 **Use [Hive Tool](https://jp-999.github.io/hive-tool/?project=beehive) before submitting:** build every column in the exact required format and lint your row automatically to catch QC send-backs before you submit.
+
 ## 🚨 Top QC fails (v34)
 
 ### Why tasks are sent back (about 20% of tasks)

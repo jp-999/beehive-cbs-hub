@@ -1,5 +1,7 @@
 # Beehive SxSxS — Common Errors and How to Avoid Them
 
+> 🐝 **Use [Hive Tool](https://jp-999.github.io/hive-tool/?project=beehive) before submitting:** build every column (Issues, Rubric, Country fit, Ranking) in the exact required format and lint your row automatically to catch QC send-backs.
+
 ## Slide 1 — Beehive SxSxS
 **Common errors and how to avoid them.** What sent tasks back in real audits, and the rule that prevents each one.
 

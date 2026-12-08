@@ -112,10 +112,11 @@ export default async function LocaleLayout({
   const aimCommunity = wr.status === 'ready' ? { label: tNav('warRoom'), href: wr.value } : null;
   const oc = siteConfig.links.outlierCommunity;
   const classicCommunity = oc.status === 'ready' ? { label: tNavC('outlierCommunity'), href: oc.value } : null;
+  const hiveTool = { label: 'Hive Tool', href: 'https://jp-999.github.io/hive-tool/?project=beehive' };
 
   const taskTypes: TaskTypeNav[] = [
-    { id: 'aim', label: tTask('aimLabel'), homeHref: '/', groups: aimGroups, community: aimCommunity, searchEntries: buildSearchIndex() },
-    { id: 'classic', label: tTask('classicLabel'), homeHref: '/classic', groups: classicGroups, community: classicCommunity, searchEntries: buildClassicSearchIndex() },
+    { id: 'aim', label: tTask('aimLabel'), homeHref: '/', groups: aimGroups, hiveTool, community: aimCommunity, searchEntries: buildSearchIndex() },
+    { id: 'classic', label: tTask('classicLabel'), homeHref: '/classic', groups: classicGroups, hiveTool, community: classicCommunity, searchEntries: buildClassicSearchIndex() },
   ];
 
   const searchStrings = {
