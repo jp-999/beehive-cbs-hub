@@ -14,6 +14,7 @@
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
       <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
+      <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
     <nav class="chips" id="chips" aria-label="Pages in this section"></nav>
     <div class="shell">
@@ -27,6 +28,29 @@
 
   BH.$('#rail').innerHTML = BH.GROUPS.map((g) => `<div class="rail-h">${esc(g.label)}</div>` + g.pages.map((id) => `<a class="nav-a" href="#${id}" data-page="${id}">${I(P[id].icon, 19)}<span>${esc(navName(id))}</span></a>`).join('')).join('') +
     `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub.</p>`;
+  /* ---------- light and dark ---------- */
+  const tb = BH.$('#theme');
+  const paintTheme = () => {
+    const t = BH.theme(), other = t === 'dark' ? 'light' : 'dark';
+    tb.setAttribute('data-mode', t);
+    tb.setAttribute('aria-label', `${t === 'dark' ? 'Dark' : 'Light'} theme. Switch to ${other}`);
+    tb.title = `Switch to the ${other} theme`;
+  };
+  paintTheme();
+  new root.MutationObserver(paintTheme).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  root.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', paintTheme);
+  tb.addEventListener('click', () => {
+    const next = BH.theme() === 'dark' ? 'light' : 'dark';
+    const flip = () => { BH.state.pref.theme = next; BH.save(); BH.applyTheme(); paintTheme(); };
+    if (!doc.startViewTransition || BH.reduced()) { flip(); return; }
+    /* The new theme spreads out in a circle from the switch. */
+    const r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, root.innerWidth - x), Math.max(y, root.innerHeight - y));
+    const vt = doc.startViewTransition(flip);
+    vt.ready.then(() => doc.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  });
+
   BH.$('#tabs').innerHTML = BH.GROUPS.map((g) => `<a href="#${g.pages[0]}" data-group="${g.id}">${I(g.icon, 22)}<span>${esc(g.label)}</span></a>`).join('');
 
   /* ---------- routes ---------- */

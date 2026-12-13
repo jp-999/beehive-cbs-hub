@@ -24,6 +24,8 @@ Five categories. On a computer they're in the left rail; on a phone they're the 
 
 The **guides** (Record, Satisfaction, Rubric, Country fit, Ranking, Hive Tool) show one step at a time, or all of them. Each step has a short explanation, *Do* and *Don't*, a picture, video or annotated example, and a link to the full rule. Rubric, Country fit and Satisfaction start with a **decision helper**: answer two or three questions and it tells you what to select and what to write.
 
+The switch at the top right turns the hub light or dark and remembers the choice; until then it follows the device. Steps slide in, pictures build up piece by piece, and a bee rides each progress bar, flies along the Play the user road and waits on your next Start now step. All of it stops when the device asks for less motion, and none of it prints.
+
 Search (press `/`) covers every page, guide step, guideline section, video and QM. Ticked checklists, guide positions and your phone type are remembered in the browser only.
 
 ## Changing the content

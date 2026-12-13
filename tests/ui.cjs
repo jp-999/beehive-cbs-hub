@@ -44,6 +44,16 @@ const isMedia = (t) => /Failed to load resource/.test(t);
 
       ok((await p.textContent('.journey .jstep h2')) === 'Watch the onboarding webinar' && await p.locator('#j-first .match').count() === 1, L + 'Start now: the webinar first; checking the task is yours comes with the first task');
 
+      /* the light and dark switch: it flips the theme, says what it does, and is remembered */
+      const theme0 = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      const mode0 = await p.getAttribute('#theme', 'data-mode');
+      await p.click('#theme'); await p.waitForTimeout(800);
+      const mode1 = await p.getAttribute('#theme', 'data-mode'), theme1 = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      ok(mode1 !== mode0 && theme1 !== theme0 && (await p.getAttribute('html', 'data-theme')) === mode1 && new RegExp(`Switch to ${mode0}`).test(await p.getAttribute('#theme', 'aria-label')), L + `the theme switch goes from ${mode0} to ${mode1}`);
+      await p.reload(); await p.waitForTimeout(400);
+      ok((await p.getAttribute('html', 'data-theme')) === mode1, L + 'the chosen theme is remembered');
+      await p.click('#theme'); await p.waitForTimeout(800);
+
       /* Play the user: one conversation, built up a turn at a time */
       await p.evaluate(() => { location.hash = 'role'; }); await p.waitForTimeout(300);
       ok(/Step 1 of 13/.test(await p.textContent('.prog')) && await p.locator('.step .smap.si').count() === 1, L + 'Play the user opens on what the task gives you');
@@ -124,6 +134,15 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await ctx.close();
     }
   }
+  /* less motion: everything is shown at once, nothing hidden waiting for an animation */
+  const rm = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  const q = await rm.newPage();
+  await q.goto('file://' + path.resolve(__dirname, '../dist/index.html') + '#role'); await q.waitForTimeout(300);
+  for (let k = 0; k < 5; k++) { await q.click('.nav-steps .btn.pri'); await q.waitForTimeout(60); }
+  const shown = await q.evaluate(() => { const svg = [...document.querySelectorAll('.step .smap svg.sm-wide')][0]; return [...svg.querySelectorAll('.sm-road, .sm-in')].every((x) => getComputedStyle(x).strokeDashoffset === '0px' || getComputedStyle(x).strokeDasharray === 'none') && !svg.querySelector('animateMotion'); });
+  ok(shown, 'less motion: the story map is drawn in full, and its bee keeps still');
+  await rm.close();
+
   /* every version plays its videos in the page; the Claude version plays its own copies */
   const c = await b.newContext({ viewport: { width: 1280, height: 800 } });
   const p = await c.newPage();

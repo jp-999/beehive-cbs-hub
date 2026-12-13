@@ -115,16 +115,21 @@
     }
   };
 
+  /* Start now remembers what it showed last, so a tick can animate: the bar and its bee move on,
+     the step pops with a burst of honey, the bee flies to the next step, and bees cross the screen
+     when all are done. A repaint after a tick doesn't replay the scroll-in. */
+  let startShown = null, startJust = '', startTick = false;
   P.start = {
     title: 'Start now', group: 'start', icon: 'rocket', summary: 'New to Beekeeper? Six steps from zero to your first task.',
     render(host) {
-      const st = D.start, done = (id) => !!BH.state.chk['start:' + id];
-      const count = st.journey.filter((j) => done(j.id)).length;
+      const st = D.start, done = (id) => !!BH.state.chk['start:' + id], n = st.journey.length;
+      const count = st.journey.filter((j) => done(j.id)).length, tick = startTick && startShown !== null, from = tick ? startShown : count;
+      const pct = (c) => (c / n) * 100, rv = tick ? 'reveal in' : 'reveal', next = st.journey.filter((j) => !done(j.id))[0];
       host.innerHTML = `<header class="ph start-h"><span class="ph-ic">${I('rocket', 28)}</span><div><h1>Start now</h1><p>${esc(st.summary)}</p>
-          <div class="jprog"><div class="bar"><i style="width:${(count / st.journey.length) * 100}%"></i></div><span>${count} of ${st.journey.length} done</span></div></div></header>
+          <div class="jprog"><div class="barw"><div class="bar"><i style="width:${pct(from)}%"></i></div><span class="bar-bee${from > count ? ' back' : ''}" style="--p:${pct(from)}">${BH.art.bee()}</span></div><span>${count} of ${n} done</span></div></div></header>
         <ol class="journey">${st.journey.map((j, i) => `
-          <li class="jstep reveal${done(j.id) ? ' done' : ''}" id="j-${esc(j.id)}">
-            <div class="jrail"><span class="jn">${done(j.id) ? I('ok', 22) : i + 1}</span></div>
+          <li class="jstep ${rv}${done(j.id) ? ' done' : ''}${j.id === startJust ? ' just' : ''}" id="j-${esc(j.id)}">
+            <div class="jrail"><span class="jn">${done(j.id) ? I('ok', 22) : i + 1}</span>${next && j.id === next.id ? `<span class="jbee${tick && startJust ? ' arrive' : ''}" title="Next up">${BH.art.bee()}</span>` : ''}</div>
             <div class="jcard">
               <div class="jhead"><span class="jic">${I(j.icon, 22)}</span><div><h2>${esc(j.title)}</h2><p>${esc(j.text)}</p></div></div>
               ${j.video ? BH.video(BH.videoById(j.video), { big: true }) : ''}
@@ -134,11 +139,25 @@
               <label class="jdone"><input type="checkbox" data-step-done="${esc(j.id)}"${done(j.id) ? ' checked' : ''}> Done</label>
             </div>
           </li>`).join('')}</ol>
-        <section class="card ready reveal"><div class="sec-row"><h2>Ready for your first task?</h2><span class="chip amber" data-chk-count="ready"></span></div>
+        <section class="card ready ${rv}"><div class="sec-row"><h2>Ready for your first task?</h2><span class="chip amber" data-chk-count="ready"></span></div>
           <ul class="md checklist">${st.ready.map((r, i) => `<li class="chk"><input type="checkbox" data-chk="ready:${i}">${esc(r)}</li>`).join('')}</ul></section>`;
+      if (from !== count) {
+        root.requestAnimationFrame(() => root.requestAnimationFrame(() => {
+          const fill = BH.$('.jprog .bar i', host), bee = BH.$('.jprog .bar-bee', host);
+          if (fill) fill.style.width = pct(count) + '%';
+          if (bee) { bee.style.setProperty('--p', pct(count)); bee.classList.add('flying'); setTimeout(() => bee.classList.remove('flying', 'back'), 760); }
+        }));
+      }
+      if (startJust && count > from) {
+        const jn = BH.$('#j-' + startJust + ' .jn', host);
+        setTimeout(() => BH.burst(jn, 12), 140);
+        if (count === n) setTimeout(() => { BH.beeParade(); BH.burst(BH.$('.jprog', host), 18); }, 520);
+      }
+      startShown = count; startJust = ''; startTick = false;
       host.addEventListener('change', (e) => {
         const c = e.target.closest('[data-step-done]'); if (!c) return;
-        BH.state.chk['start:' + c.getAttribute('data-step-done')] = c.checked; BH.save(); BH.route(true);
+        const id = c.getAttribute('data-step-done');
+        BH.state.chk['start:' + id] = c.checked; BH.save(); startJust = c.checked ? id : ''; startTick = true; BH.route(true);
       });
     }
   };

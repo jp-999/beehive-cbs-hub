@@ -16,6 +16,26 @@
     </figure>`;
   };
 
+  /* Little celebrations: honey cells bursting from an element, and bees crossing the screen. */
+  BH.burst = (el, count) => {
+    if (!el || BH.reduced()) return;
+    const r = el.getBoundingClientRect(), n = count || 12;
+    const b = BH.h(`<div class="burst" aria-hidden="true" style="left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px"></div>`);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, d = 44 + Math.random() * 46;
+      b.insertAdjacentHTML('beforeend', `<i class="c${i % 3}" style="--x:${(Math.cos(a) * d).toFixed(1)}px;--y:${(Math.sin(a) * d).toFixed(1)}px;--r:${Math.round(Math.random() * 240 - 120)}deg;--d:${Math.round(Math.random() * 140)}ms"></i>`);
+    }
+    doc.body.appendChild(b);
+    setTimeout(() => b.remove(), 1500);
+  };
+  BH.beeParade = () => {
+    if (BH.reduced()) return;
+    const box = BH.h('<div class="parade" aria-hidden="true"></div>');
+    [[22, 0, 1], [48, 260, .8], [34, 520, 1.15], [62, 780, .9]].forEach(([top, delay, size]) => box.insertAdjacentHTML('beforeend', `<span style="top:${top}vh;--d:${delay}ms;--s:${size}">${BH.art.bee()}</span>`));
+    doc.body.appendChild(box);
+    setTimeout(() => box.remove(), 4200);
+  };
+
   BH.callout = (c) => `<div class="callout ${esc(c.kind || 'note')}">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<p>${BH.rich(c.text)}</p></div>`;
 
   /* ---------- the pictures inside a step ---------- */
@@ -73,18 +93,19 @@
     if (v.kind === 'storymap') {
       const st = v.stage || 1, R = 24, all = v.beats.concat([{ k: 'goal', label: st >= v.goal.at ? v.goal.done : v.goal.label, at: v.goal.at }]);
       const on = (b) => b.at <= st, off = (b) => b.k === 'off';
+      const nextUp = all.filter((b) => !on(b) && !off(b))[0];
       const wrap = (s, n) => s.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
       const tx = (x, y, s, cls, a) => `<text x="${x}" y="${y}" class="${cls}"${a ? ` text-anchor="${a}"` : ''}>${esc(s)}</text>`;
-      const seg = (a, b, cls) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, x2 = b.x - ux * (R + 6), y2 = b.y - uy * (R + 6); return `<path class="${cls}" d="M${a.x + ux * (R + 3)} ${a.y + uy * (R + 3)}L${x2} ${y2}"/><path class="${cls}-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>`; };
+      const seg = (a, b, cls) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, x2 = b.x - ux * (R + 6), y2 = b.y - uy * (R + 6); return `<path class="${cls}"${cls === 'sm-out' ? '' : ' pathLength="1"'} d="M${a.x + ux * (R + 3)} ${a.y + uy * (R + 3)}L${x2} ${y2}"/><path class="${cls}-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>`; };
       const kind = (a, b) => off(b) ? 'sm-out' : off(a) ? 'sm-in' : 'sm-road';
       const node = (b, p) => b.k === 'goal' ? `<path class="sm-goal${on(b) ? ' on' : ''}" d="M${p.x} ${p.y - 28}l28 28-28 28-28-28z"/>${on(b) ? `<path class="sm-doc" d="M${p.x - 8} ${p.y - 11}h10l6 6v16h-16z"/>` : ''}`
-        : !on(b) ? `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-ghost"/>`
+        : !on(b) ? `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-ghost${b === nextUp ? ' sm-next' : ''}"/>`
         : `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-k-${b.k}"/>${tx(p.x, p.y + 6.5, off(b) ? '✕' : b.turn, 'sm-num sm-num-' + b.k, 'middle')}${b.clip ? `<path class="sm-clip" transform="translate(${p.x + 15} ${p.y - 41})" d="M0 8v-5a3 3 0 0 1 6 0v11a2 2 0 0 1-4 0v-8"/>` : ''}`;
       const draw = (cls, vb, P, base, lab, say, skip) => {
         let s = base, k = 0;
         all.forEach((b, i) => {
           if (!on(b) && off(b)) return;
-          s += `<g class="sm-beat${b.at === st ? ` sm-new" style="animation-delay:${k++ * 0.3}s` : ''}">${on(b) && i ? seg(P[i - 1], P[i], kind(all[i - 1], b)) : ''}${node(b, P[i])}${on(b) ? lab(b, P[i]) : ''}</g>`;
+          s += `<g class="sm-beat${b.at === st ? ` sm-now" style="--w:${k++ * 0.3}s` : ''}">${on(b) && i ? seg(P[i - 1], P[i], kind(all[i - 1], b)) : ''}${node(b, P[i])}${on(b) ? lab(b, P[i]) : ''}</g>`;
         });
         /* What is said on the newest beat: the model's reply first, then your message. */
         const i = all.findIndex((b) => b.at === st), nb = all[i], prev = i > 0 ? all[i - 1] : null, lines = [];
@@ -92,21 +113,29 @@
           if (nb.k === 'goal') lines.push(['Model: ' + v.goal.say, 'm']);
           else if (off(nb)) lines.push(['Model: ' + nb.say, 'off']);
           else { if (prev && off(prev)) lines.push(['Model: ' + prev.say, 'off']); else if (nb.re) lines.push(['Model: ' + nb.re, 'm']); lines.push(['You: ' + nb.say, nb.k]); }
-          s += `<g class="sm-beat sm-new" style="animation-delay:${k * 0.3}s">${say(lines, P[i], off(nb))}</g>`;
+          s += `<g class="sm-beat sm-said" style="--w:${k * 0.3}s">${say(lines, P[i], off(nb))}</g>`;
         }
-        if (v.skip && v.skip.at === st) s += `<g class="sm-beat sm-new" style="animation-delay:${(k + 1) * 0.3}s">${skip(P[v.skip.from], P[v.skip.to])}</g>`;
+        if (v.skip && v.skip.at === st) s += `<g class="sm-beat sm-skip" style="--w:${(k + 1) * 0.3}s">${skip(P[v.skip.from], P[v.skip.to])}</g>`;
+        /* The bee: it flies from the last turn to the newest one and hovers there. At the goal, honey cells burst. */
+        if (i >= 0) {
+          const spot = (p) => ({ x: p.x - 28, y: p.y - 31 }), to = spot(P[i]), fromP = i > 0 ? spot(P[i - 1]) : { x: to.x - 60, y: to.y - 20 };
+          const beeIn = `<g class="sm-bee-h"><g transform="translate(-21 -18.5) scale(.66)">${BH.art.beeG()}</g></g>`;
+          s += BH.reduced() ? `<g class="sm-bee" transform="translate(${to.x} ${to.y})">${beeIn}</g>`
+            : `<g class="sm-bee"><animateMotion dur=".9s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 .1 .2 1" path="M${fromP.x} ${fromP.y}L${to.x} ${to.y}"/>${beeIn}</g>`;
+          if (nb && nb.k === 'goal' && v.done) s += `<g class="sm-spark" transform="translate(${P[i].x} ${P[i].y})">${[0, 1, 2, 3, 4, 5, 6, 7].map((j) => `<path style="--a:${j * 45}deg;--d:${j * 40}ms" d="M0 -5l4.3 2.5v5L0 5l-4.3-2.5v-5z"/>`).join('')}</g>`;
+        }
         /* Screen readers hear the map and what is said on this step. */
         return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${esc(v.alt + (lines.length ? ' Now: ' + lines.map((l) => l[0]).join(' ') : ''))}">${s}</svg>`;
       };
       const wide = draw('sm-wide', '0 0 940 254', all.map((b, i) => ({ x: 50 + i * 84, y: off(b) ? 136 : 192 })), '<path class="sm-base" d="M50 192H890"/>',
         (b, p) => tx(p.x, p.y + (off(b) ? 42 : 46), b.label, 'sm-l sm-l-' + b.k, 'middle'),
-        (lines, p) => `<path class="sm-tail" d="M${p.x} 84V${p.y - R - 5}"/>` + lines.map((l, j) => { const w = l[0].length * 8 + 28, x = Math.max(8, Math.min(932 - w, p.x - w / 2)), y = 48 - (lines.length - 1 - j) * 42; return `<rect x="${x}" y="${y}" width="${w}" height="36" rx="12" class="sm-say sm-say-${l[1]}"/><text x="${x + 14}" y="${y + 23}" class="sm-st sm-st-${l[1]}" textLength="${w - 28}" lengthAdjust="spacingAndGlyphs">${esc(l[0])}</text>`; }).join(''),
+        (lines, p) => `<path class="sm-tail" d="M${p.x} 84V${p.y - R - 5}"/>` + lines.map((l, j) => { const w = l[0].length * 8 + 28, x = Math.max(8, Math.min(932 - w, p.x - w / 2)), y = 48 - (lines.length - 1 - j) * 42; return `<g class="sm-line" style="--j:${j}"><rect x="${x}" y="${y}" width="${w}" height="36" rx="12" class="sm-say sm-say-${l[1]}"/><text x="${x + 14}" y="${y + 23}" class="sm-st sm-st-${l[1]}" textLength="${w - 28}" lengthAdjust="spacingAndGlyphs">${esc(l[0])}</text></g>`; }).join(''),
         (a, b) => { const cx = (a.x + b.x) / 2 + 40, cy = a.y - 60, x2 = b.x - 8, y2 = b.y - 32, mx = 0.25 * (a.x + 22) + 0.5 * cx + 0.25 * x2, my = 0.25 * (a.y - 12) + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${a.x + 22} ${a.y - 12}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 20, my - 10, '✕ ' + v.skip.label, 'sm-l sm-l-off', 'middle')}`; });
       const tall = draw('sm-tall', `0 0 364 ${44 + (all.length - 1) * 58 + 46}`, all.map((b, i) => ({ x: off(b) ? 108 : 44, y: 44 + i * 58 })), `<path class="sm-base" d="M44 44V${44 + (all.length - 1) * 58}"/>`,
         (b, p) => tx(p.x + 36, p.y + 5, b.label, 'sm-l sm-l-' + b.k),
-        (lines, p, isOff) => { const nar = isOff || lines.some((l) => l[1] === 'off'), x = nar ? 204 : 166, B = lines.map((l) => wrap(l[0], nar ? 15 : 21)), H = B.map((L) => 18 + L.length * 18), tot = H.reduce((a, c) => a + c + 6, -6); let y = Math.max(4, p.y - tot / 2); return B.map((L, j) => { const r = `<rect x="${x}" y="${y}" width="${356 - x}" height="${H[j]}" rx="12" class="sm-say sm-say-${lines[j][1]}"/>${L.map((l, m) => tx(x + 10, y + 23 + m * 18, l, 'sm-st sm-st-' + lines[j][1])).join('')}`; y += H[j] + 6; return r; }).join(''); },
+        (lines, p, isOff) => { const nar = isOff || lines.some((l) => l[1] === 'off'), x = nar ? 204 : 166, B = lines.map((l) => wrap(l[0], nar ? 15 : 21)), H = B.map((L) => 18 + L.length * 18), tot = H.reduce((a, c) => a + c + 6, -6); let y = Math.max(4, p.y - tot / 2); return B.map((L, j) => { const r = `<g class="sm-line" style="--j:${j}"><rect x="${x}" y="${y}" width="${356 - x}" height="${H[j]}" rx="12" class="sm-say sm-say-${lines[j][1]}"/>${L.map((l, m) => tx(x + 10, y + 23 + m * 18, l, 'sm-st sm-st-' + lines[j][1])).join('')}</g>`; y += H[j] + 6; return r; }).join(''); },
         (a, b) => { const cx = 230, cy = (a.y + b.y) / 2 + 40, x1 = a.x + 8, y1 = a.y + 28, x2 = b.x + 30, y2 = b.y - 4, mx = 0.25 * x1 + 0.5 * cx + 0.25 * x2, my = 0.25 * y1 + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 14, my + 4, '✕ ' + v.skip.label, 'sm-l sm-l-off')}`; });
-      return `<figure class="smap">${v.rule ? `<div class="sm-rule">${I('alert', 22)}<span>${esc(v.rule)}</span></div>` : ''}${wide}${tall}${v.done ? `<div class="sm-done">${v.done.map((d) => `<span>${I('ok', 18)}<b>${esc(d[0])}</b>${esc(d[1])}</span>`).join('')}</div>` : ''}</figure>`;
+      return `<figure class="smap">${v.rule ? `<div class="sm-rule">${I('alert', 22)}<span>${esc(v.rule)}</span></div>` : ''}${wide}${tall}${v.done ? `<div class="sm-done">${v.done.map((d, j) => `<span style="--j:${j}">${I('ok', 18)}<b>${esc(d[0])}</b>${esc(d[1])}</span>`).join('')}</div>` : ''}</figure>`;
     }
     return '';
   };
@@ -142,18 +171,35 @@
     const mode = () => BH.state.pref.all ? 'all' : 'one';
     const wrap = BH.h('<div class="stepper"></div>');
     host.appendChild(wrap);
+    /* The step on screen, so the next paint can move from it: the card slides in from the side you
+       are going, its pieces follow one by one, and the bee flies along the progress bar. */
+    let shown = null;
     function paint(anim) {
-      const at = pos();
+      const at = pos(), n = steps.length, pct = (i) => ((i + 1) / n) * 100;
       if (mode() === 'all') {
         wrap.innerHTML = `${bar('all')}<div class="all">${steps.map((s, i) => render(s, i)).join('')}</div>`;
+        BH.$$('.all > .step', wrap).forEach((el, i) => el.style.setProperty('--k', Math.min(i, 5)));
+        shown = null;
       } else {
+        const from = anim && shown !== null ? shown : at, dir = at > from ? 'next' : at < from ? 'back' : '';
         wrap.innerHTML = `${bar('one')}
-          <div class="prog"><div class="bar"><i style="width:${((at + 1) / steps.length) * 100}%"></i></div><span>Step ${at + 1} of ${steps.length}</span></div>
+          <div class="prog"><div class="barw"><div class="bar"><i style="width:${pct(from)}%"></i></div><span class="bar-bee${dir === 'back' ? ' back' : ''}" style="--p:${pct(from)}">${BH.art.bee()}</span></div><span>Step ${at + 1} of ${n}</span></div>
           <div class="dots" role="list">${steps.map((s, i) => `<button type="button" role="listitem" data-go="${i}" class="${i < at ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}: ${esc(s.title || s.name)}" title="${esc(s.title || s.name)}">${i + 1}</button>`).join('')}</div>
           ${render(steps[at], at)}
-          <div class="nav-steps">${at > 0 ? `<button class="btn" type="button" data-go="${at - 1}">${I('back', 18)} Back</button>` : '<span></span>'}${at < steps.length - 1 ? `<button class="btn pri" type="button" data-go="${at + 1}">Next ${I('arrow', 18)}</button>` : `<span class="chip amber">${I('ok', 15)} Last step</span>`}</div>`;
+          <div class="nav-steps">${at > 0 ? `<button class="btn" type="button" data-go="${at - 1}">${I('back', 18)} Back</button>` : '<span></span>'}${at < n - 1 ? `<button class="btn pri" type="button" data-go="${at + 1}">Next ${I('arrow', 18)}</button>` : `<span class="chip amber last-chip">${I('ok', 15)} Last step</span>`}</div>`;
         const card = BH.$('.step', wrap);
-        if (anim && card && !BH.reduced()) card.classList.add('anim');
+        if (card) BH.$$('.step-body > *', card).forEach((c, k) => c.style.setProperty('--k', Math.min(k, 6)));
+        if (anim && card && !BH.reduced()) card.classList.add('anim', dir === 'back' ? 'from-left' : 'from-right');
+        if (from !== at) {
+          /* Two frames: the old width is painted first, so the bar and the bee move to the new one. */
+          root.requestAnimationFrame(() => root.requestAnimationFrame(() => {
+            const fill = BH.$('.bar i', wrap), bee = BH.$('.bar-bee', wrap);
+            if (fill) fill.style.width = pct(at) + '%';
+            if (bee) { bee.style.setProperty('--p', pct(at)); bee.classList.add('flying'); setTimeout(() => bee.classList.remove('flying', 'back'), 760); }
+          }));
+          if (at === n - 1) setTimeout(() => BH.burst(BH.$('.last-chip', wrap), 14), 420);
+        }
+        shown = at;
       }
       BH.enhance(wrap);
     }

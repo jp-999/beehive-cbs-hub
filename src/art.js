@@ -88,6 +88,11 @@
     </svg>`;
   };
 
+  /* A bee, facing right. Its wings beat and it hovers (see .bee in the styles). beeG() is the drawing
+     alone, for use inside another SVG. */
+  A.beeG = () => `<g class="bee-b"><g class="bee-w"><ellipse cx="26" cy="16" rx="11" ry="7" transform="rotate(-25 26 16)"/></g><g class="bee-w w2"><ellipse cx="38" cy="14" rx="10" ry="6.5" transform="rotate(20 38 14)"/></g><ellipse cx="32" cy="34" rx="17" ry="13" fill="#F2B33D"/><path d="M24 22.5c-2 3.6-2.6 7.6-1.6 11.5.9 3.6 2.8 6.6 5.3 8.6M33 21.2c-2.1 4-2.6 8.6-1.4 13 .9 3.3 2.7 6 5.1 7.8" stroke="#2B2214" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="45" cy="30" r="3" fill="#2B2214"/><circle cx="46" cy="29" r="1" fill="#FFF8E6"/><path d="M15.5 36.5 10 39" stroke="#2B2214" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  A.bee = (cls) => `<svg class="bee${cls ? ' ' + cls : ''}" viewBox="0 0 64 56" aria-hidden="true" focusable="false">${A.beeG()}</svg>`;
+
   /* Plays the hero one beat at a time, then starts again. */
   A.play = (svg) => {
     if (!svg) return;

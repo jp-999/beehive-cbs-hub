@@ -100,9 +100,9 @@ svg { flex: none; }
 .nav-a[aria-current="page"] svg { color: var(--amber-500); }
 .rail-foot { margin: 18px 10px 0; font-size: .82rem; color: var(--muted); line-height: 1.5; }
 .main { padding: 28px 36px 80px; min-height: calc(100vh - var(--top-h)); }
-.page { max-width: 880px; margin: 0 auto; animation: enter .22s ease-out; }
+.page { max-width: 880px; margin: 0 auto; animation: enter .38s cubic-bezier(.2, .8, .2, 1); }
 .page.wide { max-width: 1040px; }
-@keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .chips { display: none; }
 .tabs { display: none; }
 
@@ -164,9 +164,9 @@ svg { flex: none; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
 .seg button { border: 0; background: none; border-radius: 999px; padding: 7px 14px; font-weight: 650; font-size: .88rem; color: var(--text-2); min-height: 36px; }
 .seg button[aria-pressed="true"] { background: var(--amber-500); color: var(--on-amber); }
-.prog { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+.prog { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding-top: 14px; }
 .bar { flex: 1; height: 8px; border-radius: 99px; background: var(--tile); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber-600), var(--amber-400)); border-radius: 99px; transition: width .35s ease; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--amber-600), var(--amber-400)); border-radius: 99px; transition: width .7s cubic-bezier(.45, .05, .25, 1); }
 .prog span { font-weight: 700; font-size: .9rem; color: var(--text-2); white-space: nowrap; }
 .dots { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
 .dots button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); font-weight: 750; font-size: .85rem; color: var(--text-2); }
@@ -749,10 +749,112 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 .sm-done svg { flex: none; color: var(--ok); } .sm-done b { font-weight: 800; }
 .sm-rule { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding: 11px 14px; border-radius: 12px; background: var(--err); color: var(--bg); font-weight: 800; font-size: 1.02rem; }
 .sm-rule svg { flex: none; }
-.sm-new { animation: smIn .6s ease both; }
-@keyframes smIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sm-new { animation: none; } }
 @media (max-width: 640px) { .smap .sm-wide { display: none; } .smap .sm-tall { display: block; } }
 
 /* Start now: a small heading inside a step card */
 .jsub { margin: 14px 0 8px; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- the theme switch ---------- */
+.theme-btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.theme-btn:hover { color: var(--text); border-color: color-mix(in srgb, var(--amber-500) 60%, var(--border)); }
+.theme-btn:focus-visible { outline: 3px solid var(--amber-500); outline-offset: 2px; }
+.theme-btn svg { grid-area: 1 / 1; }
+.theme-btn .ic-moon { color: #F5C451; }
+.theme-btn .ic-sun { color: #D97706; }
+.theme-btn[data-mode="dark"] .ic-sun, .theme-btn[data-mode="light"] .ic-moon { opacity: 0; transform: rotate(-120deg) scale(.3); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ---------- the bee ---------- */
+.bee { display: block; width: 100%; height: auto; overflow: visible; }
+.bee-w ellipse { fill: rgba(255, 250, 235, .82); stroke: #C98A1C; stroke-width: 1.4; }
+.bee-w { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* ---------- progress bars that a bee rides ---------- */
+.barw { position: relative; flex: 1; min-width: 0; }
+.barw .bar { width: 100%; }
+.bar-bee { position: absolute; bottom: 4px; width: 30px; left: clamp(0px, calc(var(--p, 0) * 1% - 15px), calc(100% - 30px)); pointer-events: none; }
+.bar-bee.back .bee { transform: scaleX(-1); }
+.jprog { padding-top: 14px; }
+
+/* ---------- Start now: the bee on the next step ---------- */
+.jbee { position: absolute; top: -15px; left: -9px; z-index: 2; width: 30px; pointer-events: none; }
+
+/* ---------- celebrations ---------- */
+.burst { position: fixed; z-index: 95; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; left: -6px; top: -6px; width: 12px; height: 13px; background: var(--amber-400); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); opacity: 0; }
+.burst i.c1 { width: 9px; height: 10px; background: var(--amber-600); }
+.burst i.c2 { width: 8px; height: 9px; background: #4ADE80; }
+.parade { position: fixed; inset: 0; z-index: 94; overflow: hidden; pointer-events: none; }
+.parade span { position: absolute; left: -80px; width: calc(46px * var(--s, 1)); opacity: 0; }
+
+/* Everything that moves, only for people who don't ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-btn svg { transition: transform .55s cubic-bezier(.3, 1.4, .5, 1), opacity .3s ease; }
+  .bee-w { animation: beeWing .13s ease-in-out infinite alternate; }
+  .bee-w.w2 { animation-delay: -.065s; }
+  .bee-b { animation: beeBob 1.8s ease-in-out infinite; }
+  .bar-bee { transition: left .7s cubic-bezier(.45, .05, .25, 1); }
+  .bar-bee.flying .bee { animation: beeHop .7s ease-in-out; }
+  .bar-bee.back.flying .bee { animation-name: beeHopBack; }
+
+  /* A step slides in from the side you're going; its number pops and its pieces follow. */
+  .step.anim.from-right { animation: stepInR .44s cubic-bezier(.2, .8, .2, 1) both; }
+  .step.anim.from-left { animation: stepInL .44s cubic-bezier(.2, .8, .2, 1) both; }
+  .step.anim .num { animation: numPop .55s cubic-bezier(.3, 1.6, .5, 1) .08s both; }
+  .step.anim .step-body > * { animation: piece .48s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k, 0) * 70ms + 150ms); }
+  .all > .step { animation: piece .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--k, 0) * 80ms); }
+  .dots button { transition: background-color .3s ease, border-color .3s ease, color .3s ease, transform .2s ease; }
+  .dots button:hover { transform: translateY(-2px); }
+  .dots button[aria-current="step"] { animation: dotPop .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .last-chip { animation: numPop .6s cubic-bezier(.3, 1.6, .5, 1) .2s both; }
+
+  /* Start now */
+  .jbee.arrive { animation: jbeeIn .95s cubic-bezier(.3, 1.2, .4, 1) .25s both; }
+  .jstep.just .jn { animation: jnPop .65s cubic-bezier(.3, 1.6, .5, 1); }
+
+  /* Celebrations */
+  .burst i { animation: burst 1.05s cubic-bezier(.15, .7, .3, 1) var(--d, 0ms) both; }
+  .parade span { animation: parade 3.2s cubic-bezier(.4, .1, .4, 1) var(--d, 0ms) both; }
+  .parade span .bee { animation: paradeBob .5s ease-in-out infinite alternate; }
+
+  /* Play the user: the newest turn comes in a piece at a time. The road draws itself, the circle
+     pops, its words appear, then what is said, line by line. The bee flies there (in the drawing),
+     and the turn to come next pulses. */
+  .sm-now .sm-road, .sm-now .sm-in { stroke-dasharray: 1; stroke-dashoffset: 1; animation: smDraw .45s ease-out var(--w, 0s) forwards; }
+  .sm-now .sm-out { animation: smFade .45s ease var(--w, 0s) both; }
+  .sm-now .sm-road-h, .sm-now .sm-in-h, .sm-now .sm-out-h { animation: smFade .2s ease calc(var(--w, 0s) + .38s) both; }
+  .sm-now circle.sm-c, .sm-now .sm-goal, .sm-now .sm-doc { transform-box: fill-box; transform-origin: center; animation: smPop .55s cubic-bezier(.3, 1.6, .5, 1) calc(var(--w, 0s) + .3s) both; }
+  .sm-now text, .sm-now .sm-clip { animation: smFade .35s ease calc(var(--w, 0s) + .5s) both; }
+  .sm-said .sm-tail { animation: smFade .3s ease calc(var(--w, 0s) + .6s) both; }
+  .sm-said .sm-line { animation: smSay .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--w, 0s) + .7s + var(--j, 0) * .45s); }
+  .sm-skip { animation: smFade .5s ease calc(var(--w, 0s) + 1.5s) both; }
+  .sm-ghost.sm-next { animation: smNext 1.8s ease-in-out 1.4s infinite; }
+  .sm-bee-h { animation: smHover 1.6s ease-in-out .9s infinite; }
+  .sm-spark path { fill: var(--amber-400); transform-box: fill-box; transform-origin: center; opacity: 0; animation: smSpark 1.1s cubic-bezier(.15, .7, .3, 1) both; animation-delay: calc(.95s + var(--d, 0ms)); }
+  .sm-done span { animation: piece .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(1.1s + var(--j, 0) * 140ms); }
+}
+@keyframes beeWing { to { transform: scaleY(.3); } }
+@keyframes beeBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes beeHop { 50% { transform: translateY(-10px) rotate(-8deg); } }
+@keyframes beeHopBack { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-1) translateY(-10px) rotate(-8deg); } }
+@keyframes stepInR { from { opacity: 0; transform: translateX(30px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes stepInL { from { opacity: 0; transform: translateX(-30px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes numPop { from { transform: scale(.4) rotate(-12deg); } to { transform: none; } }
+@keyframes piece { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes dotPop { from { transform: scale(.6); } to { transform: none; } }
+@keyframes jbeeIn { from { opacity: 0; transform: translate(-6px, -90px) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes jnPop { 0% { transform: scale(.5) rotate(-20deg); } 100% { transform: none; } }
+@keyframes burst { 0% { opacity: 1; transform: translate(0, 0) scale(.2) rotate(0); } 65% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r)); } }
+@keyframes parade { 0% { opacity: 0; transform: translateX(0); } 8%, 92% { opacity: 1; } 100% { opacity: 0; transform: translateX(calc(100vw + 160px)); } }
+@keyframes paradeBob { from { transform: translateY(-10px) rotate(-6deg); } to { transform: translateY(10px) rotate(6deg); } }
+@keyframes smDraw { to { stroke-dashoffset: 0; } }
+@keyframes smFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes smPop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes smSay { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes smNext { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .2; } }
+@keyframes smHover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes smSpark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.3); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-46px) scale(1); } }
+@media print {
+  .theme-btn, .bar-bee, .jbee, .burst, .parade, .sm-bee, .sm-spark { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

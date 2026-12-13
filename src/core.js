@@ -22,6 +22,18 @@
   let t = 0;
   BH.save = () => { clearTimeout(t); t = setTimeout(() => { try { root.localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: keep going */ } }, 120); };
 
+  /* Light or dark. A choice made with the switch is saved; without one the page follows the device,
+     or the viewer it is shown in, which may set data-theme itself. */
+  const lightMq = root.matchMedia ? root.matchMedia('(prefers-color-scheme: light)') : { matches: false };
+  BH.theme = () => { const t = doc.documentElement.getAttribute('data-theme'); return t === 'light' || t === 'dark' ? t : (lightMq.matches ? 'light' : 'dark'); };
+  BH.applyTheme = () => {
+    if (S.pref.theme === 'light' || S.pref.theme === 'dark') doc.documentElement.setAttribute('data-theme', S.pref.theme);
+    const m = doc.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', BH.theme() === 'light' ? '#FFFCF4' : '#171108');
+  };
+  BH.applyTheme();
+  if (lightMq.addEventListener) lightMq.addEventListener('change', BH.applyTheme);
+
   /* Links from content/site.json; a link without an address is shown as "not published yet". */
   BH.link = (key) => { const l = BH.data.site.links[key]; return l && l.url ? l : null; };
   BH.ext = (url, inner, cls) => `<a href="${BH.esc(url)}" target="_blank" rel="noopener noreferrer"${cls ? ` class="${cls}"` : ''}>${inner}</a>`;
@@ -74,7 +86,9 @@
     phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
     bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
-    redo: '<path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/>'
+    redo: '<path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/>',
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>',
+    moon: '<path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/>'
   };
   BH.icon = (name, size) => `<svg viewBox="0 0 24 24" width="${size || 20}" height="${size || 20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[name] || ''}</svg>`;
   BH.logo = () => '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 3.2 42.1 13.6v20.8L24 44.8 5.9 34.4V13.6z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="2.6"/><ellipse cx="24" cy="27" rx="8" ry="6.5" fill="currentColor"/><path d="M20.5 21.5c-1 1.7-1.2 3.6-.7 5.4M25.5 21c-1 1.9-1.2 4-.6 6" stroke="#1A1205" stroke-width="2.2"/><path d="M19 19.5c-2.6-3.4-6.4-3.6-7.6-1.6-1 1.8 1.6 3.6 5.6 3.3M29 19.5c2.6-3.4 6.4-3.6 7.6-1.6 1 1.8-1.6 3.6-5.6 3.3" stroke="currentColor" stroke-width="2"/></svg>';
