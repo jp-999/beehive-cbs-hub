@@ -10,7 +10,7 @@
     { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
-    { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'troubleshooting', 'guidelines'] }
+    { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'troubleshooting', 'guidelines', 'feedback'] }
   ];
 
   const head = (p, extra) => `<header class="ph"><span class="ph-ic">${I(p.icon, 28)}</span><div><h1>${esc(p.title)}</h1>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${extra ? `<div class="meta">${extra}</div>` : ''}</div></header>`;
@@ -18,6 +18,28 @@
   const nextCard = (n) => n ? `<div class="next-card"><span><b>Next:</b> ${esc(n.label)}</span><a class="btn pri" href="#${esc(n.route)}">Go ${I('arrow', 18)}</a></div>` : '';
   const md = (html) => `<div class="md">${html}</div>`;
   /* A long page as cards: the text before the first section, then one card per "## " section. */
+  /* "Untick all" for one page's checklist: its ticks share a prefix, such as g14:. */
+  const untick = (host, prefix) => host.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-clear-chk]')) return;
+    Object.keys(BH.state.chk).forEach((k) => { if (k.indexOf(prefix + ':') === 0) delete BH.state.chk[k]; });
+    BH.save(); BH.$$(`input[data-chk^="${prefix}:"]`, host).forEach((c) => { c.checked = false; }); BH.$$('[data-chk-count]').forEach(BH.count);
+  });
+  const plainText = (html) => { const t = root.document.createElement('textarea'); t.innerHTML = String(html).replace(/<[^>]+>/g, ''); return t.value; };
+  /* Common errors as a checklist: one row per error, its title on the left and the fix beside it. */
+  const ceRows = (html) => {
+    const parts = html.split(/(?=<h2 id=")/);
+    return md(parts[0]) + `<ol class="ce-list">${parts.slice(1).map((p) => {
+      const m = /^<h2 id="([^"]*)">([\s\S]*?)<\/h2>/.exec(p.trim());
+      if (!m) return '';
+      const inner = m[2].replace(/^(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u, '').trim();
+      const n = /^(\d+)\.\s*/.exec(inner), name = n ? inner.slice(n[0].length) : inner, body = p.trim().slice(m[0].length);
+      if (!n) {
+        const lead = /^\s*(<p>[\s\S]*?<\/p>)([\s\S]*)$/.exec(body) || ['', '', body];
+        return `<li class="ce-watch" id="${esc(m[1])}"><div class="ce-wt"><h2>${I('play', 18)} ${name}</h2>${lead[1]}</div><div class="ce-wv">${lead[2]}</div></li>`;
+      }
+      return `<li class="ce-row" id="${esc(m[1])}"><div class="ce-h"><input type="checkbox" data-chk="ce:${esc(m[1])}" aria-label="Checked: ${esc(plainText(name))}"><span class="ce-n">${n ? n[1] : I('play', 15)}</span> <h2>${name}</h2></div><div class="ce-b md">${p.trim().slice(m[0].length)}</div></li>`;
+    }).join('')}</ol>`;
+  };
   const cards = (html) => {
     const parts = html.split(/(?=<h2 id=")/);
     return md(parts[0]) + `<div class="mdcards">${parts.slice(1).map((p, i) => `<section class="mdcard reveal" style="--i:${i % 4}">${md(p.replace(/(<h2 id="[^"]*">)\s*(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u, '$1'))}</section>`).join('')}</div>`;
@@ -140,7 +162,7 @@
             </div>
           </li>`).join('')}</ol>
         <section class="card ready ${rv}"><div class="sec-row"><h2>Ready for your first task?</h2><span class="chip amber" data-chk-count="ready"></span></div>
-          <ul class="md checklist">${st.ready.map((r, i) => `<li class="chk"><input type="checkbox" data-chk="ready:${i}">${esc(r)}</li>`).join('')}</ul></section>`;
+          <ul class="md checklist">${st.ready.map((r, i) => `<li class="chk"><input type="checkbox" data-chk="ready:${i}"><span class="chk-t wide">${esc(r)}</span></li>`).join('')}</ul></section>`;
       if (from !== count) {
         root.requestAnimationFrame(() => root.requestAnimationFrame(() => {
           const fill = BH.$('.jprog .bar i', host), bee = BH.$('.jprog .bar-bee', host);
@@ -275,18 +297,17 @@
 
   P['common-errors'] = {
     title: 'Common errors', group: 'check', icon: 'alert', summary: 'Almost every send-back comes from these few problems. Run this list before your next attempt.',
-    render(host) { host.innerHTML = head(this) + cards(D.md.commonErrors); }
+    render(host) {
+      host.innerHTML = head(this, `<span class="chip amber" data-chk-count="ce"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + ceRows(D.md.commonErrors);
+      untick(host, 'ce');
+    }
   };
 
   P.checklist = {
     title: 'Before you submit', nav: 'Checklist', group: 'check', icon: 'check', summary: 'The pre-submission checklist. Tick each line; your ticks stay in this browser.',
     render(host) {
       host.innerHTML = head(this, `<span class="chip amber" data-chk-count="g14"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + md(G(14).html);
-      host.addEventListener('click', (e) => {
-        if (!e.target.closest('[data-clear-chk]')) return;
-        Object.keys(BH.state.chk).forEach((k) => { if (k.indexOf('g14:') === 0) delete BH.state.chk[k]; });
-        BH.save(); BH.$$('input[data-chk^="g14:"]', host).forEach((c) => { c.checked = false; }); BH.$$('[data-chk-count]').forEach(BH.count);
-      });
+      untick(host, 'g14');
     }
   };
 
@@ -301,15 +322,107 @@
     }
   };
 
+  /* How QC reviews: every check, by check or by score. Pick a score to see only what earns it;
+     "By score" lists every outcome, worst or best first. */
+  const QC_SCORE = { 1: { k: 'un', label: 'Unauditable' }, 2: { k: 'fail', label: 'Fail' }, 3: { k: 'nonfail', label: 'Non-Fail' }, 5: { k: 'ok', label: 'No issues' } };
+  const tagsOff = (h) => String(h).replace(/<[^>]+>/g, ' ');
   P.qc = {
-    title: 'How QC reviews', group: 'check', icon: 'qc', summary: 'Every check a reviewer runs on your task, and what earns each score.',
+    title: 'How QC reviews', group: 'check', icon: 'qc', summary: 'Every check a reviewer runs on your task, and what earns each score. Sort them by score.',
     render(host) {
-      const q = D.qc;
+      const q = D.qc, pref = BH.state.pref;
+      if (BH.anchor && /^qc-/.test(BH.anchor)) { pref.qcView = 'check'; pref.qcScore = 0; }
+      const outs = [];
+      q.groups.forEach((g, gi) => g.cards.forEach((c) => c.options.forEach((o) => outs.push({ g, gi, c, o, s: +o.score, text: (c.name + ' ' + g.title + ' ' + o.tag + ' ' + tagsOff(o.html)).toLowerCase() }))));
+      const cardText = (c) => (c.name + ' ' + tagsOff(c.bodyHtml) + ' ' + c.options.map((o) => o.tag + ' ' + tagsOff(o.html)).join(' ')).toLowerCase();
+      const kind = (s) => (QC_SCORE[s] || QC_SCORE[5]).k;
+      const scores = [1, 2, 3, 5].filter((s) => outs.some((x) => x.s === s));
+      const checks = q.groups.reduce((n, g) => n + g.cards.length, 0);
       host.innerHTML = head(this) + `<p>${q.lead}</p>
-        <div class="grid" style="margin:12px 0 6px">${q.scoreBoxes.map((b) => `<div class="tile" style="cursor:default"><b>${esc(b.label)} · ${esc(b.n)}</b><span>${esc(b.text)}</span></div>`).join('')}</div>
+        <div class="qc-scores" role="group" aria-label="Show what earns a score">
+          <button type="button" data-qs="0"><span class="qs-n">${I('list', 17)}</span><span><b>All</b><small>${checks} checks</small></span></button>
+          ${scores.map((s) => { const k = outs.filter((x) => x.s === s).length; return `<button type="button" class="qs-${kind(s)}" data-qs="${s}"><span class="qs-n">${s}</span><span><b>${QC_SCORE[s].label}</b><small>${k} ${s === 5 ? 'checks' : k === 1 ? 'issue type' : 'issue types'}</small></span></button>`; }).join('')}
+        </div>
+        <div class="qc-tools">
+          <label class="qc-find">${I('search', 18)}<input type="search" id="qc-q" placeholder="Search the checks" aria-label="Search the QC checks" autocomplete="off"></label>
+          <div class="seg" role="group" aria-label="Show the checks"><button type="button" data-qv="check">By check</button><button type="button" data-qv="score">By score</button></div>
+          <button class="btn sm ghost" type="button" data-qsort></button><button class="btn sm ghost" type="button" data-qopen></button>
+        </div>
         <details class="ex-d"><summary>How to read a check</summary><div class="md"><ol>${q.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div></details>
-        ${q.groups.map((g) => `<section class="qcg"><h3 id="qc-${esc(g.id)}">${esc(g.title)}</h3>${g.cards.map((c) => `<details class="qcc"><summary>${esc(c.name)}</summary><div class="o"><div class="md">${c.bodyHtml}</div>${c.options.map((o) => `<div class="${o.kind === 'fail' ? 'f' : o.kind === 'nonfail' ? 'nf' : 'ni'}"><b>${esc(o.tag)} · ${esc(o.score)}</b>${o.html}</div>`).join('')}</div></details>`).join('')}</section>`).join('')}
+        <div id="qc-view"></div>
         <p class="muted" style="margin-top:18px">${esc(q.footer)}</p>`;
+      const view = BH.$('#qc-view', host), input = BH.$('#qc-q', host);
+      let openAll = null;
+      const outcome = (o) => `<div class="qo qo-${kind(+o.score)}"><span class="qs-n">${esc(o.score)}</span><div><b>${esc(o.tag)}</b>${o.html}</div></div>`;
+      const paint = () => {
+        const s = +(pref.qcScore || 0), v = pref.qcView === 'score' ? 'score' : 'check', worst = pref.qcSort !== 'best';
+        const ws = input.value.toLowerCase().split(/\s+/).filter(Boolean), has = (t) => ws.every((w) => t.includes(w));
+        BH.$$('[data-qs]', host).forEach((b) => b.setAttribute('aria-pressed', String(+b.getAttribute('data-qs') === s)));
+        BH.$$('[data-qv]', host).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-qv') === v)));
+        const sortB = BH.$('[data-qsort]', host), openB = BH.$('[data-qopen]', host);
+        sortB.hidden = v !== 'score'; openB.hidden = v !== 'check';
+        sortB.innerHTML = `${I('ranking', 15)} ${worst ? 'Worst score first' : 'Best score first'}`;
+        let html = '';
+        if (v === 'score') {
+          const list = outs.filter((x) => (!s || x.s === s) && has(x.text)).sort((a, b) => (worst ? a.s - b.s : b.s - a.s) || a.gi - b.gi);
+          html = [...new Set(list.map((x) => x.s))].map((sc) => { const rows = list.filter((x) => x.s === sc); return `<section class="qs-sec"><h2 class="qs-h qs-${kind(sc)}"><span class="qs-n">${sc}</span>${QC_SCORE[sc].label}<small>${rows.length}</small></h2>${rows.map((x) => `<article class="qrow qo-${kind(sc)}"><div class="qrow-h"><b>${esc(x.o.tag)}</b><a href="#qc" data-qcard="${esc(x.c.id)}">${esc(x.c.name)} <small>· ${esc(x.g.title)}</small></a></div><div class="qrow-b">${x.o.html}</div></article>`).join('')}</section>`; }).join('');
+        } else {
+          html = q.groups.map((g) => {
+            const cs = g.cards.filter((c) => (!s || c.options.some((o) => +o.score === s)) && has(cardText(c)));
+            return cs.length ? `<section class="qcg"><h3 id="qcg-${esc(g.id)}">${esc(g.title)}</h3>${cs.map((c) => `<details class="qcc" id="${esc(c.id)}"${openAll === true || ((s || ws.length) && openAll !== false) ? ' open' : ''}><summary><span class="qcc-n">${esc(c.name)}</span><span class="qcc-sc">${c.options.map((o) => `<i class="qs-${kind(+o.score)}${s && +o.score !== s ? ' dim' : ''}" title="${esc(o.tag)}">${esc(o.score)}</i>`).join('')}</span></summary><div class="o">${s ? `<details class="qcc-more"><summary>What the reviewer checks</summary><div class="md">${c.bodyHtml}</div></details>` : `<div class="md">${c.bodyHtml}</div>`}${c.options.filter((o) => !s || +o.score === s).map(outcome).join('')}</div></details>`).join('')}</section>` : '';
+          }).join('');
+          openB.innerHTML = `${I(openAll ? 'x' : 'list', 15)} ${openAll ? 'Close all' : 'Open all'}`;
+        }
+        view.innerHTML = html || `<p class="muted">Nothing matches${ws.length ? ` “${esc(input.value)}”` : ''}. Try other words or another score.</p>`;
+      };
+      host.addEventListener('click', (e) => {
+        const qs = e.target.closest('[data-qs]'), qv = e.target.closest('[data-qv]'), card = e.target.closest('[data-qcard]');
+        if (qs) { pref.qcScore = +qs.getAttribute('data-qs') || 0; BH.save(); paint(); }
+        else if (qv) { pref.qcView = qv.getAttribute('data-qv'); BH.save(); paint(); }
+        else if (e.target.closest('[data-qsort]')) { pref.qcSort = pref.qcSort === 'best' ? 'worst' : 'best'; BH.save(); paint(); }
+        else if (e.target.closest('[data-qopen]')) { openAll = !openAll; paint(); }
+        else if (card) {
+          e.preventDefault(); pref.qcView = 'check'; pref.qcScore = 0; input.value = ''; openAll = null; BH.save(); paint();
+          const d = BH.$('#' + root.CSS.escape(card.getAttribute('data-qcard')), host);
+          if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: BH.reduced() ? 'auto' : 'smooth' }); d.classList.add('flash'); setTimeout(() => d.classList.remove('flash'), 1700); }
+        }
+      });
+      input.addEventListener('input', paint);
+      paint();
+    }
+  };
+
+  /* Feedback: the hub can't send anything by itself, so it writes the message for you and opens the
+     place to post it: the team's feedback form once there is one, else the Beekeeper channel. */
+  P.feedback = {
+    title: 'Send feedback', nav: 'Send feedback', group: 'help', icon: 'bulb', summary: 'Something unclear, wrong or missing in the hub? Tell us. It helps the next CB.',
+    render(host) {
+      const form = BH.link('feedbackForm'), comm = BH.link('community');
+      const pages = BH.GROUPS.reduce((a, g) => a.concat(g.pages), []).filter((id) => P[id] && id !== 'feedback');
+      const from = pages.indexOf(BH.prevPage) >= 0 ? BH.prevPage : '';
+      const kinds = ['Something is unclear', 'Something is wrong or out of date', 'Something is missing', 'An idea'];
+      host.innerHTML = head(this) + `
+        <section class="fb">
+          <div class="fb-row"><h2>What is it about?</h2><div class="fb-kinds" role="group" aria-label="What is it about">${kinds.map((k, i) => `<button type="button" data-fbk="${i}" aria-pressed="${i === 0}">${esc(k)}</button>`).join('')}</div></div>
+          <div class="fb-row"><h2><label for="fb-page">Which page?</label></h2><select id="fb-page"><option value="">The hub in general</option>${pages.map((id) => `<option value="${id}"${id === from ? ' selected' : ''}>${esc(P[id].nav || P[id].title)}</option>`).join('')}<option value="hive-tool-app">Hive Tool (the tool itself)</option></select></div>
+          <div class="fb-row"><h2><label for="fb-text">Your feedback</label></h2><textarea id="fb-text" rows="5" placeholder="What did you expect to find, and what would help?"></textarea></div>
+          <div class="fb-row"><h2>Your message</h2><div class="fb-out" id="fb-out" aria-live="polite"></div></div>
+          <div class="fb-acts"><button class="btn pri" type="button" data-fb-copy>${I('copy', 16)} Copy message</button>${form ? BH.ext(form.url, `${I('ext', 16)} Open the feedback form`, 'btn') : comm ? BH.ext(comm.url, `${I('chat', 16)} Post it in the Beekeeper channel`, 'btn') : ''}</div>
+          <p class="muted">${form ? 'Copy your message, then paste it into the form.' : 'The hub can’t send messages by itself. Copy your message, then paste it in the Beekeeper channel, or send it to your QM.'}</p>
+        </section>`;
+      let k = 0;
+      const out = BH.$('#fb-out', host), sel = BH.$('#fb-page', host), ta = BH.$('#fb-text', host);
+      const write = () => {
+        const pg = sel.value === 'hive-tool-app' ? 'Hive Tool' : sel.value ? (P[sel.value].nav || P[sel.value].title) : 'The hub in general';
+        out.textContent = `Beekeeper Hub feedback · ${kinds[k]}\nPage: ${pg}\n\n${ta.value.trim() || '(write your feedback above)'}`;
+      };
+      host.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-fbk]');
+        if (b) { k = +b.getAttribute('data-fbk'); BH.$$('[data-fbk]', host).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); write(); }
+        const c = e.target.closest('[data-fb-copy]');
+        if (c) BH.copy(out.textContent, c);
+      });
+      sel.addEventListener('change', write); ta.addEventListener('input', write);
+      write();
     }
   };
 
@@ -322,7 +435,7 @@
         ${wr ? `<section class="wr"><span class="ic">${I('meet', 28)}</span><div><h2>War Room</h2><p>Ask a QM live. Bring your Conversation ID.</p></div>${BH.ext(wr.url, `Join ${I('ext', 16)}`, 'btn pri')}</section>` : ''}
         <h2 class="sec-h" id="office-hours">Office hours</h2>
         ${oh.sessions && oh.sessions.length ? `<div class="qms">${oh.sessions.map((x) => `<div class="qm"><b>${esc(x.title || 'Office hours')}</b><div class="hrs">${I('clock', 16)}<span>${esc(x.when)}</span></div>${x.url ? BH.ext(x.url, `Join ${I('ext', 14)}`) : ''}</div>`).join('')}</div>` : `<p>${esc(oh.note || '')} ${BH.link('threadsHub') ? BH.ext(BH.link('threadsHub').url, 'See the Beekeeper threads ' + I('ext', 14)) : ''}</p>`}
-        <h2 class="sec-h" id="qms">QMs and their hours</h2>
+        <div class="sec-row"><h2 class="sec-h" id="qms">QMs and their hours</h2>${s.qmsAsOf ? `<span class="chip">${I('clock', 13)} As of ${esc(new Date(s.qmsAsOf + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</span>` : ''}</div>
         <div class="qms">${s.qms.map((q) => `<div class="qm"><b>${esc(q.name)}</b><span class="muted">${esc(q.role || '')}</span><div class="hrs">${I('clock', 16)}<span>${esc(q.hours || '')}</span></div>${q.url ? BH.ext(q.url, esc(q.contact) + ' ' + I('ext', 13)) : esc(q.contact || '')}</div>`).join('')}</div>
         <h2 class="sec-h" id="threads">Threads on OC</h2>
         <div class="links">${s.threads.map((t) => { const l = BH.link(t.link); return l ? BH.ext(l.url, `${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)}</small></span>`) : `<div class="soonbox">${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)} Link not published yet.</small></span></div>`; }).join('')}</div>

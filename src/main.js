@@ -20,7 +20,7 @@
     <div class="shell">
       <nav class="rail" id="rail" aria-label="Hub sections"></nav>
       <main class="main" id="main-content" tabindex="-1"><div id="view"></div>
-        <footer class="foot"><span>Beekeeper Hub · updated ${esc(fmtDate(D.site.updated))}</span><span>The official guidelines are the source of truth. ${BH.link('guidelines') ? BH.ext(BH.link('guidelines').url, 'Open them') : ''}</span></footer>
+        <footer class="foot"><span>Beekeeper Hub · updated ${esc(fmtDate(D.site.updated))}</span><span>The official guidelines are the source of truth. ${BH.link('guidelines') ? BH.ext(BH.link('guidelines').url, 'Open them') : ''}</span><a class="foot-fb" href="#feedback">${I('bulb', 15)} Something unclear? Send feedback</a></footer>
       </main>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>`;
@@ -67,9 +67,11 @@
     const page = P[r.id];
     const view = BH.$('#view');
     const host = doc.createElement('div');
-    host.className = 'page' + (/^(home|videos|qc|tags)$/.test(r.id) ? ' wide' : '');
+    host.className = 'page' + (/^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
     view.replaceChildren(host);
     const y = root.scrollY;
+    BH.anchor = r.anchor || pendingAnchor;
+    if (last && last !== r.id) BH.prevPage = last;
     page.render(host);
     BH.enhance(host);
     BH.$$('[data-chk-count]', host).forEach(BH.count);

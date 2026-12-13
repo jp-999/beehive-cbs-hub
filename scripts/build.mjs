@@ -98,6 +98,9 @@ function renderMd(src, page) {
   /* Task lists become checklists people can tick. */
   let n = 0;
   html = html.replace(/<li><input (?:checked="" )?disabled="" type="checkbox">\s*/g, () => `<li class="chk"><input type="checkbox" data-chk="${page}:${n++}">`);
+  /* A checklist line: its bold lead-in in one column and the rest beside it, so every line lines up. */
+  html = html.replace(/(<li class="chk"><input [^>]*>)\s*(<strong>[\s\S]*?<\/strong>)?([\s\S]*?)(<\/li>)/g, (m, box, label, rest, end) =>
+    label ? `${box}<span class="chk-l">${label}</span><span class="chk-t">${rest.trim()}</span>${end}` : `${box}<span class="chk-t wide">${rest.trim()}</span>${end}`);
   return html;
 }
 
@@ -130,6 +133,9 @@ const md = {
   help: renderMd(read('content/source/help.md'), 'help')
 };
 
+/* Each QC check gets an id, for links into the QC page. */
+for (const g of qc.groups) for (const c of g.cards) c.id = 'qc-' + slug(c.name);
+
 /* ---------- search ---------- */
 const search = [];
 const add = (route, title, body, extra) => search.push(Object.assign({ r: route, t: title, x: text(body || '').slice(0, 600) }, extra || {}));
@@ -157,6 +163,8 @@ for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common e
 for (const u of updates) add('updates', u.title, u.html, { p: 'What’s new · ' + u.date });
 for (const v of site.videos) add('videos', v.title, v.note, { p: 'Videos', a: 'v-' + v.id });
 for (const q of site.qms) add('help', q.name, `${q.role} ${q.hours} ${q.contact}`, { p: 'QMs', a: 'qms' });
+for (const g of qc.groups) for (const c of g.cards) add('qc', c.name, c.bodyHtml + ' ' + c.options.map((o) => o.tag + ' ' + o.html).join(' '), { p: 'How QC reviews · ' + g.title, a: c.id });
+add('feedback', 'Send feedback', 'Something unclear, wrong or missing in the hub? Suggest a change, an idea or a fix.', { p: 'Help' });
 for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => add('task', s.name, [s.see, s.do, ...(s.notes || [])].join(' '), { p: k === 'uk' ? 'Task, step by step · UK' : 'Task, step by step · Canada & Australia' }));
 
 /* ---------- assemble ---------- */

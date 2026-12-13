@@ -121,6 +121,43 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.reload(); await p.waitForTimeout(300);
       ok(await p.isChecked('input[data-chk="g14:0"]') && /1 of 14 ticked/.test(await p.textContent('[data-chk-count]')), L + 'a ticked line stays ticked');
 
+      /* Common errors: one tickable row per error, like the checklist */
+      await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
+      ok(await p.locator('.ce-row').count() === 10 && await p.locator('.ce-row input[data-chk]').count() === 10 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 10 rows to tick, and the walkthrough above them');
+      await p.click('.ce-row >> nth=1 >> input'); await p.waitForTimeout(200);
+      ok(/1 of 10 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: a tick is counted');
+      await p.click('[data-clear-chk]'); await p.waitForTimeout(200);
+      ok(/0 of 10 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: Untick all clears them');
+
+      /* the checklist: every lead-in sits beside its text, never on top of it */
+      await p.evaluate(() => { location.hash = 'checklist'; }); await p.waitForTimeout(300);
+      const clash = await p.evaluate(() => [...document.querySelectorAll('li.chk')].filter((li) => { const l = li.querySelector('.chk-l'), t = li.querySelector('.chk-t'); if (!l || !t) return false; const a = l.getBoundingClientRect(), b = t.getBoundingClientRect(); return a.right > b.left + 1 && a.bottom > b.top + 1 && b.bottom > a.top + 1; }).length);
+      ok(clash === 0 && await p.locator('li.chk .chk-l').count() >= 10, L + 'the checklist: lead-ins and text never overlap', clash);
+
+      /* How QC reviews: pick a score, sort by score, search, and jump to a check */
+      await p.evaluate(() => { location.hash = 'qc'; }); await p.waitForTimeout(300);
+      await p.click('[data-qv="check"]'); await p.click('[data-qs="2"]'); await p.waitForTimeout(200);
+      const shownScores = await p.$$eval('#qc-view .qo .qs-n', (x) => [...new Set(x.map((e) => e.textContent.trim()))]);
+      ok(shownScores.length === 1 && shownScores[0] === '2' && await p.locator('#qc-view details.qcc[open]').count() === 12, L + 'QC: picking Fail shows the 12 checks with a Fail, and only their Fail outcome', shownScores);
+      await p.click('[data-qs="0"]'); await p.click('[data-qv="score"]'); await p.waitForTimeout(200);
+      const order = await p.$$eval('#qc-view .qs-h .qs-n', (x) => x.map((e) => +e.textContent));
+      ok(order.join(',') === '1,2,3,5' && await p.locator('#qc-view .qrow').count() === 38, L + 'QC by score: every outcome, worst first', order);
+      await p.click('[data-qsort]'); await p.waitForTimeout(200);
+      ok((await p.$$eval('#qc-view .qs-h .qs-n', (x) => x.map((e) => +e.textContent))).join(',') === '5,3,2,1', L + 'QC by score: best first on request');
+      await p.click('[data-qsort]');
+      await p.fill('#qc-q', 'screen recording'); await p.waitForTimeout(200);
+      const hitRows = await p.locator('#qc-view .qrow').count();
+      ok(hitRows >= 2 && hitRows < 10, L + 'QC: search narrows the outcomes', hitRows);
+      await p.click('#qc-view [data-qcard] >> nth=0'); await p.waitForTimeout(500);
+      ok(await p.locator('#qc-view details.qcc[open]').count() >= 1 && (await p.getAttribute('[data-qv="check"]', 'aria-pressed')) === 'true', L + 'QC: a row opens its check');
+
+      /* Send feedback: the message names the page you came from */
+      await p.evaluate(() => { location.hash = 'rubric'; }); await p.waitForTimeout(250);
+      await p.evaluate(() => { location.hash = 'feedback'; }); await p.waitForTimeout(250);
+      await p.fill('#fb-text', 'More examples, please.'); await p.click('[data-fbk="2"]'); await p.waitForTimeout(100);
+      const fb = await p.textContent('#fb-out');
+      ok(/Something is missing/.test(fb) && /Page: Rubric/.test(fb) && /More examples, please\./.test(fb) && await p.locator('.fb-acts a[href*="community.outlier.ai"]').count() === 1, L + 'feedback: the message is written for you, with the page you came from', fb);
+
       /* the task, step by step, for the UK */
       await p.evaluate(() => { location.hash = 'task'; }); await p.waitForTimeout(250);
       await p.click('[data-loc="uk"]'); await p.waitForTimeout(250);

@@ -29,6 +29,10 @@
     "survey": {
       "label": "Agent Gemini access survey",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform"
+    },
+    "feedbackForm": {
+      "label": "Hub feedback form",
+      "url": null
     }
   },
   "threads": [
@@ -224,5 +228,6 @@
       "claude": "media/v/hive-tool.mp4",
       "poster": "media/posters/hive-tool.webp"
     }
-  ]
+  ],
+  "qmsAsOf": "2026-12-11"
 }

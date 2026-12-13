@@ -19,8 +19,8 @@ Five categories. On a computer they're in the left rail; on a phone they're the 
 | **Start** | Home (an animated picture of a task, how a task works in five steps, the videos to watch first, what you get here) · Start now (six steps from zero to your first task, each with a picture or a video, a Done tick and a ready checklist) · Videos (every walkthrough, playing right in the page, by model and phone) · What's new |
 | **Task** | The task, step by step (pick Canada, Australia or the UK and walk every screen in order) · Play the user (one made-up conversation built up turn by turn: what the task gives you, steering the model back when it drifts, closing naturally, with the hard rules in red) · Record the conversation (what to record, and what waits until you stop) |
 | **Rate** | Satisfaction & issues · Rubric · Country fit · Ranking & SxS · Tag finder |
-| **Check** | Hive Tool, step by step · Common errors · Before you submit (checklist) · Rated examples · How QC reviews |
-| **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Troubleshooting · Full guidelines (all 14 sections) |
+| **Check** | Hive Tool, step by step · Common errors (one row per error, to tick before your next attempt) · Before you submit (checklist) · Rated examples · How QC reviews (pick a score to see only what earns it, or list every outcome by score, worst or best first, with a search) |
+| **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Troubleshooting · Full guidelines (all 14 sections) · Send feedback (writes the message for the CB and opens the place to post it) |
 
 The **guides** (Record, Satisfaction, Rubric, Country fit, Ranking, Hive Tool) show one step at a time, or all of them. Each step has a short explanation, *Do* and *Don't*, a picture, video or annotated example, and a link to the full rule. Rubric, Country fit and Satisfaction start with a **decision helper**: answer two or three questions and it tells you what to select and what to write.
 
@@ -33,8 +33,9 @@ Search (press `/`) covers every page, guide step, guideline section, video and Q
 | To change… | Edit |
 |---|---|
 | Links: War Room, OC threads, the official guidelines, Hive Tool, the survey | `content/site.json` → `links`. A link with `"url": null` shows as "not published yet", never as a broken link. |
+| Feedback | `content/site.json` → `links.feedbackForm`: a form for hub feedback. While it is `null`, Send feedback points to the Beekeeper channel. |
 | Office hours | `content/site.json` → `officeHours.sessions`: `{ "title": "…", "when": "Mon and Thu, 3 PM UTC", "url": "https://…" }`. While the list is empty, the page points to the OC threads. |
-| QMs and their hours | `content/site.json` → `qms` |
+| QMs and their hours | `content/site.json` → `qms`, and `qmsAsOf`: the date the list was last checked, shown beside it |
 | Videos | `content/site.json` → `videos`. `group` is "Start here", "Per model" (with `model` and `os`) or "Short clips". `poster` is the picture shown before it plays (`media/posters/`), `claude` the copy the Claude version carries (`media/v/…`, made by `scripts/media.sh`), and `file` what the one-file version streams when it isn't `src`. Every video plays in the page in all three versions. |
 | Play the user | `content/guides/role.mjs`: the story is written once (`story`: its beats, the goal and the skip arrow), and each step shows it at a later `stage`, with an optional `rule` in red. The `storymap` visual in `src/components.js` draws it, left to right on a computer and top to bottom on a phone. |
 | Start now | `content/guides/start.mjs`: the journey (each step: `title`, `text`, an optional `video`, `visual`, `warn` and `links`), the three models, and the ready checklist |
