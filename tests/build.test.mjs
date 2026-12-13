@@ -7,7 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { data, warnings, claudeMissing } = await import('../scripts/build.mjs');
+const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
 
 const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines', 'feedback'];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -115,4 +115,18 @@ test('the three versions are built: the one file carries its pictures, the Claud
   /* Without scripts/media.sh (on GitHub), the long videos' smaller copies are missing: that's allowed. */
   for (const p of used) if (!claudeMissing.includes(p)) assert.ok(files.includes(p) && existsSync(join(ROOT, 'dist/claude', p)), `the Claude folder has ${p}`);
   assert.ok(used.filter((p) => p.endsWith('.mp4')).length >= 11, 'the Claude version carries every video');
+});
+
+test('the one file streams each video from the live hub, from a file the website publishes', () => {
+  const file = readFileSync(join(ROOT, 'dist/beekeeper-hub.html'), 'utf8');
+  const streamed = [...new Set([...file.matchAll(/https?:\/\/[^"\\\s)]+?\.mp4/gi)].map((m) => m[0]))].filter((u) => u.startsWith(MEDIA_BASE));
+  const site = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
+  const own = site.videos.filter((v) => !v.file && !/^https?:/.test(v.src));
+  assert.ok(own.length >= 7, 'the hub has its own videos');
+  for (const v of own) assert.ok(streamed.includes(MEDIA_BASE + v.src), `${v.id} streams from the live hub`);
+  for (const u of streamed) {
+    const path = u.slice(MEDIA_BASE.length);
+    assert.ok(!/^https?:/.test(path), `${u} has the hub's address once`);
+    assert.ok(existsSync(join(ROOT, 'dist', decodeURIComponent(path))), `the website publishes ${path}`);
+  }
 });

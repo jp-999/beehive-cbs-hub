@@ -14,7 +14,8 @@ import { Marked } from 'marked';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 /* Where the media/ videos are also published, for the one-file version. */
-const MEDIA_BASE = 'https://jp-999.github.io/beekeeper-hub/';
+/* Where the one-file version streams the hub's own videos from: the live hub. */
+const MEDIA_BASE = 'https://jp-999.github.io/beehive-cbs-hub/';
 const warnings = [];
 
 /* ---------- content ---------- */
@@ -188,12 +189,18 @@ function videoUrl(v, variant) {
 function videosFor(json, variant) {
   const map = new Map();
   for (const v of site.videos) {
-    const to = videoUrl(v, variant);
-    for (const from of [v.src, v.file, ...(v.aliases || [])]) if (from && from !== to) map.set(from, to);
+    const to = JSON.stringify(videoUrl(v, variant)).slice(1, -1);
+    for (const from of [v.src, v.file, ...(v.aliases || [])]) {
+      const f = from && JSON.stringify(from).slice(1, -1);
+      if (f && f !== to) map.set(f, to);
+    }
   }
-  /* Longest first, so an address never replaces part of a longer one. */
-  for (const [from, to] of [...map.entries()].sort((a, b) => b[0].length - a[0].length)) json = json.split(JSON.stringify(from).slice(1, -1)).join(JSON.stringify(to).slice(1, -1));
-  return json;
+  if (!map.size) return json;
+  /* One pass, longest address first: an address is never changed inside a longer one, nor inside
+     an address this pass has just put in (a video's new address can hold its old one). */
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp([...map.keys()].sort((a, b) => b.length - a.length).map(esc).join('|'), 'g');
+  return json.replace(re, (m) => map.get(m));
 }
 
 const tpl = read('src/index.html');
@@ -249,4 +256,4 @@ const mb = claudeFiles.reduce((n, f) => n + statSync(join(claudeDir, f)).size, 0
 console.log(`wrote dist/index.html (${size('index.html')}), dist/beekeeper-hub.html (${size('beekeeper-hub.html')}), dist/claude/ (${claudeFiles.length} files, ${mb.toFixed(0)} MB)`);
 if (claudeMissing.length) console.log(`\nNOTE: dist/claude/ has no copy of ${claudeMissing.length} video(s) yet: run scripts/media.sh, then build again.`);
 if (warnings.length) { console.log('\nWARNINGS:\n- ' + [...new Set(warnings)].join('\n- ')); }
-export { data, warnings, claudeMissing };
+export { data, warnings, claudeMissing, MEDIA_BASE };
