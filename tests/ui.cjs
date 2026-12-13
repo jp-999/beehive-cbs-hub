@@ -42,6 +42,25 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       ok(new RegExp(`1 of ${nj} done`).test(await p.textContent('.jprog')) && await p.locator('.jstep.done').count() === 1, L + 'Start now: ticking Done moves the progress bar');
       ok(await p.locator('.journey video').count() >= 1 && await p.locator('.journey .models, .journey .match').count() >= 1, L + 'Start now: videos and pictures, not just text');
 
+      ok((await p.textContent('.journey .jstep h2')) === 'Watch the onboarding webinar' && await p.locator('#j-first .match').count() === 1, L + 'Start now: the webinar first; checking the task is yours comes with the first task');
+
+      /* Play the user: one conversation, built up a turn at a time */
+      await p.evaluate(() => { location.hash = 'role'; }); await p.waitForTimeout(300);
+      ok(/Step 1 of 13/.test(await p.textContent('.prog')) && await p.locator('.step .smap.si').count() === 1, L + 'Play the user opens on what the task gives you');
+      await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(250);
+      const ghosts2 = await p.evaluate(() => [...document.querySelectorAll('.step .smap svg.sm-wide, .step .smap svg.sm-tall')].filter((x) => getComputedStyle(x).display !== 'none')[0].querySelectorAll('.sm-ghost').length);
+      ok(/Turn 1 is copied exactly/.test(await p.textContent('.step .sm-rule')) && ghosts2 > 0, L + 'Play the user step 2: Turn 1, its rule in red, the road ahead still empty', ghosts2);
+      for (let k = 0; k < 11; k++) { await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(80); }
+      await p.waitForTimeout(300);
+      ok(/Step 13 of 13/.test(await p.textContent('.prog')) && await p.locator('.step .sm-done span').count() === 4 && /Muse/.test(await p.textContent('.step .callout')), L + 'Play the user step 13: four checks, and the Muse share-link note');
+      await p.click('[data-mode="all"]'); await p.waitForTimeout(250);
+      ok(await p.locator('.all .step').count() === 13 && await p.locator('.all .step .smap').count() === 13, L + 'Play the user, all steps: 13 steps, each with its map');
+      await p.click('[data-mode="one"]'); await p.waitForTimeout(150);
+      await p.evaluate(() => { localStorage.clear(); location.hash = 'record'; }); await p.reload(); await p.waitForTimeout(300);
+      await p.click('[data-mode="all"]'); await p.waitForTimeout(250);
+      ok(await p.locator('.all a[href="#role"]').count() >= 1, L + 'Record links to Play the user');
+      await p.click('[data-mode="one"]'); await p.waitForTimeout(150);
+
       /* a guide: one step at a time, then all steps */
       await p.evaluate(() => { localStorage.clear(); location.hash = 'record'; }); await p.reload(); await p.waitForTimeout(300);
       ok(/Step 1 of 8/.test(await p.textContent('.prog')), L + 'a guide opens at step 1 of 8');

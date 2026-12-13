@@ -7,7 +7,7 @@
 
   BH.GROUPS = [
     { id: 'start', label: 'Start', icon: 'home', pages: ['home', 'start', 'videos', 'updates'] },
-    { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'record'] },
+    { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
     { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'troubleshooting', 'guidelines'] }
@@ -27,7 +27,7 @@
   function guidePage(id) {
     const g = guide(id);
     return {
-      title: g.title, nav: { record: 'Record the conversation', satisfaction: 'Satisfaction & issues', rubric: 'Rubric', 'country-fit': 'Country fit', ranking: 'Ranking & SxS', 'hive-tool': 'Hive Tool' }[id],
+      title: g.title, nav: { role: 'Play the user', record: 'Record the conversation', satisfaction: 'Satisfaction & issues', rubric: 'Rubric', 'country-fit': 'Country fit', ranking: 'Ranking & SxS', 'hive-tool': 'Hive Tool' }[id],
       group: g.group, icon: g.icon, summary: g.summary,
       render(host) {
         host.innerHTML = head(this, `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span><span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
@@ -51,7 +51,7 @@
       const wr = BH.link('warRoom'), oc = BH.link('threadsHub'), ht = BH.link('hiveTool');
       const flow = [
         ['task', 'task', 'Read the task', 'Market, phone, user goal, Turn 1 and the next steps.'],
-        ['phone', 'record', 'Chat and record', 'Each model in its own app on your phone, one recording each.'],
+        ['phone', 'role', 'Chat and record', 'Play the user: Turn 1, then every next step. One recording per model.'],
         ['star', 'satisfaction', 'Rate each model', 'Overall Satisfaction, issues, country fit.'],
         ['rubric', 'rubric', 'Score the rubric', 'Yes, No or N/R on the final state, with the turns.'],
         ['ranking', 'ranking', 'Rank, or the SxS', 'Satisfaction first, then the tie-breakers.']
@@ -128,9 +128,9 @@
             <div class="jcard">
               <div class="jhead"><span class="jic">${I(j.icon, 22)}</span><div><h2>${esc(j.title)}</h2><p>${esc(j.text)}</p></div></div>
               ${j.video ? BH.video(BH.videoById(j.video), { big: true }) : ''}
-              ${BH.visual(j.visual)}
+              ${j.visualTitle ? `<h3 class="jsub">${esc(j.visualTitle)}</h3>` : ''}${BH.visual(j.visual)}
               ${j.warn ? BH.callout({ kind: 'warn', text: j.warn }) : ''}
-              ${j.links ? `<div class="jlinks">${j.links.map((l) => `<a class="btn" href="#${esc(l.route)}">${I(l.icon, 18)} ${esc(l.label)}</a>`).join('')}</div>` : ''}
+              ${j.linksTitle ? `<h3 class="jsub">${esc(j.linksTitle)}</h3>` : ''}${j.links ? `<div class="jlinks">${j.links.map((l) => `<a class="btn" href="#${esc(l.route)}">${I(l.icon, 18)} ${esc(l.label)}</a>`).join('')}</div>` : ''}
               <label class="jdone"><input type="checkbox" data-step-done="${esc(j.id)}"${done(j.id) ? ' checked' : ''}> Done</label>
             </div>
           </li>`).join('')}</ol>
@@ -192,7 +192,7 @@
   /* The task simulation's text comes from the team's JSON, written with <b> and <code>. */
   function simStep(s, i) {
     const os = BH.state.pref.os || 'Android';
-    const vids = s.models ? `<p class="muted">${esc(s.videosLabel || 'Watch a full run:')}</p><div class="row" style="margin-bottom:8px"><span class="muted">My phone:</span><div class="seg" role="group" aria-label="My phone">${['Android', 'iOS'].map((o) => `<button type="button" data-os2="${o}" aria-pressed="${o === os}">${o}</button>`).join('')}</div></div><div class="vgrid">${s.models.map((m) => `<div class="vcard"><h3>${esc(m.name)}</h3>${BH.video({ src: os === 'iOS' ? m.ios : m.android, title: m.name + ' · ' + os, note: '' })}</div>`).join('')}</div>` : '';
+    const vids = s.models ? `<p class="muted">${esc(s.videosLabel || 'Watch a full run:')}</p><div class="row" style="margin-bottom:8px"><span class="muted">My phone:</span><div class="seg" role="group" aria-label="My phone">${['Android', 'iOS'].map((o) => `<button type="button" data-os2="${o}" aria-pressed="${o === os}">${o}</button>`).join('')}</div></div><div class="vgrid">${s.models.map((m) => `<div class="vcard"><h3>${esc(m.name)}</h3>${BH.video(Object.assign({}, BH.videoBySrc(os === 'iOS' ? m.ios : m.android) || {}, { src: os === 'iOS' ? m.ios : m.android, title: m.name + ' · ' + os, note: '' }))}</div>`).join('')}</div>` : '';
     return `<article class="step" data-step="${i}">
       <div class="step-h"><span class="num">${i + 1}</span><div>${s.tag ? `<span class="tag ${esc(s.tag)}">${esc({ phone: 'On your phone', rate: 'Rate', reference: 'Reference', finish: 'Finish' }[s.tag] || s.tag)}</span>` : ''}<h2>${esc(s.name)}</h2></div></div>
       <div class="step-body">
@@ -208,7 +208,7 @@
     BH.state.pref.os = b.getAttribute('data-os2'); BH.save(); BH.route(true);
   });
 
-  for (const id of ['record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'hive-tool']) P[id] = guidePage(id);
+  for (const id of ['role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'hive-tool']) P[id] = guidePage(id);
 
   P.tags = {
     title: 'Tag finder', group: 'rate', icon: 'tags', summary: 'Every L2 and its exact [L3] tags. Type a word to filter, tap a tag to copy it.',

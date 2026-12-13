@@ -21,7 +21,7 @@ const warnings = [];
 const site = JSON.parse(read('content/site.json'));
 const sim = JSON.parse(read('content/task-simulation.json'));
 const qc = JSON.parse(read('content/qc-guide.json'));
-const GUIDE_IDS = ['record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'hive-tool'];
+const GUIDE_IDS = ['role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'hive-tool'];
 const load = async (id) => (await import(pathToFileURL(join(ROOT, 'content/guides', id + '.mjs')).href)).default;
 const guides = {};
 for (const id of GUIDE_IDS) guides[id] = await load(id);

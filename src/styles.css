@@ -702,3 +702,57 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
   .g-ms { grid-template-columns: minmax(0, 1fr); }
   .fx-cat { margin-left: 0; }
 }
+
+/* ---------- Play the user: the story map (proposed by the team) ---------- */
+/* storymap: a line of numbered turns, filled in step by step */
+.smap { margin: 0; padding: 12px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border-soft); }
+.smap > svg { display: block; width: 100%; height: auto; }
+.smap .sm-tall { display: none; }
+.smap text { font-family: var(--font); }
+.sm-base { fill: none; stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; }
+.sm-c { stroke-width: 2.5; }
+.sm-ghost { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 2; stroke-dasharray: 5 5; }
+.sm-k-start { fill: var(--surface); stroke: var(--amber-500); stroke-width: 4; }
+.sm-k-step { fill: var(--surface); stroke: var(--text-2); }
+.sm-k-own { fill: var(--ok); stroke: var(--ok); }
+.sm-k-off { fill: var(--surface-2); stroke: var(--err); stroke-dasharray: 6 5; }
+.sm-num { font-size: 19px; font-weight: 800; fill: var(--text); } .sm-num-own { fill: var(--on-amber); } .sm-num-off { fill: var(--err); }
+.sm-l { font-size: 13px; font-weight: 700; fill: var(--text-2); } .sm-l-own, .sm-l-goal { fill: var(--ok); } .sm-l-off { fill: var(--err); }
+.sm-goal { fill: var(--surface-2); stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 5; } .sm-goal.on { fill: var(--ok); stroke-dasharray: none; }
+.sm-doc { fill: var(--surface); }
+.sm-clip, .sm-tail { fill: none; stroke-linecap: round; }
+.sm-clip { stroke: var(--tip); stroke-width: 2.5; } .sm-tail { stroke: var(--border-strong); stroke-width: 1.5; }
+.sm-road, .sm-out, .sm-in { fill: none; stroke-width: 3; stroke-linecap: round; }
+.sm-road { stroke: var(--amber-500); } .sm-road-h { fill: var(--amber-500); }
+.sm-out { stroke: var(--err); stroke-dasharray: 6 5; } .sm-out-h { fill: var(--err); }
+.sm-in { stroke: var(--ok); } .sm-in-h { fill: var(--ok); }
+.sm-say { fill: var(--amber-500); } .sm-say-off { fill: var(--surface); stroke: var(--err); stroke-width: 1.5; } .sm-say-m { fill: var(--tile); }
+.sm-st { font-size: 14.5px; font-weight: 700; fill: var(--on-amber); } .sm-st-off, .sm-st-m { fill: var(--text); }
+.sm-fig { fill: var(--amber-500); } .sm-rec { fill: var(--err); } .sm-bub { fill: var(--tile); }
+.si { display: grid; grid-template-columns: minmax(0, 2.2fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
+.si-card { display: grid; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-soft); }
+.si-card h3 { margin: 0; font-size: 1rem; }
+.si-row { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: start; }
+.si-row b { display: block; } .si-row p { margin: 2px 0 0; color: var(--text-2); font-size: .9rem; }
+.si-b { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; border: 2.5px solid var(--text-2); background: var(--surface); }
+.si-b.k-start { border: 4px solid var(--amber-500); } .si-b.k-own { background: var(--ok); border-color: var(--ok); color: var(--on-amber); }
+.si-b.k-goal { border-radius: 6px; transform: rotate(45deg) scale(.76); background: var(--ok); border-color: var(--ok); }
+.si-steps { display: grid; gap: 6px; margin-top: 6px; }
+.si-steps span { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: var(--surface-2); font-weight: 650; }
+.si-steps i { font-style: normal; font-size: .72rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.si-arr { display: grid; place-items: center; color: var(--amber-500); }
+.si-do { display: grid; justify-items: center; gap: 6px; text-align: center; } .si-do small { color: var(--text-2); }
+@media (max-width: 640px) { .si { grid-template-columns: minmax(0, 1fr); } .si-arr { transform: rotate(90deg); } }
+.sm-no { fill: none; stroke: var(--err); stroke-width: 2; stroke-dasharray: 3 6; stroke-linecap: round; } .sm-no-h { fill: var(--err); }
+.sm-done { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sm-done span { display: inline-flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 12px; background: var(--ok-bg); border: 1px solid color-mix(in srgb, var(--ok) 40%, transparent); font-size: .92rem; }
+.sm-done svg { flex: none; color: var(--ok); } .sm-done b { font-weight: 800; }
+.sm-rule { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; padding: 11px 14px; border-radius: 12px; background: var(--err); color: var(--bg); font-weight: 800; font-size: 1.02rem; }
+.sm-rule svg { flex: none; }
+.sm-new { animation: smIn .6s ease both; }
+@keyframes smIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sm-new { animation: none; } }
+@media (max-width: 640px) { .smap .sm-wide { display: none; } .smap .sm-tall { display: block; } }
+
+/* Start now: a small heading inside a step card */
+.jsub { margin: 14px 0 8px; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }

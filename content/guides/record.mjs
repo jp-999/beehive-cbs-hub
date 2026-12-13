@@ -60,6 +60,7 @@ export default {
     {
       title: 'Carry on like a real user',
       text: 'Turn each next step into a natural first-person message, until the user goal is met.',
+      see: { text: 'See a whole conversation, turn by turn', label: 'Play the user', route: 'role' },
       visual: { kind: 'rewrite', from: 'The user might ask for a cheaper option.', to: 'Is there anything a bit cheaper? Under $100 would be great.' },
       do: [
         'Cover every next step. One step can take several turns.',

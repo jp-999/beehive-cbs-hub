@@ -17,7 +17,7 @@ Five categories. On a computer they're in the left rail; on a phone they're the 
 | Category | Pages |
 |---|---|
 | **Start** | Home (an animated picture of a task, how a task works in five steps, the videos to watch first, what you get here) · Start now (six steps from zero to your first task, each with a picture or a video, a Done tick and a ready checklist) · Videos (every walkthrough, playing right in the page, by model and phone) · What's new |
-| **Task** | The task, step by step (pick Canada, Australia or the UK and walk every screen in order) · Record the conversation (what to record, and what waits until you stop) |
+| **Task** | The task, step by step (pick Canada, Australia or the UK and walk every screen in order) · Play the user (one made-up conversation built up turn by turn: what the task gives you, steering the model back when it drifts, closing naturally, with the hard rules in red) · Record the conversation (what to record, and what waits until you stop) |
 | **Rate** | Satisfaction & issues · Rubric · Country fit · Ranking & SxS · Tag finder |
 | **Check** | Hive Tool, step by step · Common errors · Before you submit (checklist) · Rated examples · How QC reviews |
 | **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Troubleshooting · Full guidelines (all 14 sections) |
@@ -34,6 +34,7 @@ Search (press `/`) covers every page, guide step, guideline section, video and Q
 | Office hours | `content/site.json` → `officeHours.sessions`: `{ "title": "…", "when": "Mon and Thu, 3 PM UTC", "url": "https://…" }`. While the list is empty, the page points to the OC threads. |
 | QMs and their hours | `content/site.json` → `qms` |
 | Videos | `content/site.json` → `videos`. `group` is "Start here", "Per model" (with `model` and `os`) or "Short clips". `poster` is the picture shown before it plays (`media/posters/`), `claude` the copy the Claude version carries (`media/v/…`, made by `scripts/media.sh`), and `file` what the one-file version streams when it isn't `src`. Every video plays in the page in all three versions. |
+| Play the user | `content/guides/role.mjs`: the story is written once (`story`: its beats, the goal and the skip arrow), and each step shows it at a later `stage`, with an optional `rule` in red. The `storymap` visual in `src/components.js` draws it, left to right on a computer and top to bottom on a phone. |
 | Start now | `content/guides/start.mjs`: the journey (each step: `title`, `text`, an optional `video`, `visual`, `warn` and `links`), the three models, and the ready checklist |
 | The step-by-step guides and decision helpers | `content/guides/*.mjs`, one file per guide. Each step: `title`, `text`, `do`, `dont`, an optional `visual` (a picture, a video, an annotated example, or a drawn phone screen: `{ "kind": "phone", "variant": "record" }`) and `more` (the full rule). |
 | The guidelines, Common errors, Troubleshooting, Help, What's new | `content/source/*.md`, copied from the team's Beekeeper hub. `[text](section:2#evidence-rules)` links to a guidelines section, `[text](config:warRoom)` to a link in `site.json`, `- [ ]` makes a checklist line. |

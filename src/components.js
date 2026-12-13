@@ -58,6 +58,56 @@
     if (v.kind === 'scale') return `<div class="scale">${v.items.map((x) => `<div class="${esc(x[3])}"><b class="n">${esc(x[0])}</b><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></div>`).join('')}</div>`;
     if (v.kind === 'ladder') return `<div class="ladder">${v.items.map((x, i) => `${i ? '<div class="down">↓ still tied</div>' : ''}<div class="rung"><div class="q"><b>${esc(x[0])}</b></div><div class="arr" aria-hidden="true">→</div><div class="a">${esc(x[1])}</div></div>`).join('')}${v.last ? `<div class="down">↓ still tied</div><div class="end"><b>${esc(v.last[0])}</b><small>${esc(v.last[1])}</small></div>` : ''}</div>`;
     if (v.kind === 'sxs') return `<div class="sxs">${v.items.map((x) => `<span>${esc(x)}</span>`).join('')}</div>`;
+    /* Play the user: one line of numbered turns, filled in step by step. Turns still to come are empty
+       dashed circles, the model drifting is a red circle off the line, and one bubble shows what is said
+       on the newest beat. Drawn twice: left to right, and top to bottom for phones. */
+    /* Play the user, first step: what the task gives you, in real text so it wraps in any font.
+       Each task step sits in its own box. */
+    if (v.kind === 'storymap' && v.intro) {
+      const n = v.intro, arr = `<span class="si-arr" aria-hidden="true">${I('arrow', 24)}</span>`;
+      const row = (r) => `<div class="si-row"><span class="si-b k-${esc(r[0])}">${esc(r[1])}</span><div><b>${esc(r[2])}</b>${Array.isArray(r[3]) ? `<div class="si-steps">${r[3].map((s, i) => `<span><i>Step ${i + 1}</i>${esc(s)}</span>`).join('')}</div>` : `<p>${esc(r[3])}</p>`}</div></div>`;
+      const you = `<svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" class="sm-c sm-k-start"/><circle cx="50" cy="38" r="13" class="sm-fig"/><path class="sm-fig" d="M26 78a24 22 0 0 1 48 0z"/></svg>`;
+      const phone = `<svg viewBox="0 0 76 124" width="58" height="94" aria-hidden="true"><rect x="4" y="4" width="68" height="116" rx="13" class="sm-c sm-k-step"/><circle cx="18" cy="19" r="5" class="sm-rec"/><rect x="32" y="30" width="30" height="13" rx="6" class="sm-say"/><rect x="14" y="50" width="32" height="13" rx="6" class="sm-bub"/><rect x="28" y="70" width="34" height="13" rx="6" class="sm-say"/><rect x="14" y="90" width="28" height="13" rx="6" class="sm-bub"/></svg>`;
+      return `<figure class="smap si"><div class="si-card"><h3>${esc(n.gives)}</h3>${n.rows.map(row).join('')}</div>${arr}<div class="si-do">${you}<b>${esc(n.plan)}</b><small>${esc(n.planNote)}</small></div>${arr}<div class="si-do">${phone}<b>${esc(n.rec)}</b></div></figure>`;
+    }
+    if (v.kind === 'storymap') {
+      const st = v.stage || 1, R = 24, all = v.beats.concat([{ k: 'goal', label: st >= v.goal.at ? v.goal.done : v.goal.label, at: v.goal.at }]);
+      const on = (b) => b.at <= st, off = (b) => b.k === 'off';
+      const wrap = (s, n) => s.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
+      const tx = (x, y, s, cls, a) => `<text x="${x}" y="${y}" class="${cls}"${a ? ` text-anchor="${a}"` : ''}>${esc(s)}</text>`;
+      const seg = (a, b, cls) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, x2 = b.x - ux * (R + 6), y2 = b.y - uy * (R + 6); return `<path class="${cls}" d="M${a.x + ux * (R + 3)} ${a.y + uy * (R + 3)}L${x2} ${y2}"/><path class="${cls}-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>`; };
+      const kind = (a, b) => off(b) ? 'sm-out' : off(a) ? 'sm-in' : 'sm-road';
+      const node = (b, p) => b.k === 'goal' ? `<path class="sm-goal${on(b) ? ' on' : ''}" d="M${p.x} ${p.y - 28}l28 28-28 28-28-28z"/>${on(b) ? `<path class="sm-doc" d="M${p.x - 8} ${p.y - 11}h10l6 6v16h-16z"/>` : ''}`
+        : !on(b) ? `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-ghost"/>`
+        : `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-k-${b.k}"/>${tx(p.x, p.y + 6.5, off(b) ? '✕' : b.turn, 'sm-num sm-num-' + b.k, 'middle')}${b.clip ? `<path class="sm-clip" transform="translate(${p.x + 15} ${p.y - 41})" d="M0 8v-5a3 3 0 0 1 6 0v11a2 2 0 0 1-4 0v-8"/>` : ''}`;
+      const draw = (cls, vb, P, base, lab, say, skip) => {
+        let s = base, k = 0;
+        all.forEach((b, i) => {
+          if (!on(b) && off(b)) return;
+          s += `<g class="sm-beat${b.at === st ? ` sm-new" style="animation-delay:${k++ * 0.3}s` : ''}">${on(b) && i ? seg(P[i - 1], P[i], kind(all[i - 1], b)) : ''}${node(b, P[i])}${on(b) ? lab(b, P[i]) : ''}</g>`;
+        });
+        /* What is said on the newest beat: the model's reply first, then your message. */
+        const i = all.findIndex((b) => b.at === st), nb = all[i], prev = i > 0 ? all[i - 1] : null, lines = [];
+        if (nb && !v.done) {
+          if (nb.k === 'goal') lines.push(['Model: ' + v.goal.say, 'm']);
+          else if (off(nb)) lines.push(['Model: ' + nb.say, 'off']);
+          else { if (prev && off(prev)) lines.push(['Model: ' + prev.say, 'off']); else if (nb.re) lines.push(['Model: ' + nb.re, 'm']); lines.push(['You: ' + nb.say, nb.k]); }
+          s += `<g class="sm-beat sm-new" style="animation-delay:${k * 0.3}s">${say(lines, P[i], off(nb))}</g>`;
+        }
+        if (v.skip && v.skip.at === st) s += `<g class="sm-beat sm-new" style="animation-delay:${(k + 1) * 0.3}s">${skip(P[v.skip.from], P[v.skip.to])}</g>`;
+        /* Screen readers hear the map and what is said on this step. */
+        return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${esc(v.alt + (lines.length ? ' Now: ' + lines.map((l) => l[0]).join(' ') : ''))}">${s}</svg>`;
+      };
+      const wide = draw('sm-wide', '0 0 940 254', all.map((b, i) => ({ x: 50 + i * 84, y: off(b) ? 136 : 192 })), '<path class="sm-base" d="M50 192H890"/>',
+        (b, p) => tx(p.x, p.y + (off(b) ? 42 : 46), b.label, 'sm-l sm-l-' + b.k, 'middle'),
+        (lines, p) => `<path class="sm-tail" d="M${p.x} 84V${p.y - R - 5}"/>` + lines.map((l, j) => { const w = l[0].length * 8 + 28, x = Math.max(8, Math.min(932 - w, p.x - w / 2)), y = 48 - (lines.length - 1 - j) * 42; return `<rect x="${x}" y="${y}" width="${w}" height="36" rx="12" class="sm-say sm-say-${l[1]}"/><text x="${x + 14}" y="${y + 23}" class="sm-st sm-st-${l[1]}" textLength="${w - 28}" lengthAdjust="spacingAndGlyphs">${esc(l[0])}</text>`; }).join(''),
+        (a, b) => { const cx = (a.x + b.x) / 2 + 40, cy = a.y - 60, x2 = b.x - 8, y2 = b.y - 32, mx = 0.25 * (a.x + 22) + 0.5 * cx + 0.25 * x2, my = 0.25 * (a.y - 12) + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${a.x + 22} ${a.y - 12}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 20, my - 10, '✕ ' + v.skip.label, 'sm-l sm-l-off', 'middle')}`; });
+      const tall = draw('sm-tall', `0 0 364 ${44 + (all.length - 1) * 58 + 46}`, all.map((b, i) => ({ x: off(b) ? 108 : 44, y: 44 + i * 58 })), `<path class="sm-base" d="M44 44V${44 + (all.length - 1) * 58}"/>`,
+        (b, p) => tx(p.x + 36, p.y + 5, b.label, 'sm-l sm-l-' + b.k),
+        (lines, p, isOff) => { const nar = isOff || lines.some((l) => l[1] === 'off'), x = nar ? 204 : 166, B = lines.map((l) => wrap(l[0], nar ? 15 : 21)), H = B.map((L) => 18 + L.length * 18), tot = H.reduce((a, c) => a + c + 6, -6); let y = Math.max(4, p.y - tot / 2); return B.map((L, j) => { const r = `<rect x="${x}" y="${y}" width="${356 - x}" height="${H[j]}" rx="12" class="sm-say sm-say-${lines[j][1]}"/>${L.map((l, m) => tx(x + 10, y + 23 + m * 18, l, 'sm-st sm-st-' + lines[j][1])).join('')}`; y += H[j] + 6; return r; }).join(''); },
+        (a, b) => { const cx = 230, cy = (a.y + b.y) / 2 + 40, x1 = a.x + 8, y1 = a.y + 28, x2 = b.x + 30, y2 = b.y - 4, mx = 0.25 * x1 + 0.5 * cx + 0.25 * x2, my = 0.25 * y1 + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 14, my + 4, '✕ ' + v.skip.label, 'sm-l sm-l-off')}`; });
+      return `<figure class="smap">${v.rule ? `<div class="sm-rule">${I('alert', 22)}<span>${esc(v.rule)}</span></div>` : ''}${wide}${tall}${v.done ? `<div class="sm-done">${v.done.map((d) => `<span>${I('ok', 18)}<b>${esc(d[0])}</b>${esc(d[1])}</span>`).join('')}</div>` : ''}</figure>`;
+    }
     return '';
   };
 
@@ -67,6 +117,8 @@
     return `<div class="dd${s.do && s.dont ? '' : ' one'}">${col('do', 'Do', 'ok', s.do)}${col('dont', 'Don’t', 'no', s.dont)}</div>`;
   };
   const moreLink = (m) => m ? `<p class="more">${I('book', 16)} Full rule: <a href="#${esc(m.route)}">${esc(m.label)}</a></p>` : '';
+  /* A pointer to another page of the hub that shows the same thing, for example as a worked story. */
+  const seeLink = (x) => x ? `<p class="more">${I('arrow', 16)} ${esc(x.text)}: <a href="#${esc(x.route)}">${esc(x.label)}</a></p>` : '';
 
   BH.stepHtml = (s, i, total) => `
     <article class="step" data-step="${i}">
@@ -79,6 +131,7 @@
         ${s.callout ? BH.callout(s.callout) : ''}
         ${s.good || s.bad ? `<div class="gb">${s.good ? `<div class="good"><b>${I('ok', 16)} Good</b>${esc(s.good)}</div>` : ''}${s.bad ? `<div class="bad"><b>${I('no', 16)} Too vague</b>${esc(s.bad)}</div>` : ''}</div>` : ''}
         ${s.tip ? BH.callout({ kind: 'tip', text: s.tip }) : ''}
+        ${seeLink(s.see)}
         ${moreLink(s.more)}
       </div>
     </article>`;

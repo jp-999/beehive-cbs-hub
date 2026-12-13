@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { data, warnings, claudeMissing } = await import('../scripts/build.mjs');
 
-const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines'];
+const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines'];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
 
@@ -47,6 +47,7 @@ test('every guide step has a title and words, and every “full rule” link res
     for (const [i, s] of g.steps.entries()) {
       assert.ok(s.title && (s.text || s.list || s.visual), `${g.id} step ${i + 1}`);
       if (s.more) assert.equal(resolves(s.more.route), null, `${g.id} step ${i + 1}: ${s.more.route}`);
+      if (s.see) assert.equal(resolves(s.see.route), null, `${g.id} step ${i + 1}: ${s.see.route}`);
       if (s.visual && s.visual.kind === 'image') assert.ok(existsSync(join(ROOT, s.visual.src)), s.visual.src);
       if (s.visual && s.visual.kind === 'video') assert.ok(data.site.videos.some((v) => v.id === s.visual.video), s.visual.video);
     }
