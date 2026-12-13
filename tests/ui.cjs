@@ -171,6 +171,15 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await ctx.close();
     }
   }
+  /* QM hours: as posted in Pacific time, on the reader's clock, and who is online now */
+  const qc2 = await b.newContext({ viewport: { width: 1280, height: 800 }, timezoneId: 'Europe/London', locale: 'en-US' });
+  const qp = await qc2.newPage();
+  await qp.clock.setFixedTime(new Date('2026-12-15T16:00:00Z'));
+  await qp.goto('file://' + path.resolve(__dirname, '../dist/index.html') + '#help'); await qp.waitForTimeout(300);
+  const qm = await qp.evaluate(() => ({ n: document.querySelectorAll('.qm').length, tbc: document.querySelectorAll('.qm.tbc').length, on: [...document.querySelectorAll('.qm.on b')].map((b) => b.textContent), andy: [...document.querySelectorAll('.qm')].filter((c) => /Andy/.test(c.textContent))[0].querySelector('.hrs.you').textContent }));
+  ok(qm.n === 8 && qm.tbc === 3 && qm.on.join() === 'Andy Diep,Huan Francischinelli' && /3:00 PM – 11:00 PM/.test(qm.andy), 'QMs: 8 listed, 3 without posted hours; at 8 AM Pacific on a Tuesday, Andy and Huan are online, and Andy\'s hours show on a London clock', qm);
+  await qc2.close();
+
   /* less motion: everything is shown at once, nothing hidden waiting for an animation */
   const rm = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const q = await rm.newPage();

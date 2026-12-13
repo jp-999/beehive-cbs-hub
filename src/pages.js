@@ -426,6 +426,46 @@
     }
   };
 
+  /* QM hours: as posted (Pacific time, Mon–Fri), the same hours in the reader's own time zone, and
+     who is on right now. Only the browser's own clock and time zone are used. */
+  const QMT = (() => {
+    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const mins = (s) => { const [h, m] = String(s).split(':').map(Number); return h * 60 + m; };
+    const wall = (tz, d) => {
+      const v = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach((x) => { v[x.type] = x.value; });
+      return { y: +v.year, mo: +v.month, d: +v.day, wd: DAYS.indexOf(v.weekday), min: (+v.hour % 24) * 60 + +v.minute };
+    };
+    /* The moment the clock in tz shows that date at m minutes past midnight. */
+    const at = (tz, y, mo, d, m) => { const want = Date.UTC(y, mo - 1, d, 0, m); let t = want; for (let i = 0; i < 3; i++) { const w = wall(tz, new Date(t)); t += want - Date.UTC(w.y, w.mo - 1, w.d, 0, w.min); } return new Date(t); };
+    const shift = (q, y, mo, d) => { const a = at(q.tz, y, mo, d, mins(q.from)); const len = ((mins(q.to) - mins(q.from) + 1440) % 1440) || 1440; return { a, b: new Date(a.getTime() + len * 60000) }; };
+    const day = (y, mo, d, k) => { const t = new Date(Date.UTC(y, mo - 1, d + k)); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; };
+    const working = (wd) => wd >= 1 && wd <= 5;
+    return {
+      /* On now: today's shift, or yesterday's if it runs past midnight. */
+      online(q, now) {
+        if (!q.tz || !q.from) return false;
+        const w = wall(q.tz, now);
+        return [0, -1].some((k) => { const [y, mo, d] = day(w.y, w.mo, w.d, k); const s = shift(q, y, mo, d); return working(wall(q.tz, s.a).wd) && now >= s.a && now < s.b; });
+      },
+      /* The same hours on the reader's clock, with the days moved if the shift starts on another day there. */
+      local(q, now) {
+        if (!q.tz || !q.from) return '';
+        const w = wall(q.tz, now);
+        let [y, mo, d] = [w.y, w.mo, w.d];
+        for (let k = 0; k < 7 && !working(wall(q.tz, at(q.tz, y, mo, d, 720)).wd); k++) [y, mo, d] = day(y, mo, d, 1);
+        const s = shift(q, y, mo, d), fmt = (t) => t.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+        const move = (s.a.getDay() - wall(q.tz, s.a).wd + 7) % 7, days = `${DAYS[(1 + move) % 7]}–${DAYS[(5 + move) % 7]}`;
+        const next = s.b.toDateString() !== s.a.toDateString();
+        return `${days} · ${fmt(s.a)} – ${fmt(s.b)}${next ? ' (next day)' : ''}`;
+      },
+      /* Is the reader's clock on Pacific time already? Then there is nothing to convert. */
+      same(q, now) { if (!q.tz) return true; const w = wall(q.tz, now); const ahead = (Date.UTC(w.y, w.mo - 1, w.d, 0, w.min) - Math.floor(now.getTime() / 60000) * 60000) / 60000; return ahead === -now.getTimezoneOffset(); },
+      zone(now) { const z = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(now).filter((x) => x.type === 'timeZoneName')[0]; return z ? z.value : ''; }
+    };
+  })();
+  BH.qmTime = QMT;
+
   P.help = {
     title: 'Get help', group: 'help', icon: 'help', summary: 'Ask a QM live, see who’s online when, and find the right thread.',
     render(host) {
@@ -436,7 +476,13 @@
         <h2 class="sec-h" id="office-hours">Office hours</h2>
         ${oh.sessions && oh.sessions.length ? `<div class="qms">${oh.sessions.map((x) => `<div class="qm"><b>${esc(x.title || 'Office hours')}</b><div class="hrs">${I('clock', 16)}<span>${esc(x.when)}</span></div>${x.url ? BH.ext(x.url, `Join ${I('ext', 14)}`) : ''}</div>`).join('')}</div>` : `<p>${esc(oh.note || '')} ${BH.link('threadsHub') ? BH.ext(BH.link('threadsHub').url, 'See the Beekeeper threads ' + I('ext', 14)) : ''}</p>`}
         <div class="sec-row"><h2 class="sec-h" id="qms">QMs and their hours</h2>${s.qmsAsOf ? `<span class="chip">${I('clock', 13)} As of ${esc(new Date(s.qmsAsOf + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</span>` : ''}</div>
-        <div class="qms">${s.qms.map((q) => `<div class="qm"><b>${esc(q.name)}</b><span class="muted">${esc(q.role || '')}</span><div class="hrs">${I('clock', 16)}<span>${esc(q.hours || '')}</span></div>${q.url ? BH.ext(q.url, esc(q.contact) + ' ' + I('ext', 13)) : esc(q.contact || '')}</div>`).join('')}</div>
+        ${(() => {
+          const now = new Date(), on = s.qms.filter((q) => QMT.online(q, now)), zone = QMT.zone(now);
+          return `<p class="qm-now">${on.length ? `<span class="qm-live"><i></i>${on.length} online now</span> ${on.map((q) => esc(q.name)).join(', ')}` : `${I('clock', 16)} No QM is on shift right now. The War Room and the Beekeeper channel are still the place to ask.`}</p>
+            <p class="muted qm-note">Hours as posted by the QM team, in Pacific time (PST).${zone ? ` “Your time” is the same hours on your clock (${esc(zone)}).` : ''}</p>
+            <div class="qms">${s.qms.map((q) => { const live = QMT.online(q, now), mine = QMT.same(q, now) ? '' : QMT.local(q, now);
+              return `<div class="qm${live ? ' on' : ''}${q.from ? '' : ' tbc'}"><div class="qm-top"><b>${esc(q.name)}</b>${live ? '<span class="qm-live"><i></i>Online now</span>' : ''}</div><span class="muted">${esc(q.role || '')}</span><div class="hrs">${I('clock', 16)}<span>${esc(q.hours || '')}</span></div>${mine ? `<div class="hrs you">${I('users', 16)}<span>Your time: ${esc(mine)}</span></div>` : ''}${q.url ? BH.ext(q.url, esc(q.contact) + ' ' + I('ext', 13)) : esc(q.contact || '')}</div>`; }).join('')}</div>`;
+        })()}
         <h2 class="sec-h" id="threads">Threads on OC</h2>
         <div class="links">${s.threads.map((t) => { const l = BH.link(t.link); return l ? BH.ext(l.url, `${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)}</small></span>`) : `<div class="soonbox">${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)} Link not published yet.</small></span></div>`; }).join('')}</div>
         <h2 class="sec-h">Which one?</h2>${md(D.md.help)}`;

@@ -1,6 +1,6 @@
 {
   "name": "Beekeeper Hub",
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "links": {
     "guidelines": {
       "label": "Official Beekeeper guidelines",
@@ -58,46 +58,83 @@
   },
   "qms": [
     {
-      "name": "Huan Francischinelli",
+      "name": "Andy Diep",
       "role": "QM",
-      "hours": "5 AM – 1 PM PST",
-      "contact": "@Huan_QM",
-      "url": "https://community.outlier.ai/u/Huan_QM"
-    },
-    {
-      "name": "Yash Attri",
-      "role": "QM",
-      "hours": "2:30 AM – 10:30 AM PST (3 PM – 11 PM IST)",
-      "contact": "@yash_attri_qmo_code",
-      "url": "https://community.outlier.ai/u/yash_attri_qmo_code"
-    },
-    {
-      "name": "Jayanth Peddi",
-      "role": "QM",
-      "hours": "12 PM – 8 PM IST",
-      "contact": "@Jayanth_Peddi_QM",
-      "url": "https://community.outlier.ai/u/Jayanth_Peddi_QM"
+      "contact": "@Andy.D-QM",
+      "url": "https://community.outlier.ai/u/Andy.D-QM",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · 7:00 AM – 3:00 PM PST",
+      "tz": "America/Los_Angeles",
+      "from": "07:00",
+      "to": "15:00"
     },
     {
       "name": "Davide Sell",
       "role": "QM",
-      "hours": "Mon–Fri 10 AM – 7 PM KST (6 PM – 3 AM PST), some weekend hours",
       "contact": "@Davide_QMO_IT",
-      "url": "https://community.outlier.ai/u/Davide_QMO_IT"
+      "url": "https://community.outlier.ai/u/Davide_QMO_IT",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · 7:00 PM – 2:00 AM PST",
+      "tz": "America/Los_Angeles",
+      "from": "19:00",
+      "to": "02:00"
     },
     {
-      "name": "Anne Mulgrave",
+      "name": "Gabriel Fonseca",
       "role": "QM",
-      "hours": "8 AM – 4 PM EST",
-      "contact": "@anne_m-qm",
-      "url": "https://community.outlier.ai/u/anne_m-qm"
+      "contact": "@gabriel.fonseca",
+      "url": "https://community.outlier.ai/u/gabriel.fonseca",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · 12:00 PM – 6:00 PM PST",
+      "tz": "America/Los_Angeles",
+      "from": "12:00",
+      "to": "18:00"
     },
     {
-      "name": "Andy Diep",
+      "name": "Huan Francischinelli",
       "role": "QM",
-      "hours": "9 AM – 5 PM UTC-6 (roughly)",
-      "contact": "@andy.d-qm",
-      "url": "https://community.outlier.ai/u/andy.d-qm"
+      "contact": "@Huan_QM",
+      "url": "https://community.outlier.ai/u/Huan_QM",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · 5:00 AM – 1:00 PM PST",
+      "tz": "America/Los_Angeles",
+      "from": "05:00",
+      "to": "13:00"
+    },
+    {
+      "name": "Jake Ruiz",
+      "role": "QM",
+      "contact": "@jake.ruiz",
+      "url": "https://community.outlier.ai/u/jake.ruiz",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · hours not posted yet"
+    },
+    {
+      "name": "Jayanth Peddi",
+      "role": "QM",
+      "contact": "@Jayanth_Peddi_QM",
+      "url": "https://community.outlier.ai/u/Jayanth_Peddi_QM",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · hours not posted yet"
+    },
+    {
+      "name": "Jesus O.",
+      "role": "QM",
+      "contact": "@Jesus_O_QMO_AR_Coding",
+      "url": "https://community.outlier.ai/u/Jesus_O_QMO_AR_Coding",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · 9:00 AM – 5:00 PM PST",
+      "tz": "America/Los_Angeles",
+      "from": "09:00",
+      "to": "17:00"
+    },
+    {
+      "name": "Yash Attri",
+      "role": "QM",
+      "contact": "@Yash_Attri_QM",
+      "url": "https://community.outlier.ai/u/Yash_Attri_QM",
+      "days": "Mon–Fri",
+      "hours": "Mon–Fri · hours not posted yet"
     }
   ],
   "videos": [
@@ -229,5 +266,5 @@
       "poster": "media/posters/hive-tool.webp"
     }
   ],
-  "qmsAsOf": "2026-12-11"
+  "qmsAsOf": "2026-12-13"
 }

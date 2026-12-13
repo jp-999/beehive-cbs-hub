@@ -940,3 +940,17 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 .qcc-more > .md { margin-top: 6px; }
 .fb-out { white-space: pre-wrap; }
 @media (max-width: 760px) { .ce-watch { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- QMs: who's on now, and the hours on your clock ---------- */
+.qm-now { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 2px; font-weight: 650; color: var(--text-2); }
+.qm-now svg { color: var(--amber-500); }
+.qm-note { margin: 0 0 10px; font-size: .88rem; }
+.qm-top { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.qm-live { display: inline-flex; gap: 6px; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.qm-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); }
+.qm.on { border-color: color-mix(in srgb, var(--ok) 45%, var(--border-soft)); }
+.qm.tbc .hrs span { color: var(--muted); font-style: italic; }
+.qm .hrs.you { color: var(--text); font-weight: 650; }
+.qm .hrs.you svg { color: var(--ok); }
+@media (prefers-reduced-motion: no-preference) { .qm-live i { animation: livePulse 1.8s ease-out infinite; } }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
