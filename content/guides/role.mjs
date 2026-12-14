@@ -63,7 +63,7 @@ export default {
       title: 'Start: paste Turn 1',
       text: '**Copy it exactly and send it once**, without the English reference line. If the task gives a file, attach it now: the same file for every model (3 in Canada and Australia, 2 in the UK).',
       visual: at(1, { rule: 'Turn 1 is copied exactly. One changed word invalidates the conversation.' }),
-      callout: { kind: 'warn', title: 'Nothing of yours above Turn 1', text: 'Turn 1 must be your first message in the chat. Agent Gemini keeps one continuous thread: if you used it before, scroll to the top on camera and check. Typing “start fresh” doesn’t clear it. Finish the app’s onboarding first.' },
+      callout: { kind: 'warn', title: 'Nothing of yours above Turn 1', text: 'Turn 1 must be your first message in the chat, so reset the agent before every run. Agent Gemini keeps one continuous thread: if you used it before, scroll to the top on camera and check. Typing “start fresh” doesn’t clear it. Finish the app’s onboarding first.' },
       more: { label: 'Task attachments', route: 'g2-task-attachments' }
     },
     {
@@ -135,7 +135,7 @@ export default {
         rule: 'Once the conversation is over, send nothing more.',
         done: [['About 8', 'turns, as the task suggests'], ['3 of 3', 'next steps covered'], ['Made', 'the artifact, if the goal needs one'], ['Closed', 'no question left unanswered']]
       }),
-      callout: { kind: 'note', title: 'The Conversation Link', text: 'Only Muse gives one: send one last message asking for a shareable copy of the chat. It is not a turn: don’t count it or rate it. Agent Gemini and Dots have no share option: write “No share option in …” instead.' },
+      callout: { kind: 'note', title: 'The Conversation Link', text: 'Only Muse gives one: send one last message asking for a shareable copy of the chat. It is not a turn: don’t count it or rate it. Agent Gemini and Dots have no share option: write N/A.' },
       more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
     }
   ],

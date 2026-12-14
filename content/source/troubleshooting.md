@@ -35,13 +35,13 @@ A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ti
 
 ## 🔗 Agent Gemini and Dots: no share option
 
-Neither app has a share option, so there is no link to paste.
+Neither app has a share option, so there is no link to paste: write **N/A** in the Conversation Link field.
 
-**Agent Gemini:** write **"No share option in Agent Gemini"** in the Conversation Link field, then get the PDF with the steps in [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf). Your screen recording must still show the agent selection (opening the sidebar and selecting **Gemini (New)** — there is no model picker) and the whole conversation.
+**Agent Gemini:** write **N/A** in the Conversation Link field, then get the PDF with the steps in [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf). Your screen recording must still show the agent selection (opening the sidebar and selecting **Gemini (New)** — there is no model picker) and the whole conversation.
 
-**Dots:** write **"No share option in Dots"** in the Conversation Link field and follow the same PDF steps. Your screen recording must still show the agent selection and the whole conversation.
+**Dots:** write **N/A** in the Conversation Link field too, and follow the same PDF steps. Your screen recording must still show the agent selection and the whole conversation.
 
-Never leave the field as a bare "N/A", and never paste a private or browser address-bar link.
+Never paste a private or browser address-bar link.
 
 ## 📄 Sharing your chats as a PDF
 
@@ -62,7 +62,7 @@ Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when op
 
 ## 🔄 Resetting an agent
 
-Some fixes need a clean agent (for example to clear leftover memory before a fresh run). Reset it from the **browser on a PC** — not the phone app — then start the task fresh on your phone.
+**Reset the agent before every run**, so nothing from an earlier task or run (messages or memory) carries over into the new one. Reset it from the **browser on a PC** — not the phone app — then start the task fresh on your phone.
 
 ### Agent Gemini
 
@@ -95,4 +95,4 @@ Some fixes need a clean agent (for example to clear leftover memory before a fre
 
 ## 🙋 Still stuck?
 
-Can't generate a shareable link at all? Send your **Conversation ID** to a QM in the [war room](config:warRoom) or the [community](config:community) and wait for their answer. Don't paste a private or address-bar link. For anything else, see [Easy fixes](section:13) or [Help & contacts](/contact/).
+Can't get Muse's link at all? Send your **Conversation ID** to a QM in the [war room](config:warRoom) or the [community](config:community) and wait for their answer. Don't paste a private or address-bar link. For anything else, see [Easy fixes](section:13) or [Help & contacts](/contact/).

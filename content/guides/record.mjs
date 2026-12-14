@@ -19,6 +19,7 @@ export default {
       do: [
         'Check that the task’s market and phone match yours. If not, skip the task.',
         'Have any files ready, the same ones for every model.',
+        'Reset the agent before every run, in a browser on a PC (steps on Troubleshooting).',
         'Finish each app’s onboarding (such as “Want to give me a name?”) before the rated conversation.',
         'Turn on Do Not Disturb, then start the screen recording on the home screen.'
       ],
@@ -26,7 +27,7 @@ export default {
         'Don’t continue a chat that already holds another task: memory can leak into the replies.',
         'Don’t leave personal emails, names, notifications or saved passwords where they can show.'
       ],
-      visual: [{ kind: 'phone', variant: 'record', caption: 'Do Not Disturb on, recording from the home screen' }, { kind: 'timeline', items: ['Do Not Disturb', 'Record', 'Home screen', 'Open the app', 'Select the model', 'Turn 1', 'Next steps', 'Last reply', 'Stop'], highlight: [0, 1, 2] }],
+      visual: [{ kind: 'phone', variant: 'record', caption: 'Do Not Disturb on, recording from the home screen' }, { kind: 'timeline', items: ['Reset', 'Do Not Disturb', 'Record', 'Home screen', 'Open the app', 'Select the model', 'Turn 1', 'Next steps', 'Last reply', 'Stop'], highlight: [0, 1, 2, 3] }],
       more: { label: 'Evidence rules', route: 'g2-evidence-rules' }
     },
     {
@@ -102,14 +103,14 @@ export default {
       title: 'Finish, stop, and save the evidence',
       text: 'Stop when the model’s last reply has finished. Then get the link (Muse only) and the PDF.',
       do: [
-        'Agent Gemini: no share option. Write “No share option in Agent Gemini”.',
+        'Agent Gemini: no share option. Write N/A.',
         'Muse: one last message asking for a shareable copy. It isn’t a turn: don’t rate it.',
-        'Dots: no share option. Write “No share option in Dots”.',
+        'Dots: no share option. Write N/A too.',
         'Get the trajectory PDF: every prompt and reply, readable. Agent Gemini and Dots: ask the agent for it at the end (the prompt is on Troubleshooting).'
       ],
       dont: [
         'Don’t send the model more messages once the conversation is over.',
-        'Don’t write a bare “N/A” in the Conversation Link field.'
+        'Muse: don’t write N/A. No link? Write “No share option in Muse”.'
       ],
       visual: { kind: 'image', src: 'media/troubleshooting/muse-share-example.png', alt: 'Asking Muse to pull the whole chat into one shareable link, then approving the publish step' },
       more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
@@ -132,7 +133,7 @@ export default {
     },
     {
       title: 'Upload complete evidence',
-      text: 'For each model, in its own slot: the link or note, the recording, the PDF and every file it made.',
+      text: 'For each model, in its own slot: the link (or N/A), the recording, the PDF and every file it made.',
       do: [
         'Upload every part of a split recording, in order: screen_recording_a_part1, _part2…',
         'Name the PDF trajectory_a.pdf (b for Muse, c for Dots).',

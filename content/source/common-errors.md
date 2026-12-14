@@ -26,10 +26,10 @@ A short recording of the fixes below — how to run, record and upload a task so
 
 Turn 1 must be **the first message of yours** in the conversation.
 
-- **Agent Gemini (Gemini, New) keeps one continuous thread.** If you used it before, your earlier messages and its replies are still above your new Turn 1. **Scroll to the top on camera** and check. For a clean start, see [Resetting an agent](/troubleshooting/#-resetting-an-agent).
+- **Reset the agent before every run** ([how to reset each one](/troubleshooting/#-resetting-an-agent)), so nothing from an earlier task or run carries over.
+- **Agent Gemini (Gemini, New) keeps one continuous thread.** If you used it before, your earlier messages and its replies are still above your new Turn 1. **Scroll to the top on camera** and check.
 - Typing "let's start a new thread" or "start fresh" into the chat **does not clear it**. It just adds another message of yours.
 - **Finish the app's onboarding** (for example "Want to give me a name?") before you start the rated conversation.
-- Don't run the task in a chat that already holds another task or an earlier run: memory from it can leak into the replies.
 - The model's own greetings, tips and check-ins are fine. Only **your** messages, or replies to something you asked earlier, are a problem.
 
 ## 💬 2. Answer the model's questions, and complete every next step
