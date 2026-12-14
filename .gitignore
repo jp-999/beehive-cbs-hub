@@ -1,4 +1,9 @@
+.npm-cache
 node_modules
+.next
+out
+.devteam
 .DS_Store
-dist/*
-!dist/beekeeper-hub.html
+content/data
+.env.local
+.env*.local
