@@ -119,15 +119,15 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.evaluate(() => { location.hash = 'checklist'; }); await p.waitForTimeout(250);
       await p.click('input[data-chk="g14:0"]'); await p.waitForTimeout(250);
       await p.reload(); await p.waitForTimeout(300);
-      ok(await p.isChecked('input[data-chk="g14:0"]') && /1 of 14 ticked/.test(await p.textContent('[data-chk-count]')), L + 'a ticked line stays ticked');
+      ok(await p.isChecked('input[data-chk="g14:0"]') && /1 of 20 ticked/.test(await p.textContent('[data-chk-count]')), L + 'a ticked line stays ticked');
 
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
-      ok(await p.locator('.ce-row').count() === 10 && await p.locator('.ce-row input[data-chk]').count() === 10 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 10 rows to tick, and the walkthrough above them');
+      ok(await p.locator('.ce-row').count() === 12 && await p.locator('.ce-row input[data-chk]').count() === 12 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 12 rows to tick, and the walkthrough above them');
       await p.click('.ce-row >> nth=1 >> input'); await p.waitForTimeout(200);
-      ok(/1 of 10 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: a tick is counted');
+      ok(/1 of 12 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: a tick is counted');
       await p.click('[data-clear-chk]'); await p.waitForTimeout(200);
-      ok(/0 of 10 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: Untick all clears them');
+      ok(/0 of 12 ticked/.test(await p.textContent('[data-chk-count="ce"]')), L + 'Common errors: Untick all clears them');
 
       /* the checklist: every lead-in sits beside its text, never on top of it */
       await p.evaluate(() => { location.hash = 'checklist'; }); await p.waitForTimeout(300);
