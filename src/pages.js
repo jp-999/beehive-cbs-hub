@@ -490,7 +490,7 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Share links, PDFs, resetting an agent, and what to do when you can’t see Agent Gemini.',
+    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'The Conversation Link, the PDF, resetting an agent, and what to do when you can’t see Agent Gemini.',
     render(host) { host.innerHTML = head(this) + cards(D.md.troubleshooting); }
   };
 

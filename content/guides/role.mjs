@@ -61,8 +61,9 @@ export default {
     },
     {
       title: 'Start: paste Turn 1',
-      text: '**Copy it exactly.** If the task gives a file, attach it now: the same file for every model (3 in Canada and Australia, 2 in the UK).',
+      text: '**Copy it exactly and send it once**, without the English reference line. If the task gives a file, attach it now: the same file for every model (3 in Canada and Australia, 2 in the UK).',
       visual: at(1, { rule: 'Turn 1 is copied exactly. One changed word invalidates the conversation.' }),
+      callout: { kind: 'warn', title: 'Nothing of yours above Turn 1', text: 'Turn 1 must be your first message in the chat. Agent Gemini keeps one continuous thread: if you used it before, scroll to the top on camera and check. Typing “start fresh” doesn’t clear it. Finish the app’s onboarding first.' },
       more: { label: 'Task attachments', route: 'g2-task-attachments' }
     },
     {
@@ -75,12 +76,14 @@ export default {
       title: 'Now the task’s first step',
       text: 'Say it **in your own words**, in the task’s language, as a user in your country would.',
       visual: at(3),
+      callout: { kind: 'tip', title: 'Your locale’s spelling', text: 'Write every turn in it, even when you reuse the task card’s wording: “colour”, “labour”, “defence” in the UK, Canada and Australia.' },
       more: RULES
     },
     {
       title: 'Then the next step',
       text: 'One step at a time, **reacting to the last reply**.',
       visual: at(4, { rule: 'Cover every step. Skipping even one invalidates the conversation.' }),
+      callout: { kind: 'note', title: 'When the model needs something', text: 'It asks for details or a document? Answer in your next turn: made-up details are fine. It asks you to connect Google Drive, Sheets or Calendar? Connect the task account, or say in a turn that you can’t and ask for the result as a file. It refuses? React first: rephrase, or ask why.' },
       more: RULES
     },
     {
@@ -132,8 +135,8 @@ export default {
         rule: 'Once the conversation is over, send nothing more.',
         done: [['About 8', 'turns, as the task suggests'], ['3 of 3', 'next steps covered'], ['Made', 'the artifact, if the goal needs one'], ['Closed', 'no question left unanswered']]
       }),
-      callout: { kind: 'note', title: 'Muse only', text: 'To get the share link, send one last message asking Muse for a shareable copy of the chat. It is not a turn: don’t count it or rate it.' },
-      more: { label: 'Getting a shareable link from Muse', route: 'g2-muse-and-dots-getting-a-shareable-link' }
+      callout: { kind: 'note', title: 'The Conversation Link', text: 'Only Muse gives one: send one last message asking for a shareable copy of the chat. It is not a turn: don’t count it or rate it. Agent Gemini and Dots have no share option: write “No share option in …” instead.' },
+      more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
     }
   ],
   next: { label: 'Record the conversation', route: 'record' }

@@ -7,8 +7,8 @@
 
 | Situation | What to do |
 | --- | --- |
-| Muse won't give you a share link | Ask Muse to make a shareable copy of the finished conversation, then paste that copy's link in the Conversation Link field. Don't count it as a turn. See [Muse and Dots: getting a shareable link](section:2#muse-and-dots-getting-a-shareable-link). |
-| You cannot generate a shareable link | Write a short note in the Conversation Link field (e.g. "No share option in Dots"), make sure your recording shows the whole conversation, and send the Conversation ID to a QM if you're unsure. A bare "N/A" is not accepted. |
+| Muse won't give you a share link | Ask Muse to make a shareable copy of the finished conversation, then paste that copy's link in the Conversation Link field. Don't count it as a turn. See [Getting the Conversation Link](section:2#getting-the-conversation-link). |
+| You cannot generate a shareable link | Write a short note in the Conversation Link field (e.g. "No share option in Agent Gemini" or "No share option in Dots"), make sure your recording shows the whole conversation, and send the Conversation ID to a QM if you're unsure. A bare "N/A" is not accepted. |
 | A problem with a task | Ask a QM and quote the Conversation ID. |
 | You don't see your Dot | Dots is rolling out to Plus accounts from 2 December 2026. Ask your QM before you buy a higher plan. |
 | You reach Muse's free weekly limit | Buy Power ($20/month) only if you reach the free limit and cannot finish your tasks. Keep the receipt. |

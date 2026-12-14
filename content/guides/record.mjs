@@ -19,7 +19,7 @@ export default {
       do: [
         'Check that the task’s market and phone match yours. If not, skip the task.',
         'Have any files ready, the same ones for every model.',
-        'Start a fresh chat for each model.',
+        'Finish each app’s onboarding (such as “Want to give me a name?”) before the rated conversation.',
         'Turn on Do Not Disturb, then start the screen recording on the home screen.'
       ],
       dont: [
@@ -35,10 +35,13 @@ export default {
       do: [
         'Agent Gemini: Gemini app, open the sidebar, tap “Gemini” tagged “New”. There is no model picker.',
         'Muse: the Muse app.',
-        'Dots: the ChatGPT app, then the Dot tab.'
+        'Dots: the ChatGPT app, then the Dot tab.',
+        'Agent Gemini keeps one continuous thread: scroll to the top on camera and check that nothing of yours is above Turn 1.',
+        'Run everything on the phone, in each model’s own app.'
       ],
       dont: [
         'Agent Gemini: if the header shows Flash, Carbon, Neon, Hydrogen or Auto, the attempt fails.',
+        'Don’t type “start fresh” or “let’s start a new thread”: it doesn’t clear the thread, it adds a message of yours.',
         'Dots: the Home tab, “Ask ChatGPT” and plain ChatGPT are not Dots.'
       ],
       visual: [{ kind: 'phone', variant: 'gemini', caption: 'Agent Gemini: sidebar, then Gemini (New)' }, { kind: 'video', video: 'open-gemini' }],
@@ -48,11 +51,13 @@ export default {
       title: 'Send Turn 1 exactly',
       text: 'Paste the Turn 1 prompt as written, in the native language, and send nothing before it.',
       do: [
-        'Copy and paste it. The English reference is for you only.',
+        'Copy and paste it word for word, and send it once.',
+        'Leave out the “English reference (do not send)” line: it’s for you only.',
         'Give the files to the model before the prompt that needs them.'
       ],
       dont: [
-        'Don’t retype, dictate, edit or translate it: one changed word invalidates the conversation.'
+        'Don’t retype, dictate, edit or translate it: one changed word invalidates the conversation.',
+        'Don’t drop words, and don’t send it twice.'
       ],
       visual: { kind: 'phone', variant: 'chat', caption: 'Turn 1 pasted exactly, then the next steps in your own words' },
       more: { label: 'Reading your task', route: 'g2' }
@@ -64,7 +69,9 @@ export default {
       visual: { kind: 'rewrite', from: 'The user might ask for a cheaper option.', to: 'Is there anything a bit cheaper? Under $100 would be great.' },
       do: [
         'Cover every next step. One step can take several turns.',
-        'Answer the model’s questions (a date, a postal code, a listing).',
+        'Answer the model’s questions (a date, a postal code, a listing). Made-up details are fine.',
+        'Asked to connect Google Drive, Sheets or Calendar? Connect the task account. If you can’t, say so and ask for the result as a file.',
+        'It refuses? React to the refusal (rephrase, or ask why) before the next step.',
         'If it gets something wrong, push back or clarify once or twice, as a real user would.',
         'Keep going until the goal is met, or the model keeps failing and can’t recover.'
       ],
@@ -84,6 +91,7 @@ export default {
       ],
       dont: [
         'Don’t switch to a browser or another app to check facts mid-recording.',
+        'Don’t record yourself scrolling through a finished chat: the recording shows the conversation happening.',
         'Don’t let notifications, contacts or messages appear.'
       ],
       visual: { kind: 'phone', variant: 'focus', caption: 'The recording shows only the conversation' },
@@ -92,19 +100,19 @@ export default {
     },
     {
       title: 'Finish, stop, and save the evidence',
-      text: 'Stop when the model’s last reply has finished. Then get the link and the PDF.',
+      text: 'Stop when the model’s last reply has finished. Then get the link (Muse only) and the PDF.',
       do: [
-        'Agent Gemini: the app’s share option, the public link.',
+        'Agent Gemini: no share option. Write “No share option in Agent Gemini”.',
         'Muse: one last message asking for a shareable copy. It isn’t a turn: don’t rate it.',
-        'Dots: no share option. Write “No share option in Dots” and save the PDF.',
-        'Save the whole chat as the trajectory PDF: every prompt and reply, readable.'
+        'Dots: no share option. Write “No share option in Dots”.',
+        'Get the trajectory PDF: every prompt and reply, readable. Agent Gemini and Dots: ask the agent for it at the end (the prompt is on Troubleshooting).'
       ],
       dont: [
         'Don’t send the model more messages once the conversation is over.',
         'Don’t write a bare “N/A” in the Conversation Link field.'
       ],
       visual: { kind: 'image', src: 'media/troubleshooting/muse-share-example.png', alt: 'Asking Muse to pull the whole chat into one shareable link, then approving the publish step' },
-      more: { label: 'Getting a shareable link', route: 'g2-muse-and-dots-getting-a-shareable-link' }
+      more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
     },
     {
       title: 'Now check the facts, then rate',
@@ -124,16 +132,17 @@ export default {
     },
     {
       title: 'Upload complete evidence',
-      text: 'For each model, in its own slot: the link, the recording and the PDF.',
+      text: 'For each model, in its own slot: the link or note, the recording, the PDF and every file it made.',
       do: [
         'Upload every part of a split recording, in order: screen_recording_a_part1, _part2…',
         'Name the PDF trajectory_a.pdf (b for Muse, c for Dots).',
-        'Upload any files the model made: model_a_turn1_file1…',
+        'Upload every file card the model showed, one upload each: model_a_turn1_file1… Earlier versions (a file in Turn 2 and again in Turn 4), canvases and text attachments count too.',
+        'Task came from someone else? Remove everything they uploaded. “Model X is kept” means your own recording of that model, never their files.',
         'Check large files finished uploading.'
       ],
       dont: [
         'Don’t upload a summary, a Notepad copy or another model’s screenshot as the PDF.',
-        'Don’t reuse a previous contributor’s files: do your own attempt.'
+        'Don’t reuse anyone else’s evidence: it leads to removal from the project.'
       ],
       visual: { kind: 'phone', variant: 'upload', caption: 'Each file in its own model’s slot' },
       more: { label: 'Fields in each Rate Model step', route: 'g3-fields-in-each-rate-model-step' }

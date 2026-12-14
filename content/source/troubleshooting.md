@@ -28,20 +28,24 @@ A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ti
 > If Muse instead offers to make a **PDF with a temporary download link**, don't use that link for the Conversation Link field: it expires (around 48 hours). Only the published page link stays live.
 
 > [!NOTE]
-> **The page link doesn't work for you?** (for example Muse doesn't offer the publish step, or the page is incomplete.) Use the PDF process instead: see [Sharing your Muse and Dots chats](#-sharing-your-muse-and-dots-chats).
+> **The page link doesn't work for you?** (for example Muse doesn't offer the publish step, or the page is incomplete.) Use the PDF process instead: see [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf).
 
 > [!NOTE]
 > This last request is only for getting the link. **Do not count it as a turn, and do not rate it** — your turn numbers refer to the real conversation only (see [the rating template](section:3)).
 
-## 🔗 Agent Gemini and Dots: the link
+## 🔗 Agent Gemini and Dots: no share option
 
-**Agent Gemini:** use the app's own share option and paste the **public** shareable link in the Conversation Link field — never the browser address bar or a private link. Your screen recording must still show the agent selection (opening the sidebar and selecting **Gemini (New)** — there is no model picker).
+Neither app has a share option, so there is no link to paste.
 
-**Dots:** the app has **no share option**. Follow the PDF process in [Sharing your Muse and Dots chats](#-sharing-your-muse-and-dots-chats). Your screen recording must still show the agent selection and the whole conversation.
+**Agent Gemini:** write **"No share option in Agent Gemini"** in the Conversation Link field, then get the PDF with the steps in [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf). Your screen recording must still show the agent selection (opening the sidebar and selecting **Gemini (New)** — there is no model picker) and the whole conversation.
 
-## 📄 Sharing your Muse and Dots chats
+**Dots:** write **"No share option in Dots"** in the Conversation Link field and follow the same PDF steps. Your screen recording must still show the agent selection and the whole conversation.
 
-Muse and Dots don't let you share or export a chat publicly. Instead, ask the agent for the full conversation as a PDF **at the end of the task**.
+Never leave the field as a bare "N/A", and never paste a private or browser address-bar link.
+
+## 📄 Sharing your chats as a PDF
+
+Agent Gemini and Dots can't share a chat, and Muse's page link doesn't always work. Instead, ask the agent for the full conversation as a PDF **at the end of the task**.
 
 1. **Finish the whole conversation first.** Once you ask for the transcript, don't send any more task messages.
 2. **Send this prompt to the agent:**
